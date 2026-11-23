@@ -1,46 +1,62 @@
-# PDF to EPUB Pipeline
+# 本地文档阅读版制作（pdf-to-epub-pipeline）
 
-批量把没有可用 EPUB 的 PDF 书籍转换为可检索、可重排、可在 Koodo Reader 中阅读的 EPUB 3。源 PDF 不修改；中间结果可追溯到原始页码；失败书籍进入隔离队列，不生成表面可读但内容不可靠的成品。
+把本地 PDF、EPUB 等文档制作成可读、可追溯的阅读版：**默认输出静态 HTML 阅读版**（每章一页、侧栏目录、字号与主题切换、图片放大，双击即可打开）；EPUB 3 作为次要选项，用户明确要求或需要进 Koodo、电子阅读器时制作。英文书由 AI 直接完整读译为中文。源文件不修改；中间结果可追溯到原始页码或原 XHTML 单元。
 
-## 已转换书目
+入口：[工程架构](docs/ARCHITECTURE.md)（制作链、按任务读哪份规则、脚本索引）。
 
-此表只列由本工程实际处理、完成结构校验的 EPUB；“结构校验通过”不等于全书文字、公式和阅读器显示均已逐页复核。下载入口只对已核实公开再分发授权的文件开放。
+## 制作链
 
-| 书名 | 作者／出版社 | ISBN | 转换与校验状态 | 下载 |
+```
+原件归档 → 提取 → 阅读与原页核对 → （英文书）直接译写 → 内容修订
+        → HTML 阅读版（默认） / EPUB（次要） → 阅读验收 → 本地交付 → （用户指定时）GitHub 私有仓库 / 知乎草稿
+```
+
+| 规则 | 内容 |
+| --- | --- |
+| [SOURCE_ARCHIVE](docs/SOURCE_ARCHIVE.md) | 原件归档与指纹核对 |
+| [TASK_LAYOUT](docs/TASK_LAYOUT.md) | 每本书的任务目录与收尾 |
+| [WORKFLOW](docs/WORKFLOW.md) | 来源类型（文本层 PDF、扫描 PDF、出版社 EPUB）、提取与书目核对 |
+| [CONTENT_READING](docs/CONTENT_READING.md) | 全文阅读与原页理解 |
+| [TRANSLATION_WORKFLOW](docs/TRANSLATION_WORKFLOW.md) | 英文直接译写，含同模型子代理并行译写 |
+| [HTML_READING](docs/HTML_READING.md) | 默认 HTML 阅读版：模板、界面、验收 |
+| [EPUB_STYLE_STANDARD](docs/EPUB_STYLE_STANDARD.md) | 次要 EPUB 排版标准 |
+| [VISUAL_QA](docs/VISUAL_QA.md) | 成品视觉检查 |
+| [DELIVERY](docs/DELIVERY.md) | 本地交付（Selfmade）与用户指定时的发布 |
+| [CASE_STUDIES](docs/CASE_STUDIES.md) | 历史案例与经验 |
+
+## 已制作书目
+
+此表只列由本工程实际处理的书；“结构校验通过”不等于全书文字和显示均已逐页复核。书籍文件默认不公开。
+
+| 书名 | 作者／出版社 | ISBN | 格式与状态 | 公开 |
 | --- | --- | --- | --- | --- |
-| [运筹学（第5版）](jobs/operations-research-5.status.md) | 《运筹学》教材编写组／清华大学出版社 | 9787302590811 | 526 页扫描版转 EPUB 3；EPUBCheck 5.4.0：0 错误、0 警告；阅读器与内容仍待进一步复核 | 授权材料核验中，暂不公开文件 |
+| 电影与游戏制作管线基础（个人学习中译稿） | Renee Dunlop 主编／Focal Press | 9781317936220（原版 EPUB） | HTML；出版社 EPUB 提取，4,276 单元全书直译；26 页、80 图；内部链接零失效 | 不公开（私有仓库） |
+| [运筹学（第5版）](jobs/operations-research-5.status.md) | 《运筹学》教材编写组／清华大学出版社 | 9787302590811 | EPUB；526 页扫描版；EPUBCheck 0 错误 0 警告；内容仍待复核 | 不公开 |
+| [混音指南（第4版）](jobs/mixing-audio-4-zh.status.md) | 罗伊·伊扎吉／人民邮电出版社 | 9787115651051 | EPUB；AI 全书布局排查与原页重点对照；38 文档、709 目录、71 脚注 | 不公开 |
+| [Rig It Right!：Maya 动画绑定概念（第3版）](jobs/rig-it-right-3-zh.status.md) | Tina O'Hailey／CRC Press | 9781003431121（原版） | EPUB；全书直接读译 2,977 单元；已本地交付 | 不公开 |
+| [The Art of Rigging 第一卷](jobs/art-of-rigging-vol1-zh.status.md) | Kiaran Ritchie 等／CG Toolkit | 9780976800309（原版） | EPUB；全书直接读译 2,806 单元；已本地交付 | 不公开 |
 
-本仓库公开转换程序、排版规则和可复核的处理记录。源 PDF、解析出的整书正文、书中图片和 EPUB 成品默认不纳入 Git；公开书籍文件须逐本确认授权范围，随后在 GitHub Release 提供，并从上表直链下载。项目代码的公开不代表原书获得开放许可。
+本仓库公开转换程序、排版规则和处理记录。源文件、整书正文、书中图片和成品不纳入 Git；项目代码公开不代表原书获得开放许可。
 
 ## 工作区边界
 
 | 路径 | 内容 |
 | --- | --- |
-| `D:\text\PDFBookInbox` | 待处理 PDF；允许按批次建立子目录 |
-| `D:\text\BookInbox` | 验收通过的 EPUB，继续进入现有 Koodo 导入链路 |
-| `work/` | 页图、解析结果、质量报告和可重试状态；不提交 Git |
-| `docs/WORKFLOW.md` | 识别路由、标准中间层、EPUB 生成与验收规则 |
-| `docs/EPUB_STYLE_STANDARD.md` | 教材目录、图表、例题、公式的 EPUB 排版标准 |
+| `D:\text\PDFBookInbox` | 待处理 PDF |
+| `D:\Downloads` | 其他来源文件（EPUB 等）的接收位置；制作前复制归档 |
+| `work/<book_id>/` | 原件、提取、修订、成品与检查记录；不提交 Git |
+| `work/<book_id>/exports/html-front/` | HTML 阅读版（默认成品） |
+| `D:\text\BookInbox` | EPUB 成品（次要），交给本机书库工作流 |
+| `D:\text\Selfmade` | 自制阅读版入口：HTML 目录链接与 EPUB 文件链接，不另存副本 |
+| `templates/html-book/` | 默认 HTML 模板；`templates/html-reader/` 为谱例书单页变体 |
 
-本机 Text 链路：用户手动提供 PDF；本工程生成的 EPUB 放入 `BookInbox`；再由 `obsidian_koodo_library` 入库到 Koodo 与 Obsidian。此链路仅供本机使用，不是公开仓库的运行前提。
+本机 Text 链路：用户提供 PDF 或 EPUB；本工程制作 HTML（默认）或 EPUB；成品经 Selfmade 链接阅读；EPUB 可再由 obsidian-book-library 流程入 Koodo 与 Obsidian。GitHub 私有仓库和知乎草稿只在用户指定时使用。
 
 ## 核心决策
 
-工程以直接读取页面图像的文档解析模型为主。所用 MinerU standard 档是混合流水线，内部仍使用 OCR 组件；它不会先给通用语言模型一份扁平 OCR 文本并让模型自由改写：
-
-1. 扫描书籍、公式、表格、脚注和图文混排页面直接使用文档视觉模型解析。
-2. 如果页面本来具有可靠文本层，可把文本层作为字符证据，但不能让它取代页面视觉结构。
-3. 对疑难字符、数字和模型分歧，可以再用独立 OCR 结果交叉复核；任何识别文本都不能交给通用语言模型无证据地改写。
-4. 一本书对应一个可断点续跑的长期任务。当前每 32 页保存一个解析段；后续再细化到逐页资源、警告和修改记录。
-5. 无法可靠判断的内容保留原页并进入人工复核，不为了“完成率”生成未经证实的文本。
-
-本机 RTX 4080 具有 16 GB 显存，可以进行本地文档视觉模型的试运行。正式后端不在工程初建时写死；先以中文教材、英文正文、公式、表格、双栏和低清扫描页组成小型基准集，再决定默认后端和降级顺序。
-
-## 当前阶段
-
-MinerU 4 本地环境已经建立。首个完整任务为《运筹学（第5版）》：526 页纯扫描 PDF，使用 standard 质量档进行页面理解、结构恢复和 EPUB 生成。解析与 EPUBCheck 已通过，Koodo 已本地入库；阅读器显示和全书内容仍需继续复核，见 `jobs/operations-research-5.status.md`。
-
-书籍任务参数保存在 `jobs/`；识别生成的 Markdown 和验证报告保存在 `work/`。`scripts/build_epub.py` 将 Markdown 按章拆成 EPUB 3 XHTML、把 LaTeX 公式转为 MathML、嵌入封面和本地图片并生成导航目录。发布前使用官方 EPUBCheck 验证。
+- 可靠文本层优先原生提取；扫描页用 MinerU（`--ocr-mode ocr`）识别后整理校订；出版社 EPUB 直接按 XHTML 结构切单元，无需 OCR。原页是最终依据。
+- 英文由当前助手或同模型子代理直接读译并回读，不用外部机翻；历史模型译稿保持原来源。
+- 每书独立续跑；候选构建不自动发布；发布只在用户明确指定时进行，受版权保护的书只发私有仓库或知乎草稿。
 
 ## 本地环境
 
@@ -52,4 +68,4 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 .venv\Scripts\mineru-kit.exe models download --tier standard --small-backend onnx --vlm-engine llama-cpp --source modelscope
 ```
 
-每本书的元数据、页数、源文件指纹和输出路径写入 `jobs/*.toml`。解析脚本按 32 页保存，重新运行会跳过已完成页段；人工修订另记在同名 `corrections.md`。
+每本书的元数据、源文件指纹和输出路径写入 `jobs/<id>.toml`。发布到 GitHub 私有仓库需要已登录的 `gh`。

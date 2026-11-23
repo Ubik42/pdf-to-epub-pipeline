@@ -1,4 +1,7 @@
-"""Build the static Chinese HTML reading edition of Production Pipeline Fundamentals.
+"""Build the default static HTML reading edition (templates/html-book) for an EPUB/XHTML-sourced book.
+
+Usage: python scripts/build_html.py --job jobs/<id>.toml [--allow-partial]
+Book home text: work/<id>/editing/front.html ({{toc}} and {{first}} placeholders).
 
 Inputs: archived source EPUB (extracted), extraction/units.json, editing/imported/*.json.
 Output: exports/html-front/ (index.html, one page per spine document, assets/, images/).
@@ -16,12 +19,12 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work' / 'production-pipeline-fundamentals-zh'
-TEMPLATES = ROOT / 'templates' / 'ppf_html'
+from book_job import load_job
+JOB, WORK = load_job()
+TEMPLATES = ROOT / 'templates' / 'html-book'
 XH = 'http://www.w3.org/1999/xhtml'
 EP = 'http://www.idpf.org/2007/ops'
-BOOK_TITLE = '电影与游戏制作管线基础'
-BOOK_SUB = 'Production Pipeline Fundamentals for Film and Games'
+BOOK_TITLE = JOB.get('short_title') or JOB['title'].split('（')[0]
 FIXED_TITLES = {'title.xhtml': '书名页', 'copyright.xhtml': '版权页（原文）', 'ack.xhtml': '致谢',
                 'contributors.xhtml': '作者简介', 'abbreviation.xhtml': '术语表', 'Index.xhtml': '索引'}
 
@@ -187,7 +190,11 @@ def build(allow_partial):
         heads = []
         for h in body.iter(q('h2')):
             if h.get('id'):
-                heads.append({'id': h.get('id'), 'text': h.xpath('string()').strip()})
+                num = h.find(f".//{q('span')}[@class='secnum']")
+                label = h.xpath('string()').strip()
+                if num is not None and num.text:
+                    label = num.text.strip() + ' ' + label[len(num.text.strip()):].strip()
+                heads.append({'id': h.get('id'), 'text': label})
         content = ''.join(serialize(c) for c in body)
         pages.append({'file': name, 'page': page_name(name), 'label': label, 'title': title,
                       'heads': heads, 'content': content, 'kind': entry['role']})
@@ -277,7 +284,7 @@ def write_pages(out, pages):
             nav=nav_html(pages, p), content=p['content'], pager=pager(readable, i)), encoding='utf-8')
     first = readable[0]['page'] if readable else 'index.html'
     toc = nav_html(pages, None)
-    intro = (TEMPLATES / 'front.html').read_text(encoding='utf-8')
+    intro = (WORK / 'editing' / 'front.html').read_text(encoding='utf-8')
     home = intro.replace('{{toc}}', toc).replace('{{first}}', first)
     (out / 'index.html').write_text(SHELL.format(
         title=BOOK_TITLE, book=BOOK_TITLE, bodyclass='doc-home', nav=toc, content=home, pager=''), encoding='utf-8')

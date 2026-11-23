@@ -3,7 +3,9 @@ import json, re, sys
 from pathlib import Path
 from lxml import html as LH
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'work/production-pipeline-fundamentals-zh/exports/html-front'
+from book_job import load_job
+JOB, WORK = load_job()
+OUT = WORK / 'exports' / 'html-front'
 pages = {p.name: LH.parse(str(p)).getroot() for p in OUT.glob('*.html')}
 ids = {n: set(r.xpath('//@id')) for n, r in pages.items()}
 bad_links, english, captions, heads = [], [], [], {}
@@ -15,7 +17,7 @@ for n, r in pages.items():
         if f not in pages or (frag and frag not in ids[f]): bad_links.append((n, h))
     for el in r.xpath('//main//p|//main//li[not(.//p)]|//main//dd|//main//h2|//main//h3|//main//figcaption'):
         t = el.text_content().strip()
-        if n in ('copyright.html', 'Index.html'): continue
+        if n in ('copyright.html', 'book-index.html'): continue
         if len(re.findall(r'[A-Za-z]{3,}', t)) > 6 and not re.search(r'[一-鿿]', t):
             english.append((n, t[:100]))
     for fc in r.xpath('//figcaption'):

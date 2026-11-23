@@ -1,9 +1,12 @@
-"""Production Pipeline Fundamentals: extract translation units from the archived source EPUB.
+"""Extract translation units from an archived publisher EPUB (semantic XHTML, no OCR).
 
-Source is a clean semantic XHTML EPUB (no OCR). Each translatable leaf block becomes one unit.
+Usage: python scripts/epub_extract.py --job jobs/<id>.toml
+Optional job keys: [epub] skip_files = [...], preserve_files = [...] (spine hrefs).
+Source EPUB: the first file in work/<id>/sources/manifest.json. Each translatable leaf block becomes one unit.
 Pagebreak spans are removed from unit text and kept as anchor ids for the builder.
 """
 import hashlib
+import html
 import json
 import re
 import sys
@@ -13,13 +16,14 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work' / 'production-pipeline-fundamentals-zh'
+from book_job import load_job
+JOB, WORK = load_job()
 XH = 'http://www.w3.org/1999/xhtml'
 EP = 'http://www.idpf.org/2007/ops'
 NS = {'x': XH, 'epub': EP}
 BLOCK = {'p', 'h1', 'h2', 'h3', 'h4', 'li', 'dt', 'dd', 'figcaption', 'td', 'th'}
-SKIP_FILES = {'cover.xhtml', 'halftitle.xhtml', 'Toc.xhtml', 'nav.xhtml', 'fm-chapter1.xhtml'}
-PRESERVE_FILES = {'copyright.xhtml'}
+SKIP_FILES = set(JOB.get('epub', {}).get('skip_files', ['cover.xhtml', 'halftitle.xhtml', 'Toc.xhtml', 'nav.xhtml']))
+PRESERVE_FILES = set(JOB.get('epub', {}).get('preserve_files', ['copyright.xhtml']))
 DROP_ATTRS = {'role', 'aria-label', f'{{{EP}}}type', 'title'}
 
 
@@ -60,7 +64,7 @@ def inner_html(el):
                 if attr in DROP_ATTRS:
                     del node.attrib[attr]
     etree.cleanup_namespaces(clone)
-    parts = [clone.text or '']
+    parts = [html.escape(clone.text or '', quote=False)]
     for child in clone:
         parts.append(etree.tostring(child, encoding='unicode', with_tail=True))
     text = ''.join(parts)
@@ -145,7 +149,10 @@ def main():
                 continue
             if name in PRESERVE_FILES:
                 kind = 'copyright'
-            units.append({'id': f'{stem}-{n:04d}', 'file': name, 'kind': kind,
+            extra = {}
+            if kind == 'index-term':
+                extra['index_level'] = 'sub' if len(el.xpath('ancestor::x:li', namespaces=NS)) > 1 else 'main'
+            units.append({**extra, 'id': f'{stem}-{n:04d}', 'file': name, 'kind': kind,
                           'path': tree.getpath(el), 'anchors': anchors,
                           'source': source, 'source_sha256': sha(source)})
     data = {'book_source_sha256': book_sha, 'spine': files, 'units': units}
@@ -159,7 +166,8 @@ def main():
         if not us:
             continue
         payload = {'book_source_sha256': book_sha, 'file': f['file'], 'title': f['title'],
-                   'units': [{k: u[k] for k in ('id', 'kind', 'source', 'source_sha256')} for u in us]}
+                   'units': [{k: u[k] for k in ('id', 'kind', 'source', 'source_sha256', 'index_level') if k in u}
+                             for u in us]}
         (batch_dir / f"source-{f['file'].rsplit('.', 1)[0]}.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=1), encoding='utf-8')
         stats[f['file']] = {'units': len(us), 'chars': sum(len(u['source']) for u in us)}

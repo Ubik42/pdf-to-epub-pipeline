@@ -1,4 +1,6 @@
-"""Validate and import chapter translations for Production Pipeline Fundamentals.
+"""Validate and import unit translations for an EPUB/XHTML-sourced book.
+
+Usage: python scripts/unit_translation.py --job jobs/<id>.toml check|import|status [stems...]
 
 Translation file: editing/translated/<stem>.json
   {"file": "ch2.xhtml", "producer": "...", "records": {id: html}, "merged_with_previous": [ids], "notes": [...]}
@@ -13,7 +15,8 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work' / 'production-pipeline-fundamentals-zh'
+from book_job import load_job
+JOB, WORK = load_job()
 PRODUCERS = {'claude_main_session', 'claude_same_model_subagent'}
 
 
