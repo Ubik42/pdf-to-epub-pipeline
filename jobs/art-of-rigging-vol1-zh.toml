@@ -1,0 +1,43 @@
+id = "art-of-rigging-vol1-zh"
+title = "绑定的艺术：第一卷（个人学习中译稿）"
+original_title = "The Art of Rigging: A Definitive Guide to Character Technical Direction with Alias Maya, Volume I"
+author = "Kiaran Ritchie; Jake Callery; Karim Biri"
+publisher = "CG Toolkit"
+original_isbn = "9780976800309"
+language = "zh-CN"
+privacy = "personal_study_only"
+
+[source]
+pdf = 'D:\Text\_tools\ebook-workbench\work\art-of-rigging-vol1-zh\sources\The Art of Rigging Volume I.pdf'
+original_pdf = 'D:\text\PDFBookInbox\The Art of Rigging Volume I.pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
+sha256 = "28b7788bf6d3c6a8d7447deb7dceb49b0bf92505b2c17769e95aa44ec1035910"
+bytes = 10178738
+pages = 129
+kind = "native_text_spreads_four_columns_graphical_layout"
+
+[processing]
+extractor = "PyMuPDF native text/fonts/colors/geometry; current assistant visual spread review"
+translator = "current Codex assistant: direct English-to-Chinese reading, translation and review"
+direct_codex_full_translation = true # 2,806/2,806 current-assistant records; not a layout/reader acceptance claim.
+remote_upload = false # No additional translation service/cloud sync/public upload; read text enters current Codex context.
+page_aligned = false
+preserve_pdf_page_anchors = true
+continuous_chapter_reflow = true
+
+[paths]
+html = 'work\art-of-rigging-vol1-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+selfmade_html_name = '绑定的艺术：第一卷（The Art of Rigging）（HTML）'
+work = 'work\art-of-rigging-vol1-zh'
+source_json = 'work\art-of-rigging-vol1-zh\source.json'
+structured_json = 'work\art-of-rigging-vol1-zh\structured.json'
+translations = 'work\art-of-rigging-vol1-zh\agent-translations.jsonl'
+draft_epub = 'work\art-of-rigging-vol1-zh\candidate.epub'
+publish_epub = 'D:\text\BookInbox\绑定的艺术：第一卷--Kiaran Ritchie 等--中译校对稿.epub'
+selfmade_name = '绑定的艺术：第一卷（The Art of Rigging）.epub'
+
+[quality]
+status = "personal_study_epub_delivered_and_library_verified"
+require_all_logical_units_edited = true
+require_epubcheck = true
+require_reader_smoke_test = true
+publication_grade_human_review = false

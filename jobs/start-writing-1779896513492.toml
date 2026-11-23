@@ -1,0 +1,31 @@
+id = "start-writing-1779896513492"
+title = "开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）"
+author = "劳丽·拉姆森"
+language = "zh-CN"
+privacy = "personal_study_only"
+[source]
+pdf = 'D:/text/KoodoLib/book/1779896513492.pdf'
+sha256 = "ec4c994c77ee902c04cdfbcd8acf2bcddc354cb854b32d540ef294a537e7d91f"
+pages = 353
+isbn = "9787300219752"
+publisher = "中国人民大学出版社"
+edition = "2016年1月第1版第1次印刷"
+[processing]
+ocr_backend = "mineru_ocr"
+translation_provenance = "published_chinese_translation"
+direct_codex_full_translation = false
+[paths]
+html = 'work\start-writing-1779896513492\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+selfmade_html_name = '开始写吧！科幻、奇幻、惊悚小说创作（HTML）'
+work_dir = 'D:/text/_tools/ebook-workbench/work/start-writing-1779896513492'
+publish_epub = 'D:/text/BookInbox/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub'
+selfmade_name = "开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub"
+obsidian_note = 'D:/Obsidian/Text/书库/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.md'
+koodo_key = "1791098688439"
+original_koodo_key = "1779896513492"
+[quality]
+status = "complete"
+full_word_by_word_source_proofread = false
+full_extracted_text_read = true
+source_visual_checks = true
+reader_verified = true

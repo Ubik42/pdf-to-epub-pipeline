@@ -1,0 +1,31 @@
+id = "mankiw-macro-10-zh"
+title = "经济学原理（第10版）：宏观经济学分册"
+author = "N.格里高利·曼昆"
+translator = "梁小民、梁砾"
+publisher = "北京大学出版社"
+published = "2025-09"
+isbn = "9787301361221"
+language = "zh-CN"
+[source]
+pdf = 'D:/Downloads/经济学原理(第10版)_宏观经济学分册 -- [美] N_格里高利·曼昆;梁小民、梁砾 译 -- 2025 -- 北京：北京大学出版社 -- isbn13 9787301361221 -- 80f0ce61a4935dc385ce2f8d643c6b83 -- Anna’s Archive.pdf'
+sha256 = "a8f99123b93c237af7a43cbe53a7416ef0ec4aa2c6f270e4890e3fb14cc584c6"
+bytes = 116997272
+pages = 409
+kind = "scan_with_unreliable_partial_ocr"
+[processing]
+primary = "local MinerU standard"
+ocr_mode = "ocr"
+remote_upload = false
+translation_provenance = "published_chinese_translation"
+batch_pages = 128
+segment_pages = 32
+[paths]
+html = 'work\mankiw-macro-10-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+selfmade_html_name = '经济学原理（第10版）宏观经济学分册（HTML）'
+work_dir = 'D:/text/_tools/ebook-workbench/work/mankiw-macro-10-zh'
+publish_epub = 'D:/text/BookInbox/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'
+selfmade_name = "经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub"
+[quality]
+status = "validated_proofreading_edition"
+full_source_proofread = false
+reader_verified = true

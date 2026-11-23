@@ -1,0 +1,28 @@
+const fs=require('node:fs');const path=require('node:path');const crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
+const {chromium}=require(require.resolve('playwright',{paths:['C:/Users/Ubik/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules']}));
+const work='D:/text/_tools/ebook-workbench/work/adler-orchestration-zh';const root=path.join(work,'review','html-front');
+(async()=>{
+ const build=JSON.parse(fs.readFileSync(path.join(root,'build.json'),'utf8'));const browser=await chromium.launch({channel:'chrome',headless:true});
+ const page=await browser.newPage({viewport:{width:1280,height:1000},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(String(e)));const requests=[];page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+ const evidence={html_sha256:build.output_sha256,scope:build.scope,checks:{},screenshots:[],full_content_tiles:[]};
+ function requirePass(name,value){evidence.checks[name]=value;if(!value)throw Error(name);}
+ async function capture(name){const file=path.join(root,name+'.png');await page.screenshot({path:file});evidence.screenshots.push(file);}
+ async function chapter(id){await page.goto(pathToFileURL(build.output).href+'#'+id);await page.waitForFunction(id=>[...document.querySelectorAll('.book-chapter')].filter(e=>!e.hidden).length===1&&!document.getElementById(id).hidden,id);await page.evaluate(async()=>{await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode().catch(()=>{})));});}
+ try{
+ await chapter('chapter-01');await capture('desktop-chapter-01');
+ const width=await page.locator('.reader').evaluate(e=>e.getBoundingClientRect().width);evidence.desktop_body_width=width;requirePass('desktop_body_at_least_850px',width>=850);
+ requirePass('images_loaded',await page.locator('.book-chapter img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0)));
+ await page.getByRole('button',{name:'目录',exact:true}).click();requirePass('directory_modal_open',await page.locator('#contents').evaluate(e=>e.open));await capture('desktop-directory');
+ requirePass('directory_does_not_shrink_body',await page.locator('.reader').evaluate(e=>e.getBoundingClientRect().width)===width);
+ await page.locator('#toc-search').fill('定弦');await page.locator('#contents a').filter({hasText:/^定弦$/}).click();requirePass('directory_closed_after_selection',await page.locator('#contents').evaluate(e=>!e.open));requirePass('correct_chapter',await page.locator('#chapter-02').isVisible());
+ await chapter('chapter-02');await capture('desktop-chapter-02');
+ await page.locator('#chapter-02 figure img').nth(4).click();requirePass('image_dialog_open',await page.locator('#score-view').evaluate(e=>e.open));await capture('score-fit');await page.getByRole('button',{name:'原图尺寸',exact:true}).click();requirePass('original_image_mode',await page.locator('#score-stage').evaluate(e=>e.classList.contains('original')));await capture('score-original');await page.keyboard.press('Escape');requirePass('escape_closes_image',await page.locator('#score-view').evaluate(e=>!e.open));requirePass('focus_restored',await page.evaluate(()=>document.activeElement.tagName==='IMG'));
+ await chapter('chapter-02');await page.getByRole('button',{name:'深色',exact:true}).click();await page.getByRole('button',{name:'放大字号',exact:true}).click();await capture('dark-larger');requirePass('theme_and_size',await page.evaluate(()=>document.body.classList.contains('dark')&&getComputedStyle(document.documentElement).getPropertyValue('--font-size').trim()==='22px'));
+ await page.setViewportSize({width:390,height:844});await chapter('chapter-02');await capture('mobile-chapter-02');evidence.mobile_body_width=await page.locator('.reader').evaluate(e=>e.getBoundingClientRect().width);requirePass('mobile_no_horizontal_overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));requirePass('mobile_body_at_least_350px',evidence.mobile_body_width>=350);
+ await page.getByRole('button',{name:'目录',exact:true}).click();await capture('mobile-directory');await page.keyboard.press('Escape');requirePass('escape_closes_directory_with_search',await page.locator('#contents').evaluate(e=>!e.open));
+ await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.body.classList.remove('dark');document.documentElement.style.setProperty('--font-size','21px');});
+ await page.setViewportSize({width:1280,height:1000});
+ for(const item of build.chapters){await chapter(item.id);requirePass('unobstructed_'+item.id,await page.locator('dialog[open]').count()===0);const height=await page.evaluate(()=>document.documentElement.scrollHeight);for(let index=0,y=0;y<height;index++,y+=920){await page.evaluate(y=>scrollTo(0,y),y);const file=path.join(root,`${item.id}-${String(index+1).padStart(3,'0')}.png`);await page.screenshot({path:file});evidence.full_content_tiles.push({chapter:item.id,index:index+1,y,file,natively_reviewed:false});}}
+ requirePass('no_script_errors',errors.length===0);requirePass('no_network_dependencies',requests.length===0);requirePass('current_output_hash',crypto.createHash('sha256').update(fs.readFileSync(build.output)).digest('hex')===build.output_sha256);evidence.functional_pass=true;evidence.visual_review_complete=false;
+ }catch(error){evidence.error=String(error.stack);process.exitCode=1;}finally{fs.writeFileSync(path.join(root,'browser-qa.json'),JSON.stringify(evidence,null,2));await browser.close();console.log(JSON.stringify({functional_pass:evidence.functional_pass,checks:evidence.checks,tiles:evidence.full_content_tiles.length,error:evidence.error}));}
+})();

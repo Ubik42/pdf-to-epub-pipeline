@@ -1,0 +1,34 @@
+id = "adler-orchestration-zh"
+title = "配器法教程（第三版·上下册）"
+language = "zh-CN"
+privacy = "personal_study_only"
+
+[processing]
+translation_provenance = "existing_published_chinese_translation"
+direct_codex_full_translation = false
+ocr_backend = "local_mineru_standard"
+source_pdf = 'D:\text\_tools\ebook-workbench\work\adler-orchestration-zh\sources\配器法教程 (塞缪尔 阿德勒) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+original_source_pdf = 'D:\Downloads\配器法教程 (塞缪尔 阿德勒) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+source_archive_manifest = 'D:\text\_tools\ebook-workbench\work\adler-orchestration-zh\sources\manifest.json'
+supplement_pdf = 'D:\text\_tools\ebook-workbench\work\adler-orchestration-zh\sources\配器法教程 第三版 下册 (塞缪尔·阿德勒) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+source_sha256 = "b961b83bb70de805f58c295502bba00aa18c2d2ce7bbdb236b15218b7109a703"
+
+[paths]
+html = 'work\adler-orchestration-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+selfmade_html_name = '配器法教程（第三版·上下册）（HTML）'
+publish_epub = 'D:\text\BookInbox\配器法教程（第三版·上下册）--塞缪尔·阿德勒--自制校对稿.epub'
+selfmade_name = '配器法教程（第三版·上下册）.epub'
+
+[library]
+existing_key = "1781346553329"
+existing_title = "配器法教程"
+reuse_original_pdf_catalogue = true
+
+[quality]
+status = "delivered_proofreading_edition"
+source_pdf_pages = 812
+chapters = 19
+printed_sections = 120
+appendices = 2
+full_word_by_word_source_proofread = false
+reader_verified = true

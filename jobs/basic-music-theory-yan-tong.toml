@@ -1,0 +1,30 @@
+id = "basic-music-theory-yan-tong"
+title = "基本乐理教程（第二版修订本）"
+language = "zh-CN"
+privacy = "personal_study_only"
+
+[processing]
+translation_provenance = "original_chinese_book"
+direct_codex_full_translation = false
+ocr_backend = "local_mineru_standard_with_original_score_crops"
+source_pdf = 'D:\text\_tools\ebook-workbench\work\basic-music-theory-yan-tong\sources\基本乐理教程 (晏成佺、童忠良) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+source_sha256 = "424e5539f408413566de8837e995f07bcd1c330c945decf2ec1e69884dfb880e"
+
+[paths]
+html = 'work\basic-music-theory-yan-tong\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+selfmade_html_name = '基本乐理教程（第二版修订本）（HTML）'
+publish_epub = 'D:\text\BookInbox\基本乐理教程（第二版修订本）--晏成佺、童忠良.epub'
+selfmade_name = '基本乐理教程（第二版修订本）.epub'
+
+[library]
+existing_key = "1791928868543"
+existing_title = "基本乐理教程（第二版修订本）"
+reuse_original_pdf_catalogue = true
+
+[quality]
+status = "delivered"
+source_pdf_pages = 309
+chapters = 16
+appendices = 3
+full_word_by_word_source_proofread = true
+reader_verified = true
