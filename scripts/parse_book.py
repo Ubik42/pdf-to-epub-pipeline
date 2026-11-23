@@ -29,6 +29,7 @@ def main() -> int:
     parser.add_argument("--tier", default="standard")
     parser.add_argument("--expected-sha256", default="")
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--combined-output", type=Path)
     args = parser.parse_args()
 
     args.work_dir.mkdir(parents=True, exist_ok=True)
@@ -80,7 +81,8 @@ def main() -> int:
             print(f"STOP: {name} failed after retries", flush=True)
             return 1
 
-    combined = args.work_dir.parent / "运筹学（第5版）.md"
+    combined = args.combined_output or args.work_dir.parent / f"{args.pdf.stem}.md"
+    combined.parent.mkdir(parents=True, exist_ok=True)
     combined.write_text(
         "\n\n".join(part.read_text(encoding="utf-8").strip() for part in segments) + "\n",
         encoding="utf-8",

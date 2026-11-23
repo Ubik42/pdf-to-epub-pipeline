@@ -28,6 +28,7 @@ CHAPTER_MARKER = re.compile(
 )
 CHAPTER_BARE = re.compile(r"(?m)^#\s+第\s*(\d+)\s*章[ \t]*$\n(?:[ \t]*\n)*^##[ \t]+(.+?)[ \t]*$")
 CHAPTER_START = re.compile(r"(?m)^#[ \t]+第\s*(\d+)\s*章(?:[ \t]+([^\n]+))?[ \t]*$")
+APPENDIX_START = re.compile(r"(?m)^#[ \t]+附录[ \t]*([A-Z])(?:[ \t]+([^\n]+))?[ \t]*$")
 TOC_CHAPTER = re.compile(r"(?m)^-\s+第\s*(\d+)\s*章\s+(.+)$")
 TOC_SECTION = re.compile(r"(?m)^-\s+(\d+\.\d+)\s+(.+)$")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -48,6 +49,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cover", type=Path)
     parser.add_argument("--title", required=True)
     parser.add_argument("--author", required=True)
+    parser.add_argument("--translator", default="")
     parser.add_argument("--isbn", required=True)
     parser.add_argument("--publisher", default="")
     parser.add_argument("--date", default="")
@@ -59,6 +61,11 @@ def normalize_chapter_headings(source: str) -> str:
     source = source.replace("\r\n", "\n").replace("\r", "\n")
     source = CHAPTER_MARKER.sub(lambda m: f"# 第{m.group(1)}章 {m.group(2).strip()}", source)
     source = CHAPTER_BARE.sub(lambda m: f"# 第{m.group(1)}章 {m.group(2).strip()}", source)
+    source = re.sub(
+        r"(?m)^#\s+(\d{1,2})\s+([^\n]+?)\s*$",
+        lambda m: f"# 第{m.group(1)}章 {m.group(2).strip()}",
+        source,
+    )
     # MinerU marked chapter 1 explicitly in this book, but later chapter titles
     # often appear as plain level-two headings. Use the printed contents as the
     # authority for their numbering and names, without changing body text.
@@ -75,7 +82,7 @@ def normalize_chapter_headings(source: str) -> str:
 
 
 def split_sections(source: str) -> list[Section]:
-    matches = list(CHAPTER_START.finditer(source))
+    matches = sorted([*CHAPTER_START.finditer(source), *APPENDIX_START.finditer(source)], key=lambda match: match.start())
     sections: list[Section] = []
     if not matches:
         return [Section("正文", source)]
@@ -86,9 +93,10 @@ def split_sections(source: str) -> list[Section]:
 
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
-        chapter_no = match.group(1)
-        chapter_name = (match.group(2) or "").strip()
-        title = f"第{chapter_no}章" + (f" {chapter_name}" if chapter_name else "")
+        section_name = (match.group(2) or "").strip()
+        title = (f"第{match.group(1)}章" if match.re is CHAPTER_START else f"附录 {match.group(1)}")
+        if section_name:
+            title += f" {section_name}"
         sections.append(Section(title, source[match.start() : end].strip()))
     # The references are a separate entry in the printed contents, not part
     # of chapter 14, even when the parser left them in its final page segment.
@@ -151,42 +159,67 @@ def add_navigation_targets(content: str, section: Section, allowed: list[str]) -
     return content, found
 
 
+def add_numbered_navigation_targets(content: str, chapter_number: int) -> tuple[str, list[tuple[str, str]]]:
+    """Build subchapter links when the printed TOC has an unreliable layout."""
+    found: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def heading(match: re.Match[str]) -> str:
+        level, inner = match.groups()
+        label = plain_label(inner)
+        number = re.match(r"^(\d+\.\d+(?:\.\d+)?)(?![\d.])(?:\s|$)", label)
+        if not number or int(number.group(1).split(".")[0]) != chapter_number:
+            return match.group(0)
+        key = number.group(1)
+        if key in seen:
+            return match.group(0)
+        seen.add(key)
+        anchor = "sec-" + key.replace(".", "-")
+        found.append((anchor, label.replace("$", "")))
+        return f'<h{level} id="{anchor}">{inner}</h{level}>'
+
+    content = re.sub(r"<h([23])>(.*?)</h\1>", heading, content, flags=re.DOTALL)
+    return content, found
+
+
 def style_semantic_blocks(content: str) -> str:
     """Associate adjacent captions with their figure/table and emphasize labels."""
 
+    caption_number = r"\d+(?:\.\d+|[-–]\d+)"
+
     def figure(match: re.Match[str]) -> str:
         caption = match.group(2)
-        if not re.match(r"^图\s*\d+\s*[-–]\s*\d+", plain_label(caption)):
+        if not re.match(rf"^图\s*{caption_number}(?:\s|$)", plain_label(caption)):
             return match.group(0)
         image = re.sub(r' alt=""', f' alt="{html.escape(plain_label(caption), quote=True)}"', match.group(1), count=1)
         return f'<figure class="book-figure">{image}<figcaption>{caption}</figcaption></figure>'
 
-    content = re.sub(r"<p>(<img\b[^>]*?/>)</p>\s*<p>([^<]*?)</p>", figure, content)
+    content = re.sub(r"<p>(<img\b[^>]*?/>)</p>\s*<p>((?:(?!</p>).)*?)</p>", figure, content, flags=re.DOTALL)
 
     def table(match: re.Match[str]) -> str:
         caption = match.group(1)
-        if not re.match(r"^表\s*\d+\s*[-–]\s*\d+", plain_label(caption)):
+        if not re.match(rf"^表\s*{caption_number}(?:\s|$)", plain_label(caption)):
             return match.group(0)
         return f'<table class="book-table"><caption>{caption}</caption>'
 
-    content = re.sub(r"<p>([^<]*?)</p>\s*<table>", table, content)
+    content = re.sub(r"<p>((?:(?!</p>).)*?)</p>\s*<table>", table, content, flags=re.DOTALL)
 
     def loose_caption(match: re.Match[str]) -> str:
         label = plain_label(match.group(1))
-        if len(label) > 80 or any(mark in label for mark in "。！？:："):
+        if len(label) > 300:
             return match.group(0)
-        if re.match(r"^图\s*\d+\s*[-–]\s*\d+", label):
+        if re.match(rf"^图\s*{caption_number}(?:\s|$)", label):
             return f'<p class="figure-caption">{match.group(1)}</p>'
-        if re.match(r"^表\s*\d+\s*[-–]\s*\d+", label):
+        if re.match(rf"^表\s*{caption_number}(?:\s|$)", label):
             return f'<p class="table-caption">{match.group(1)}</p>'
         return match.group(0)
 
-    content = re.sub(r"<p>([^<]*?)</p>", loose_caption, content)
+    content = re.sub(r"<p>((?:(?!</p>).)*?)</p>", loose_caption, content, flags=re.DOTALL)
 
     def example(match: re.Match[str]) -> str:
         return f'<p class="example-lead"><strong class="example-label">{match.group(1)}</strong>'
 
-    content = re.sub(r"<p>(例\s*\d+\s*[-–]\s*\d+)(?!\s*(?:和|与|及|、))(?=\s|（|\()", example, content)
+    content = re.sub(r"<p>(例\s*\d+(?:\.\d+|\s*[-–]\s*\d+))(?!\s*(?:和|与|及|、))(?=\s|（|\()", example, content)
     return content
 
 
@@ -281,6 +314,8 @@ def main() -> None:
     book.set_title(args.title)
     book.set_language(args.language)
     book.add_author(args.author)
+    if args.translator:
+        book.add_author(args.translator, role="trl", uid="translator")
     if args.publisher:
         book.add_metadata("DC", "publisher", args.publisher)
     if args.date:
@@ -329,7 +364,11 @@ th { text-align: center; }
         chapter_number = re.match(r"第(\d+)章", section.title)
         targets: list[tuple[str, str]] = []
         if chapter_number:
-            content, targets = add_navigation_targets(content, section, toc_sections.get(int(chapter_number.group(1)), []))
+            chapter_id = int(chapter_number.group(1))
+            if chapter_id in toc_sections:
+                content, targets = add_navigation_targets(content, section, toc_sections[chapter_id])
+            else:
+                content, targets = add_numbered_navigation_targets(content, chapter_id)
         content = style_semantic_blocks(content)
         chapter = epub.EpubHtml(
             title=section.title,

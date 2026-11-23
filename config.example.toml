@@ -1,7 +1,8 @@
 [paths]
 input = "D:/text/PDFBookInbox"
 publish = "D:/text/BookInbox"
-work = "D:/text/_tools/pdf_to_epub_pipeline/work"
+selfmade = "D:/text/Selfmade"
+work = "D:/text/_tools/ebook-workbench/work"
 
 [routing]
 native_text_min_coverage = 0.90
@@ -19,3 +20,21 @@ require_epubcheck = true
 require_koodo_smoke_test = true
 block_publish_on_missing_pages = true
 block_publish_on_unresolved_warnings = true
+
+[translation]
+producer = "codex_current_assistant"
+require_full_source_reading = true
+allow_external_translation_api = false
+allow_local_model_batch_translation = false
+preserve_original_copyright = true
+
+[style]
+preserve_source_colors_and_spacing = true
+number_section_headings = true
+part_shares_first_chapter = true
+# Per-book evidence overrides; not a global mandatory red theme.
+
+[delivery]
+selfmade_link_type = "symlink"
+maintain_selfmade = true
+automatic_cloud_sync = false
