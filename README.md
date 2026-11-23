@@ -42,15 +42,14 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `D:\text\PDFBookInbox` | 待处理 PDF |
-| `D:\Downloads` | 其他来源文件（EPUB 等）的接收位置；制作前复制归档 |
+| `D:\text\BookInbox` | 统一收件箱：待制作的源 PDF/EPUB 与 EPUB 成品（原 `PDFBookInbox` 已并入）；制作前把源文件复制归档进任务 `sources/` |
+| `D:\Downloads` | 也可作为源文件接收位置 |
 | `work/<book_id>/` | 原件、提取、修订、成品与检查记录；不提交 Git |
 | `work/<book_id>/exports/html-front/` | HTML 阅读版（默认成品） |
-| `D:\text\BookInbox` | EPUB 成品（次要），交给本机书库工作流 |
-| `D:\text\Selfmade` | 自制阅读版入口：HTML 目录链接与 EPUB 文件链接，不另存副本 |
+| `D:\text\Selfmade` | 自制阅读版入口：HTML 为指向 `index.html` 的 `.lnk` 快捷方式，EPUB 为文件符号链接；不另存副本 |
 | `templates/html-book/` | 默认 HTML 模板；`templates/html-reader/` 为谱例书单页变体 |
 
-本机 Text 链路：用户提供 PDF 或 EPUB；本工程制作 HTML（默认）或 EPUB；成品经 Selfmade 链接阅读；EPUB 可再由 obsidian-book-library 流程入 Koodo 与 Obsidian。GitHub 私有仓库和知乎草稿只在用户指定时使用。
+本机 Text 链路：用户把 PDF 或 EPUB 放进 BookInbox 或 Downloads；本工程制作 HTML（默认）或 EPUB；成品经 Selfmade 链接阅读；EPUB 可再由 obsidian-book-library 流程入 Koodo 与 Obsidian。GitHub 私有仓库和知乎草稿只在用户指定时使用。
 
 ## 核心决策
 

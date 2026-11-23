@@ -51,7 +51,8 @@
 | HTML 单页切章 | `adler_html_front.py` + `templates/html-reader/` | 谱例书的单页切章变体 |
 | HTML 静态检查 | `html_qa.py` | 链接、残留英文、图注 |
 | EPUB 构建 | `build_epub.py` 与各书适配器 | 次要格式 |
-| 本地书库链接 | `sync_selfmade.py` | HTML 建目录链接，EPUB 建文件链接 |
+| 任务目录整理 | `tidy_task_root.py` | 把任务根目录未被引用的零散文件归档 |
+| 本地书库链接 | `sync_selfmade.py` | HTML 建指向 index.html 的 `.lnk` 快捷方式，EPUB 建文件符号链接 |
 | 发布（仅用户指定） | `publish_github_private.py`、`export_zhihu_draft.py` | 见 DELIVERY |
 
 带书名前缀的脚本（`adler_*`、`mankiw_*`、`basic_music_*`、`sunbird_*`、`art_rigging*`）是单书适配器。其中 `*_koodo_revision.mjs`、`*_reader_qa.mjs`、`*_live_reader.mjs`、`reader_smoke_*.mjs` 等通过 `koodo_sync_automation` 的隐藏 Koodo runtime 做 EPUB 阅读器验收与书库修订。新书先复用通用入口；确实需要专用处理时再建适配器，不为统一接口另建框架。

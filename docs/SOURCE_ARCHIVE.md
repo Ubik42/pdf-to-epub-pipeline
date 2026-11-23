@@ -6,7 +6,7 @@
 
 - `sources/` 保存主 PDF、补充 PDF、补页图片，以及实际作为内容来源的其他文件。助手保留原始文件名和文件字节。
 - `sources/manifest.json` 保存每个文件的角色、最初路径、归档相对路径、SHA-256、字节数、归档时间及版本或使用范围说明。补页记录必须说明原书页码和对应 PDF 页码。
-- `PDFBookInbox` 和 Downloads 是接收文件的位置。任务的长期制作路径指向 `sources/` 中的文件。
+- `BookInbox` 和 Downloads 是接收文件的位置（`PDFBookInbox` 已于 2026-11-22 并入 `BookInbox`）。任务的长期制作路径指向 `sources/` 中的文件。
 - `source-scans`、OCR 结果、页图和 Koodo 备份分别保存各自的处理结果。助手仍须保存完整的来源 PDF。
 - BookInbox 保存唯一当前 EPUB 成品，Selfmade 保存成品符号链接。原始文件归档属于制作证据，与成品链接规则分别执行。
 

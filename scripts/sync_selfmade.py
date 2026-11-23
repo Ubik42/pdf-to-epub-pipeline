@@ -1,11 +1,13 @@
-"""Idempotent symbolic-link collection of registered self-made reading editions.
+"""Idempotent collection of registered self-made reading editions in D:\\text\\Selfmade.
 
-HTML editions ([paths].html -> exports/html-front/index.html) get a directory link named
-`selfmade_html_name` (default: "<title>（HTML）"). EPUB outputs ([paths].publish_epub) keep file links.
+HTML editions ([paths].html -> exports/html-front/index.html) get a Windows shortcut
+`<selfmade_html_name>.lnk` (default name "<title>（HTML）") that opens index.html directly.
+EPUB outputs ([paths].publish_epub) keep symbolic file links.
 """
 import argparse
 import json
 import os
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -37,25 +39,52 @@ def ensure_link(target, directory=SELFMADE, name=None, apply=False):
     return {'link': str(link), 'target': str(target), 'status': 'created' if apply else 'would_create'}
 
 
-def ensure_dir_link(target, directory=SELFMADE, name=None, apply=False):
-    target = Path(target).resolve(strict=True)
-    if not (target / 'index.html').is_file():
-        raise ValueError('Not an HTML edition directory: ' + str(target))
+def _ps(script):
+    r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', script],
+                       capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip())
+    return r.stdout.strip()
+
+
+def _lnk_target(link):
+    p = str(link).replace("'", "''")
+    return _ps(f"[Console]::OutputEncoding=[Text.Encoding]::UTF8; (New-Object -ComObject WScript.Shell).CreateShortcut('{p}').TargetPath")
+
+
+def ensure_html_shortcut(index, directory=SELFMADE, name=None, apply=False):
+    """Windows shortcut (.lnk) straight to index.html.
+
+    A symbolic link would make the browser resolve the page's relative assets against
+    Selfmade instead of the edition folder, so HTML editions use a real shortcut.
+    """
+    index = Path(index).resolve(strict=True)
+    if index.name != 'index.html':
+        raise ValueError('Not an HTML edition entry: ' + str(index))
     directory = Path(directory)
     if directory.is_symlink():
         raise ValueError('Collection directory must not be a symlink')
     if Path(name).name != name or any(c in name for c in '<>:"/\\|?*'):
         raise ValueError('Invalid collection name: ' + name)
-    link = directory / name
+    link = directory / (name + '.lnk')
+    old_dir_link = directory / name  # earlier layout: directory symlink to html-front
+    status = 'unchanged'
     if os.path.lexists(link):
-        if not link.is_symlink() or link.resolve() != target:
-            raise FileExistsError('Refusing to overwrite existing file/link: ' + str(link))
-        return {'link': str(link), 'target': str(target), 'status': 'unchanged'}
-    if apply:
-        link.symlink_to(target, target_is_directory=True)
-        if not link.is_symlink() or link.resolve(strict=True) != target:
-            raise RuntimeError('Symbolic link verification failed: ' + str(link))
-    return {'link': str(link), 'target': str(target), 'status': 'created' if apply else 'would_create'}
+        if Path(_lnk_target(link)).resolve() != index:
+            raise FileExistsError('Refusing to overwrite existing shortcut: ' + str(link))
+    else:
+        status = 'created' if apply else 'would_create'
+        if apply:
+            t, l, w = (str(x).replace("'", "''") for x in (index, link, index.parent))
+            _ps(f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{l}');$s.TargetPath='{t}';"
+                f"$s.WorkingDirectory='{w}';$s.Description='HTML 阅读版';$s.Save()")
+            if Path(_lnk_target(link)).resolve() != index:
+                raise RuntimeError('Shortcut verification failed: ' + str(link))
+    if os.path.lexists(old_dir_link) and old_dir_link.is_symlink() and old_dir_link.resolve() == index.parent:
+        if apply:
+            os.rmdir(old_dir_link)  # removes only the directory symlink itself
+        status += '+old_dir_link_removed' if apply else '+old_dir_link_would_remove'
+    return {'link': str(link), 'target': str(index), 'status': status}
 
 
 def sync(jobs, directory=SELFMADE, apply=False):
@@ -68,7 +97,7 @@ def sync(jobs, directory=SELFMADE, apply=False):
             folder=(ROOT/html).parent
             name=paths.get('selfmade_html_name') or data.get('title','')+'（HTML）'
             if (folder/'index.html').is_file():
-                results.append({'job':data.get('id',job.stem),'format':'html',**ensure_dir_link(folder,directory,name,apply)})
+                results.append({'job':data.get('id',job.stem),'format':'html',**ensure_html_shortcut(folder/'index.html',directory,name,apply)})
             else:
                 results.append({'job':data.get('id',job.stem),'format':'html','status':'missing_output','target':str(folder)})
         if not target:continue

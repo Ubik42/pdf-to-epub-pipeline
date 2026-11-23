@@ -5,11 +5,14 @@ or internal repository, and never enables GitHub Pages.
 
   python scripts/publish_github_private.py --job jobs/<id>.toml --repo <name> [--create] [--dry-run]
 
-Working copy: work/<id>/exports/github-private/ (a git clone of the private repo).
+Working copy: a throwaway clone in work/<id>/temp/github-private/, deleted after the push,
+so exports/ keeps a single copy of the edition.
 Content: exports/html-front/ copied to the repo root, plus a short README.
 """
 import argparse
 import json
+import os
+import stat
 import shutil
 import subprocess
 import tomllib
@@ -55,15 +58,21 @@ def main():
             vis = visibility(full)
     if not a.dry_run and vis != 'PRIVATE':
         raise SystemExit(f'Refusing to push: {full} visibility is {vis}')
-    repo_dir = work / 'exports' / 'github-private'
+    repo_dir = work / 'temp' / 'github-private'
     if a.dry_run:
         print(json.dumps({'repo': full, 'visibility': vis, 'source': str(html_dir), 'working_copy': str(repo_dir)},
                          ensure_ascii=False))
         return
-    if not (repo_dir / '.git').exists():
-        repo_dir.mkdir(parents=True, exist_ok=True)
+    if repo_dir.exists():
+        shutil.rmtree(repo_dir, onerror=lambda f, p, e: (os.chmod(p, stat.S_IWRITE), f(p)))
+    repo_dir.parent.mkdir(parents=True, exist_ok=True)
+    empty = run(['gh', 'api', f'repos/{full}', '-q', '.size']).stdout.strip() == '0'
+    if empty:
+        repo_dir.mkdir()
         run(['git', 'init', '-b', 'main'], cwd=repo_dir)
         run(['git', 'remote', 'add', 'origin', f'https://github.com/{full}.git'], cwd=repo_dir)
+    else:
+        run(['git', 'clone', '--depth', '1', f'https://github.com/{full}.git', str(repo_dir)])
     remote = run(['git', 'remote', 'get-url', 'origin'], cwd=repo_dir).stdout.strip()
     if not remote.rstrip('/').removesuffix('.git').endswith(full):
         raise SystemExit(f'Working copy points to {remote}, expected {full}')
@@ -82,6 +91,7 @@ def main():
         run(['git', 'commit', '-q', '-m', f'HTML reading edition {date.today().isoformat()}'], cwd=repo_dir)
     run(['git', 'push', '-u', 'origin', 'main'], cwd=repo_dir)
     head = run(['git', 'rev-parse', 'HEAD'], cwd=repo_dir).stdout.strip()
+    shutil.rmtree(repo_dir, onerror=lambda f, p, e: (os.chmod(p, stat.S_IWRITE), f(p)))
     record = {'repo': full, 'url': f'https://github.com/{full}', 'visibility': visibility(full),
               'commit': head, 'date': date.today().isoformat(), 'source': str(html_dir)}
     (work / 'review' / 'github-private.json').write_text(json.dumps(record, ensure_ascii=False, indent=1),
