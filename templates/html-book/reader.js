@@ -32,10 +32,14 @@
   label();
   th.onclick=function(){var i=themes.indexOf(root.dataset.theme);root.dataset.theme=themes[(i+1)%3];state.theme=root.dataset.theme;save();label()};
   var lb=document.getElementById('lightbox'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),stage=lb.querySelector('.lb-stage'),mode=document.getElementById('lb-mode'),opener=null;
-  document.querySelectorAll('figure img').forEach(function(im){
-    im.tabIndex=0; im.setAttribute('role','button'); im.setAttribute('aria-label','放大查看图片');
-    function open(){opener=im;img.src=im.src;var fc=im.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:'';img.alt=cap.textContent;stage.classList.remove('orig');mode.textContent='原始尺寸';lb.showModal()}
-    im.onclick=open; im.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+  function zoomable(im){var w=im.naturalWidth||im.width;return im.closest('figure')||w>=240}
+  document.querySelectorAll('main img').forEach(function(im){
+    if(im.closest('a')||im.classList.contains('inline-score'))return;
+    function arm(){if(!zoomable(im)||im.dataset.zoom)return;im.dataset.zoom='1';
+    im.tabIndex=0; im.setAttribute('role','button'); im.setAttribute('aria-label','放大查看图片'); im.style.cursor='zoom-in';
+    im.onclick=open; im.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};}
+    if(im.complete)arm();else im.addEventListener('load',arm);
+    function open(){opener=im;img.src=im.src;var f=im.closest('figure');var fc=f&&f.querySelector('figcaption');cap.textContent=fc?fc.textContent:'';img.alt=cap.textContent;stage.classList.remove('orig');mode.textContent='原始尺寸';lb.showModal()}
   });
   mode.onclick=function(){var o=stage.classList.toggle('orig');mode.textContent=o?'适合窗口':'原始尺寸'};
   document.getElementById('lb-close').onclick=function(){lb.close()};

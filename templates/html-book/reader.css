@@ -115,3 +115,10 @@ dialog#lightbox::backdrop{background:#000c}
 #lb-cap{margin:0;padding:.5rem 1rem;font-size:13px;line-height:1.5;max-height:4.5rem;overflow:auto;text-align:left}
 /* glossary letter groups */
 .doc-abbreviation p.para{font-family:var(--sans);font-weight:700;font-size:1.3rem;color:var(--accent);margin:2em 0 .3em;text-align:left}
+/* full contents on the home page */
+.home-full-toc{font-family:var(--sans)}
+.home-full-toc ol{list-style:none;padding-left:0;margin:.2em 0}
+.home-full-toc ol ol{padding-left:1.3em;font-size:.93em}
+.home-full-toc li{margin:.25em 0}
+.home-full-toc a{color:var(--fg);text-decoration:none}
+.home-full-toc a:hover{color:var(--link);text-decoration:underline}

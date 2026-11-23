@@ -47,6 +47,7 @@
 | EPUB/XHTML 提取 | `epub_extract.py --job jobs/<id>.toml` | 出版社语义化 EPUB，无需 OCR；首例为《电影与游戏制作管线基础》 |
 | 直接译写 | `unit_translation.py`（XHTML 单元）、`agent_translation.py`（PDF 结构单元） | 只做来源与完整性校验，不调用模型 |
 | HTML 构建 | `build_html.py` + `templates/html-book/` | 默认 HTML 模板：每章一页、侧栏目录、字号、三种主题、图片放大 |
+| 已有 EPUB → HTML | `epub_to_html.py --epub ... --out work/<id>/exports/html-front` | 自制 EPUB 的快速转换：内容原样，书内 CSS 限定在 `.book` 下，套用 html-book 外壳；去掉旧 EPUB 的返回注号、本页注、原页对照页 |
 | HTML 单页切章 | `adler_html_front.py` + `templates/html-reader/` | 谱例书的单页切章变体 |
 | HTML 静态检查 | `html_qa.py` | 链接、残留英文、图注 |
 | EPUB 构建 | `build_epub.py` 与各书适配器 | 次要格式 |
