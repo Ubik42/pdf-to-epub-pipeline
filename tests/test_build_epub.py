@@ -1,9 +1,29 @@
 import unittest
 
-from scripts.build_epub import Section, add_navigation_targets, printed_toc, style_semantic_blocks
+from scripts.build_epub import (
+    Section,
+    add_navigation_targets,
+    add_numbered_navigation_targets,
+    normalize_chapter_headings,
+    printed_toc,
+    split_sections,
+    style_semantic_blocks,
+)
 
 
 class EpubStructureTests(unittest.TestCase):
+    def test_numbered_chapters_and_subchapter_bookmarks(self):
+        source = "## 目录\n- 1 音乐与混音 2\n# 1 音乐与混音\n## 1.1 导言\n## 1.1.1 概念\n# 2 混音流程\n"
+        normalized = normalize_chapter_headings(source)
+        self.assertEqual([section.title for section in split_sections(normalized)], ["书前", "第1章 音乐与混音", "第2章 混音流程"])
+        content, targets = add_numbered_navigation_targets("<h2>1.1 导言</h2><h2>1.1.1 概念</h2>", 1)
+        self.assertEqual([anchor for anchor, _ in targets], ["sec-1-1", "sec-1-1-1"])
+        self.assertIn('<h2 id="sec-1-1">', content)
+
+    def test_appendices_are_separate_spine_sections(self):
+        source = "# 第33章 实例\n内容\n# 附录 A 并轨\n附录文字\n# 附录 B 频率表\n表格"
+        self.assertEqual([section.title for section in split_sections(source)], ["第33章 实例", "附录 A 并轨", "附录 B 频率表"])
+
     def test_printed_contents_define_navigation(self):
         source = (
             "- 第2章 线性规划 …… 17\n"
@@ -40,6 +60,16 @@ class EpubStructureTests(unittest.TestCase):
         self.assertEqual(result.count('class="example-label"'), 1)
         self.assertIn('<p class="figure-caption">图2-8</p>', result)
         self.assertIn('<p>图9-7是一个无向图。</p>', result)
+
+    def test_dotted_figure_number_and_inline_formula_caption(self):
+        content = (
+            '<p><img src="../images/a.jpg" alt=""/></p>\n'
+            '<p>图17.34 输入信号 <span class="math-inline"><math><mi>x</mi></math></span> 的变化</p>\n'
+            '<p>例17.2（压缩）说明如下。</p>'
+        )
+        result = style_semantic_blocks(content)
+        self.assertIn('<figcaption>图17.34 输入信号', result)
+        self.assertIn('class="example-label">例17.2</strong>', result)
 
 
 if __name__ == "__main__":
