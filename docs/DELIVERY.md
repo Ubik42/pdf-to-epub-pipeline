@@ -9,7 +9,7 @@
 | 格式 | 成品位置 | Selfmade | 书库 |
 | --- | --- | --- | --- |
 | HTML（默认） | `work/<id>/exports/html-front/`（入口 `index.html`） | 目录符号链接 `<书名>（HTML）` → `html-front` | 不进 Koodo；如有原书书目，在 Obsidian 书目里加阅读链接 |
-| EPUB（次要） | `D:\text\BookInbox\<文件>.epub`（唯一当前成品） | 文件符号链接 → BookInbox 成品 | 用户在 Koodo 中打开导入，再按 obsidian-book-library 接入 Obsidian（Koodo 自动化导入与云同步已删除） |
+| EPUB（次要） | `D:\text\BookInbox\<文件>.epub`（唯一当前成品） | 文件符号链接 → BookInbox 成品 | 按 obsidian-book-library 流程用 `ingest_book.py` 进 Koodo/Obsidian（只做本地导入） |
 
 - `D:\text\Selfmade` 是自制阅读版的统一入口，只放符号链接，不另存副本。HTML 成品留在工程内，不复制到工程外。
 - 在 `jobs/<id>.toml` 的 `[paths]` 登记：HTML 用 `html`（指向 `index.html`）和可选 `selfmade_html_name`；EPUB 用 `publish_epub` 和可选 `selfmade_name`。

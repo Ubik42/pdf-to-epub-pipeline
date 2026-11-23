@@ -53,7 +53,7 @@
 | 本地书库链接 | `sync_selfmade.py` | HTML 建目录链接，EPUB 建文件链接 |
 | 发布（仅用户指定） | `publish_github_private.py`、`export_zhihu_draft.py` | 见 DELIVERY |
 
-带书名前缀的脚本（`adler_*`、`mankiw_*`、`basic_music_*`、`sunbird_*`、`art_rigging*`）是单书适配器。其中依赖已删除的 `koodo_sync_automation` 的 Koodo 阅读器验收与修订脚本（`*_koodo_revision.mjs`、`*_reader_qa.mjs`、`*_live_reader.mjs`、`reader_smoke_*.mjs` 等）自 2026-11-22 起停用，只作历史记录。新书先复用通用入口；确实需要专用处理时再建适配器，不为统一接口另建框架。
+带书名前缀的脚本（`adler_*`、`mankiw_*`、`basic_music_*`、`sunbird_*`、`art_rigging*`）是单书适配器。其中 `*_koodo_revision.mjs`、`*_reader_qa.mjs`、`*_live_reader.mjs`、`reader_smoke_*.mjs` 等通过 `koodo_sync_automation` 的隐藏 Koodo runtime 做 EPUB 阅读器验收与书库修订。新书先复用通用入口；确实需要专用处理时再建适配器，不为统一接口另建框架。
 
 ## 状态记录
 
