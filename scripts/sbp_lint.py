@@ -81,7 +81,8 @@ ELEMENT_ATTRS = {
     'time': {'datetime'}, 'blockquote': {'cite'}, 'q': {'cite'}, 'col': {'span'}, 'colgroup': {'span'},
 }
 SBP_CLASSES = {'sbp-num', 'sbp-label', 'sbp-byline', 'sbp-affiliation', 'sbp-verse', 'sbp-line', 'sbp-drama',
-               'sbp-speech', 'sbp-speaker', 'sbp-direction', 'sbp-original'}
+               'sbp-speech', 'sbp-speaker', 'sbp-direction', 'sbp-original',
+               'sbp-indent-1', 'sbp-indent-2', 'sbp-indent-3'}
 DOC_TYPES = {'titlepage', 'halftitlepage', 'copyright-page', 'dedication', 'epigraph', 'foreword', 'preface',
              'introduction', 'prologue', 'acknowledgments', 'contributors', 'part', 'chapter', 'conclusion',
              'epilogue', 'afterword', 'appendix', 'glossary', 'bibliography', 'endnotes', 'index', 'colophon'}

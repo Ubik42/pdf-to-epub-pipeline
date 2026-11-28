@@ -39,5 +39,17 @@ section[epub\:type~="index"] ul ul{padding-left:1.4em}
 section[epub\:type~="index"] > ul{columns:2 18em;column-gap:2.5em}
 section[epub\:type~="index"] li{break-inside:avoid}
 
+/* 诗：节为段，行用 br 分隔；缩进层级是格律的一部分 */
+.sbp-verse{margin:1.2em 0 1.2em 2em}
+.sbp-verse p{margin:0 0 .9em;text-align:left;text-indent:0}
+.sbp-indent-1{padding-left:1.5em}
+.sbp-indent-2{padding-left:3em}
+.sbp-indent-3{padding-left:4.5em}
+
+/* 书名页、副标题 */
+[epub\:type~="subtitle"]{font-family:var(--sans);font-size:1.05em;margin:.2em 0}
+.home-titlepage{text-align:center;margin-bottom:2rem}
+.home-titlepage figure img{max-height:60vh;width:auto}
+
 /* 保留原文的文档 */
 .sbp-original p{text-align:left;font-family:var(--sans);font-size:.9rem}

@@ -1,0 +1,33 @@
+/* EPUB 基础层：为 sbp.css 提供颜色与字体变量。阅读器可以覆盖字体、字号、行距和颜色。
+   颜色只用于标题、标签和边线；正文颜色继承阅读器设置。 */
+:root{
+  --accent:#a3211b; --muted:#6b645a; --line:#d8d1c4; --box:rgba(180,50,43,.06); --box-edge:#b4322b; --cap:#5d554b;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
+  --sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--accent:#e0766b; --muted:#9a948a; --line:#3a3c40; --box:rgba(224,118,107,.08); --box-edge:#c1554b; --cap:#aaa398}
+}
+body{font-family:var(--serif);line-height:1.75;margin:0 5%}
+h1,h2,h3,h4{font-family:var(--sans);line-height:1.4;page-break-after:avoid;break-after:avoid}
+h1{font-size:1.6em;margin:1.5em 0 1em}
+h2{font-size:1.3em;margin:2em 0 .7em;color:var(--accent)}
+h3{font-size:1.1em;margin:1.6em 0 .5em}
+h4{font-size:1em;margin:1.3em 0 .4em;color:var(--muted)}
+p{margin:.5em 0}
+figure{margin:1.5em 0;text-align:center;page-break-inside:avoid;break-inside:avoid}
+figure img{max-width:100%;height:auto}
+figcaption{font-family:var(--sans);font-size:.85em;line-height:1.6;text-align:left;color:var(--cap)}
+blockquote{margin:1em 0;padding:0 1em;border-left:3px solid var(--line)}
+dt{font-family:var(--sans);font-weight:bold;margin-top:1em}
+dd{margin:.2em 0 0 1em}
+pre,code{font-family:monospace}
+pre{white-space:pre-wrap;word-wrap:break-word}
+table{border-collapse:collapse;margin:1em auto}
+th,td{border:1px solid var(--line);padding:.3em .5em}
+caption{font-weight:bold;margin-bottom:.4em}
+/* 中西文间距：构建器在边界插入 span.sbp-autospace（内含四分之一字宽空格） */
+.sbp-autospace{font-family:serif}
+/* 书名页 */
+section[epub|type~="titlepage"]{text-align:center}
+section[epub|type~="titlepage"] h1,section[epub|type~="titlepage"] h2{color:inherit}

@@ -1,0 +1,30 @@
+# Project Gutenberg（ebookmaker 生成的 EPUB）共用规则。用法：在书的映射表里写 include = ["shared/gutenberg.sbp-map.toml"]。
+# 删除 Gutenberg 的页眉、许可证与商标文字。按 Project Gutenberg 许可证第 1.C 节，去掉全部商标引用后，剩下的是公版文本；
+# 来源在 book.toml 的 source 字段中说明。
+
+[[rule]]
+tag = "header"
+id = "pg-header"
+drop = true
+note = "Project Gutenberg 版权与下载说明"
+
+[[rule]]
+tag = "footer"
+drop = true
+note = "Project Gutenberg 许可证全文"
+
+[[rule]]
+tag = "section"
+id = "pg-footer"
+drop = true
+
+[[rule]]
+tag = "div"
+id = "pg-footer"
+drop = true
+
+[[rule]]
+tag = "p"
+text = "^Produced by "
+drop = true
+note = "制作者署名（记入 book.toml source）"

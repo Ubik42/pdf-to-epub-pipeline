@@ -97,6 +97,7 @@ reason = "原书正文讨论“返回正文”按钮"
 | `sbp-byline` | 章首或专栏中的作者行 |
 | `sbp-affiliation` | 作者单位、职务 |
 | `sbp-verse` / `sbp-line` | 诗：`div.sbp-verse` > 每节一个 `p` > 每行一个 `span.sbp-line`，行间 `br` |
+| `sbp-indent-1`～`3` | 诗行的缩进层级（格律的一部分），与 `sbp-line` 同用 |
 | `sbp-drama` / `sbp-speech` / `sbp-speaker` / `sbp-direction` | 剧本：说话人、台词、舞台说明 |
 | `sbp-original` | 按原文保留、不译的段落或文档（例：英文版权页） |
 
