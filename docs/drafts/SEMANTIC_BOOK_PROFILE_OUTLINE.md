@@ -1,6 +1,6 @@
 # 严格语义书籍规范（暂定名 SBP）草案大纲
 
-> 状态：大纲 v0.1（2026-11-28）。本文件是提案，不是本工程现行规则；现行规则仍以 `EPUB_STYLE_STANDARD.md` 和 `HTML_READING.md` 为准。
+> 状态：大纲 v0.2（2026-11-28）。v0.1 的待定问题已在第 14 节定案。本文件仍是草案；按第 15 节完成迁移前，本工程现行规则仍以 `EPUB_STYLE_STANDARD.md` 和 `HTML_READING.md` 为准。
 >
 > 定位：EPUB 3.4 的一个严格子集（profile），加一套可机器检查的规则，加一条 AI 规范化流水线。规范只约束内容的语义结构；视觉表现由可替换的主题负责。
 
@@ -55,6 +55,7 @@
 
 ## 4. 包结构
 
+- 源文件序列化：XHTML 语法的 HTML5（polyglot）。同一份文件既能被 XML 解析器读取，也是合法的 HTML5；EPUB 直接打包，HTML 阅读版直接套外壳。理由见 14.1。
 - 目录布局：`OEBPS/text/`、`styles/`、`images/`、`fonts/` 的固定位置。
 - 文件命名：小写 ASCII、连字符；禁止只靠大小写区分的文件名（来源：Windows 上 `Index.html` 与 `index.html` 冲突的实际案例）。
 - 一章一个内容文档；超长章节的拆分规则。
@@ -76,8 +77,9 @@
 | 部 / 章 / 节 | `section` + `h1`–`h4` | `part` / `chapter` / `subchapter` | `doc-part` / `doc-chapter` |
 | 章首题词 | `blockquote` | `epigraph` | `doc-epigraph` |
 | 引文 | `blockquote` + `cite` | — | — |
-| 诗 / 韵文 | `div.sbp-verse` 内按行 `span` | — | — |
-| 对话 / 剧本 | 待定 | — | — |
+| 诗 / 韵文 | `div.sbp-verse` > 每节一个 `p` > 每行一个 `span.sbp-line`，行间 `br` | — | — |
+| 小说对话 | 普通 `p`，不加标记 | — | — |
+| 剧本台词 | `div.sbp-drama` > `p.sbp-speech` > `b.sbp-speaker` + 台词；舞台说明 `p.sbp-direction` | — | — |
 | 专栏、提示、定义 | `aside` | `sidebar` / `tip` | `doc-tip` |
 | 例题与解答 | `section.sbp-example` | — | `doc-example` |
 | 图与图注 | `figure` + `figcaption` | — | — |
@@ -109,7 +111,7 @@
 
 - 标点：符合 GB/T 15834；全角标点；引号形态（`“”` 或 `「」`，按书统一）。
 - 数字：符合 GB/T 15835。
-- 中西文间距：由 CSS `text-autospace` 处理，源文件中禁止手动插入空格（规则待讨论）。
+- 中西文间距：源文件中禁止手动插入空格。构建时按目标处理：HTML 阅读版使用 CSS `text-autospace`；EPUB 默认由构建器在中西文边界插入 `span.sbp-autospace`（主题给它定宽度），因为多数 EPUB 阅读器的排版引擎较旧。理由见 14.2。
 - 标点挤压：`text-spacing-trim`；行首行尾禁则。
 - 强调：着重号用 `text-emphasis`，禁止把中文斜体作为唯一强调手段。
 - 注音：`ruby` / `rt` / `rp`。
@@ -171,10 +173,35 @@
 - 示范书：只用公版中文书（版权保护的书和本工程自译稿不得公开）。展示清洗前后对比。
 - 社区：中文电子书读者社区；W3C Publishing Maintenance WG 的 GitHub issue（CJK 语义与样式问题）；EPUB 3.5 的讨论。
 
-## 14. 未决问题
+## 14. 决策记录
 
-1. 规范 HTML 用 XHTML 序列化还是 HTML5 序列化？
-2. 中西文间距交给 CSS 还是写进源文件？主流阅读器对 `text-autospace` 的支持程度需要实测。
-3. 诗、剧本、对话等文学结构的标记方案。
-4. 与本工程现有 `EPUB_STYLE_STANDARD.md` 的关系：合并、替代，还是作为其上游？
-5. 名称与中文名。
+14.1 源文件序列化：XHTML 语法的 HTML5
+- EPUB 内容文档必须是 XHTML。源文件直接用 XHTML 语法，打包时不需要转换，也不会在转换中引入差异。
+- 浏览器可以直接打开同一文件，HTML 阅读版不需要第二种源格式。
+- lint 可以用 lxml 等 XML 工具严格解析；格式错误在源头暴露，不被 HTML 解析器的容错掩盖。
+
+14.2 中西文间距：源文件不写空格，构建时按目标处理
+- 空格是表现，不是语义。写进源文件会让同一本书无法换排版策略，也会干扰检索和 AI 处理。
+- 浏览器端已有 `text-autospace`；EPUB 阅读器的引擎普遍落后，所以 EPUB 构建时用可由主题控制宽度的 `span` 兜底。阅读器支持情况在实现阶段实测后更新本条。
+
+14.3 文学结构
+- 诗：参照 Standard Ebooks 的做法，节用 `p`，行用 `span`，保证窄屏换行时行界仍可辨认。
+- 小说对话不单独标记：对话在中文小说中是普通段落，额外标记只增加 AI 误判的机会。
+- 剧本：说话人与台词分开标记，便于主题做悬挂缩进或表格式排版。
+
+14.4 与本工程现有标准的关系：SBP 作为上游
+- 现有 `EPUB_STYLE_STANDARD.md` 同时规定内容结构和视觉表现，两类规则混在一起；`HTML_READING.md` 主要规定阅读器外壳。
+- 定案：SBP 规定内容层（语义、结构、注释、中文排版规则）；`HTML_READING.md` 和 `EPUB_STYLE_STANDARD.md` 收缩为输出层，只规定各自的外壳、打包和阅读器适配。
+- 迁移步骤见第 15 节。
+
+14.5 名称
+- 暂用 Semantic Book Profile（SBP），中文名“严格语义书籍规范”。公开发布前再定正式名称。
+
+## 15. 迁移计划（本工程内）
+
+1. **规范定稿 v0.3**：补全元素白名单和角色表的全部词条，给每条 MUST 规则编号。
+2. **lint 原型**：在 `scripts/` 新增 `sbp_lint.py`，先实现 L1 的白名单、词表和注释模型检查，输出 JSON。
+3. **试点一本书**：选《电影与游戏制作管线基础》（来源是语义化 EPUB，转换成本最低），生成 SBP 源文件，通过 lint，再用它构建 HTML 阅读版，与现有成品比对。
+4. **构建器改为读 SBP 源**：`build_html.py` 和 `build_epub.py` 都从 `work/<id>/source/`（SBP HTML）构建；`epub_to_html.py` 改为“旧 EPUB → SBP 源”的转换器，不再保留出版社 class。
+5. **拆分现行标准**：把 `EPUB_STYLE_STANDARD.md` 中的内容层规则（导航、标题层级、图表、注释与禁止项）移入 SBP；该文件只保留 EPUB 打包与阅读器适配。同步更新 `ARCHITECTURE.md` 的规则路由表。
+6. **对外仓库**：工程内跑通两到三本书后，把 `spec/`、`sbp_lint`、参考主题和一本公版中文示范书整理成独立的公开仓库。本工程的书籍内容不进入公开仓库。
