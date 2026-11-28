@@ -1,6 +1,8 @@
-# 严格语义书籍规范（SBP）v0.3
+# 严格语义书籍规范（SBP）v0.4
 
-> 状态：草案，供本工程试点使用。设计理由见 [SEMANTIC_BOOK_PROFILE_OUTLINE](SEMANTIC_BOOK_PROFILE_OUTLINE.md)。检查工具：`scripts/sbp_lint.py`；`--list-rules` 输出的规则表与第 9 节一致。
+> 状态：工作草案，本工程内容层的现行规则。设计理由见 [SEMANTIC_BOOK_PROFILE_OUTLINE](drafts/SEMANTIC_BOOK_PROFILE_OUTLINE.md)；转换、检查与构建工具见 [SBP_PIPELINE](SBP_PIPELINE.md)。检查工具 `scripts/sbp_lint.py` 的 `--list-rules` 输出与第 9 节一致。
+>
+> 本规范只规定内容的语义结构。视觉表现由主题负责（本工程见 [PRESENTATION](PRESENTATION.md)），打包由构建器负责（第 10 节）。
 >
 > 用词：**必须**（MUST）、**应当**（SHOULD）、**可以**（MAY）按 RFC 2119 解释。
 
@@ -33,6 +35,10 @@ creators = [{ name = "作者", role = "aut" }]   # role 用 MARC relator 代码
 publisher = "出版社"            # 可选
 identifier = "urn:isbn:..."    # 可选
 source = "来源说明"             # 原件、译写方式等
+date = "1923"                  # 可选：原作出版年
+original_title = "..."         # 可选：译作的原书名
+privacy = "public-domain"      # public-domain | personal：personal 的书不得公开发布
+extensions = { "x-mix-keypoint" = "原书用竖线标出的要点句" }   # 本书使用的 x- 扩展类名及含义
 
 spine = ["title.xhtml", "ch1.xhtml"]   # 阅读顺序
 
@@ -101,7 +107,7 @@ reason = "原书正文讨论“返回正文”按钮"
 | `sbp-drama` / `sbp-speech` / `sbp-speaker` / `sbp-direction` | 剧本：说话人、台词、舞台说明 |
 | `sbp-original` | 按原文保留、不译的段落或文档（例：英文版权页） |
 
-- 书籍专属扩展类名必须以 `x-<书名缩写>-` 开头，并在 book.toml 中说明。
+- 书籍专属扩展类名必须以 `x-<书名缩写>-` 开头，并在 book.toml 的 `extensions` 中说明含义。
 - `sbp-autospace` 是构建器专用类名，源文件中不得出现。
 
 ## 5. 结构
@@ -192,3 +198,23 @@ reason = "原书正文讨论“返回正文”按钮"
 | SBP-ZH-002 | 2 | warning | 中文语境中使用半角标点 |
 | SBP-ZH-003 | 2 | warning | 中文语境中使用直引号 |
 | SBP-ZH-004 | 2 | warning | 省略号、破折号写法不规范 |
+
+## 10. 构建器生成的内容
+
+下列内容由构建器根据源文件生成，源文件不得手写，以保证单一来源：
+
+| 内容 | 生成依据 |
+| --- | --- |
+| DPUB-ARIA `role` | `epub:type`（`doc-endnote` 已废弃，尾注不加角色） |
+| EPUB 导航文档（toc） | 各文档的标题；`h1` 为一级，`h2` 为二级；有 `sbp-num` 时显示在标题前 |
+| 页码表（page-list） | `span[epub:type=pagebreak]` 的 `title` |
+| landmarks | 第一个正文类型的文档 |
+| 中西文间距 | HTML：CSS `text-autospace`；EPUB：在边界插入 `span.sbp-autospace`（内含 U+2005），并关闭 `text-autospace` 以免重复 |
+| 无障碍元数据 | `accessMode`、`accessibilityFeature`（结构导航、目录、阅读顺序、有页码时加页码导航）、`accessibilityHazard`、`accessibilitySummary` |
+| 样式表链接、图片懒加载等 | 主题与输出格式 |
+
+## 11. 修订记录
+
+- v0.4（2026-11-28）：增加 `sbp-indent-1`～`3`；book.toml 增加 `date`、`original_title`、`privacy`、`extensions`；新增第 10 节；“↩”计入制作控件（SBP-CTL-001）。
+- v0.3（2026-11-28）：首个编号规则版本，41 条规则。
+

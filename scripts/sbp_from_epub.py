@@ -1,4 +1,4 @@
-"""Convert any EPUB (2 or 3) into an SBP source directory. Spec: docs/drafts/SBP_SPEC.md.
+"""Convert any EPUB (2 or 3) into an SBP source directory. Spec: docs/SBP_SPEC.md.
 
 Usage:
   python scripts/sbp_from_epub.py <book.epub> --id <book_id> [--map jobs/<id>.sbp-map.toml]

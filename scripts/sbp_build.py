@@ -1,4 +1,4 @@
-"""Build reading editions from an SBP source directory. Spec: docs/drafts/SBP_SPEC.md.
+"""Build reading editions from an SBP source directory. Spec: docs/SBP_SPEC.md.
 
 Usage:
   python scripts/sbp_build.py <source_dir> --format html|epub|both [--out DIR] [--front FRONT.html] [--check]

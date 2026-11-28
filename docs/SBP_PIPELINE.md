@@ -1,0 +1,113 @@
+# SBP 转换、检查与构建
+
+本文件说明把一本书变成 SBP 源、检查它、再构建成 HTML 阅读版和 EPUB 的工具链。内容规则见 [SBP_SPEC](SBP_SPEC.md)；视觉规则见 [PRESENTATION](PRESENTATION.md)。
+
+## 流程
+
+```
+原件（EPUB / 本工程译稿 / PDF 经现有提取器产出的 XHTML）
+  → 转换：sbp_from_epub.py 或 sbp_from_job.py      work/<id>/source/
+  → 检查：sbp_lint.py（error 必须为 0）              work/<id>/review/sbp/lint.json
+  → 构建：sbp_build.py --check                       work/<id>/exports/sbp-html/、<id>.epub
+```
+
+转换分两层，分工固定：
+
+| 层 | 由谁决定 | 内容 |
+| --- | --- | --- |
+| 书的映射表 `jobs/<id>.sbp-map.toml` | 助手阅读源文件与渲染后判断 | 每种出版社标记的真实角色、需要删除的制作遗留、文字修正、篇目类型与顺序 |
+| 通用转换 `scripts/sbp_convert.py` | 确定性程序 | 词表过滤、分节与拆章、标题级别、注释推断、页码锚点、中文标点与间距、链接与图片 |
+
+映射表里的每条规则写 `note`，说明判断依据。助手不在映射表里改写正文措辞；文字修正（`[[replace]]`）只用于转码乱字、OCR 泄漏等有证据的错误，并注明对照来源。
+
+## 命令
+
+| 任务 | 命令 |
+| --- | --- |
+| 任意 EPUB → SBP | `python scripts/sbp_from_epub.py <book.epub> --id <id>`（映射表默认 `jobs/<id>.sbp-map.toml`） |
+| 本工程译稿 → SBP | `python scripts/sbp_from_job.py --job jobs/<id>.toml` |
+| 检查 | `python scripts/sbp_lint.py work/<id>/source [--json out.json]`；`--list-rules` 输出规则表 |
+| 构建 | `python scripts/sbp_build.py work/<id>/source --format html\|epub\|both [--front front.html] --check` |
+
+`sbp_from_epub.py` 先把原件复制到 `work/<id>/sources/` 并写 sha256。已有任务目录的书用新 id（例如 `sbp-<原 id>`），不覆盖原任务的 `sources/manifest.json`。`--check` 调用 `tools/` 中的 epubcheck 5.4；EPUB 必须 0 fatal、0 error、0 warning。
+
+## 映射表格式
+
+```toml
+include = ["shared/gutenberg.sbp-map.toml"]   # 共用规则，先于本书规则执行
+
+[book]          # 覆盖或补充 OPF 元数据，写入 book.toml
+title = "吶喊"
+privacy = "public-domain"
+extensions = { "x-mix-keypoint" = "要点句" }
+
+[options]
+split_br = true          # 含 br 的段落：≥3 个短行转列表，否则每行一段
+bullets_to_list = true   # 以 · • - 开头的连续段落转 ul
+
+[reflow]                 # 硬换行纯文本：每行一个元素时重排成段落
+line_tags = ["p", "h4", "h5"]
+start_style = "margin-top"
+standalone = '^(篇名|一|二)$'
+
+[[replace]]              # 文字替换，在结构判断之前执行；必须写 note
+pattern = '冬冬\?\s*諾南歟'
+with = "冬冬喤喤的響"
+note = "社戲：转码乱字，对照维基文库"
+
+[[rule]]                 # 元素规则：按文档顺序，每个元素取第一条匹配的规则
+tag = "aside"
+class = "audio-box"      # 整串精确匹配出版社原 class
+set_type = "sidebar"
+set_class = "x-mix-audio"
+note = "音频示例框"
+
+[[doc]]                  # 文档规则：拆章之后执行
+heading = '^第[一二三]部分'
+type = "part"
+keep_empty = true
+```
+
+元素规则的匹配字段与动作：
+
+| 匹配 | 含义 |
+| --- | --- |
+| `tag`、`class`、`id` | 元素名；出版社原 class 整串；id |
+| `parent` | 父元素 `tag` 或 `tag.class串`（按原 class 匹配） |
+| `file` | 源文件路径 glob |
+| `only_child`、`not_contains` | 只含某个子元素；不含某种后代 |
+| `text` | 元素文字的正则 |
+
+| 动作 | 含义 |
+| --- | --- |
+| `rename`、`set_class`、`set_type` | 改元素名、SBP 类名、`epub:type`（`""` 表示删除） |
+| `unwrap`、`drop`、`drop_until` | 去掉外层；删除；删除到文字匹配某正则的兄弟元素为止 |
+| `flatten` | 只保留纯文本 |
+| `sub`、`sub_prefix`、`sub_suffix` | 元素内文字替换；裁掉开头或结尾 |
+| `split_br` | 按 br 拆成多段 |
+| `split_term` | “术语：释义”拆成 `dl`（值是分隔符集合） |
+| `merge_into_previous` | 并入上一段（原书换页切断的段落），中间的页码锚点移到上一段末尾 |
+| `figure_caption_next` | 与下一个指定元素合成 `figure`/`figcaption` |
+| `figure_from_previous` | 作为图注，收入前面的 `figure`，或与前面的图片段落合成 `figure` |
+| `table_caption` | 与下一段表名合成后续表格的 `caption` |
+
+文档规则的字段：`file`、`heading`（按含编号的完整标题匹配）、`index` 用于匹配；`type`、`title`、`order`、`skip`、`merge_next`（并入下一篇）、`keep_empty`（保留只有标题的文档，例如篇名页）用于设置。
+
+## 通用转换做什么
+
+转换报告 `review/sbp/convert-report.json` 记录每一步的计数，供复核：
+
+- 删除：样式、脚本、`role`/`aria-*`、不在词表中的 class 与 `epub:type`、无语义包装、空段落、块级 `br`、段首全角空格缩进、只有图片的封面页与导航页。
+- 结构：补 `section` 层级；拆掉无标题的包装层；顶层有多个同级标题时拆成多个文档；文件中途断开的章节并回上一篇；标题级别按嵌套深度重编；标题开头的编号包成 `span.sbp-num`。
+- 注释：推断丢失的 `noteref`，删除注释里的回链，把注释 id 上移到注释容器。
+- 页码：`pagebreak` 统一为带 `title` 的空 `span`。
+- 中文：标点按 GB/T 15834 改为全角（修正、删空格、再修正）；删除中西文之间与中文标点两侧的空格。
+- 链接与图片：按输出文档重写内部链接；目标被删除时去掉链接、保留文字；图片收集到 `images/` 并统一命名。
+
+## 复核
+
+转换后助手检查三件事，并写入任务记录：
+
+1. lint：error 为 0；warning 逐类判断（例如品牌名 `Yahoo!`、英寸符号 `6"` 属合理例外）。
+2. 文字覆盖：源文件的每个文字块都出现在输出中，缺少的只能是映射表有意删除的内容。
+3. 渲染：用 `sbp_build.py` 构建后，按 [VISUAL_QA](VISUAL_QA.md) 查看章首、专栏、图注、注释、诗与表格。

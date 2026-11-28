@@ -1,4 +1,4 @@
-"""SBP conversion library. Spec: docs/drafts/SBP_SPEC.md.
+"""SBP conversion library. Spec: docs/SBP_SPEC.md.
 
 Front ends: sbp_from_epub.py (any EPUB) and sbp_from_job.py (this project's translated publisher EPUBs).
 

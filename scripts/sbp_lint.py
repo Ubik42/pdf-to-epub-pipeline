@@ -1,4 +1,4 @@
-"""Lint an SBP (Semantic Book Profile) source directory. Spec: docs/drafts/SBP_SPEC.md.
+"""Lint an SBP (Semantic Book Profile) source directory. Spec: docs/SBP_SPEC.md.
 
 Usage:
   python scripts/sbp_lint.py <source_dir> [--level N] [--json out.json] [--max-show 5]

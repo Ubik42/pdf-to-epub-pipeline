@@ -2,7 +2,7 @@
 
 HTML 阅读版是本工程的默认成品：静态网页，双击 `index.html` 即可阅读，无服务器、无框架、无联网依赖。EPUB 只在用户明确要求时制作（见 EPUB_STYLE_STANDARD）。
 
-HTML 使用已核对的内容，不重新推断原文。助手在输出记录中注明来源指纹、实际章节、资源数量和已检查范围。前部样章不标成整书完成。
+HTML 使用已核对的内容，不重新推断原文。新书的内容先整理为 SBP 源（[SBP_SPEC](SBP_SPEC.md)、[SBP_PIPELINE](SBP_PIPELINE.md)），再用 `scripts/sbp_build.py work/<id>/source --format html` 构建；内容样式来自 `templates/sbp-theme/sbp.css`，视觉方案见 [PRESENTATION](PRESENTATION.md)。助手在输出记录中注明来源指纹、实际章节、资源数量和已检查范围。前部样章不标成整书完成。
 
 ## 格式选择
 
@@ -15,7 +15,7 @@ HTML 使用已核对的内容，不重新推断原文。助手在输出记录中
 
 ## 默认模板 html-book
 
-模板文件：`templates/html-book/reader.css`、`reader.js`。构建入口：`scripts/build_html.py --job jobs/<id>.toml`（EPUB/XHTML 来源）；PDF 来源的书按同一模板输出相同结构的 HTML。每本书的首页文字放在 `work/<id>/editing/front.html`。
+模板文件：`templates/html-book/reader.css`、`reader.js`（外壳由 `scripts/html_shell.py` 生成）。构建入口：`scripts/sbp_build.py work/<id>/source --format html [--front work/<id>/editing/front.html]`；不给 `--front` 时，首页由 book.toml 和书名页生成。2026-11-28 以前的书由 `scripts/build_html.py --job jobs/<id>.toml` 构建，修订这些书时先用 `sbp_from_job.py` 转成 SBP 源。
 
 输出结构：
 
@@ -35,7 +35,7 @@ exports/html-front/
 - 章首：章号（“第 5 章”/“插章 2A”）、章名、作者与单位，下方分隔线。小节号用 `<span class="secnum">`，目录中号与题之间留空格。
 - 图：保持原比例，点击或回车打开全屏查看，可切换“适合窗口/原始尺寸”，关闭后焦点回到图片。图注在图下，“图 X.Y”加粗着色。
 - 专栏、引文、对话、脚注、术语表、索引各有可见样式；索引双栏，子条目缩进，“见/另见”中文化，页码链接保留。
-- 正文禁止制作页号、注释返回按钮与源页跳转包装；分页锚点保留为不可见 `span`，供索引跳转。
+- 正文禁止制作页号、注释返回按钮与源页跳转包装（SBP-CTL）；分页锚点保留为不可见 `span`，供索引跳转。
 - 每页底部“上一篇/下一篇”。所有按钮、提示用简体中文，支持键盘与清晰焦点。
 
 ## 已有 EPUB 的快速转换
