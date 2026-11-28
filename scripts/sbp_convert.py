@@ -72,7 +72,9 @@ def new_stats():
             'headings_renumbered': Counter(), 'sections_added': 0, 'documents_split': 0,
             'reflow': Counter(), 'replacements': Counter(), 'br_split': Counter(),
             'zh_spaces_removed': 0, 'zh_punct_fixed': 0, 'pagebreaks': 0, 'noterefs_inferred': 0, 'links_rewritten': 0,
-            'links_unresolved': [], 'skipped_documents': [], 'merged_continuations': []}
+            'links_unresolved': [], 'skipped_documents': [], 'merged_continuations': [],
+            'pagebreaks_demoted': Counter(), 'alt_cleaned': 0, 'split_merged': 0, 'endnotes_collected': 0,
+            'notes_from_markers': 0, 'notes_unmatched': []}
 
 
 STATS = new_stats()
@@ -263,11 +265,22 @@ def apply_map(body, rules, name):
                     last[-1].tail = re.sub(r['sub_suffix'], '', last[-1].tail, count=1)
                 elif last.text:
                     last.text = re.sub(r['sub_suffix'], '', last.text, count=1)
+            if r.get('math_display_block'):
+                for m in el.iter('{http://www.w3.org/1998/Math/MathML}math'):
+                    m.set('display', 'block')
+                STATS['rules'][f'{i}:math-block'] += 1
+            if r.get('section_type'):
+                el.set('class', ((el.get('class') or '') + ' x-sbp-section-' + r['section_type']).strip())
+            if r.get('note_from_marker'):
+                note_from_marker(el)
+                break
             if r.get('merge_into_previous'):
                 prev = el.getprevious()
                 moved = []
-                while prev is not None and (not isinstance(prev.tag, str) or 'pagebreak' in L.types(prev)):
-                    moved.append(prev)
+                while prev is not None and (not isinstance(prev.tag, str) or 'pagebreak' in L.types(prev)
+                                            or local(prev) in FLOATING):
+                    if not isinstance(prev.tag, str) or 'pagebreak' in L.types(prev):
+                        moved.append(prev)  # floats (figures, boxes) stay where they are
                     prev = prev.getprevious()
                 if prev is not None and local(prev) == local(el):
                     for m in reversed(moved):  # page markers between the halves go to the end of the first half
@@ -326,6 +339,10 @@ def apply_map(body, rules, name):
                     table = nxt
                 elif nxt is not None and nxt.xpath('.//*[local-name()="table"]'):
                     table = nxt.xpath('.//*[local-name()="table"]')[0]
+                if table is None:  # caption printed after the table
+                    prev = el.getprevious()
+                    if prev is not None and local(prev) == 'table' and prev.find(q('caption')) is None:
+                        table = prev
                 if table is not None:
                     cap = etree.Element(q('caption'))
                     lab = etree.SubElement(cap, q('span'))
@@ -405,18 +422,35 @@ def apply_map(body, rules, name):
 
 # ---------- generic normalization ----------
 def page_title(el):
-    for v in (el.get('aria-label'), el.get('title')):
-        m = re.search(r'(?:page\s+)?(\S+?)\.?\s*$', (v or '').strip())
-        if v and m:
+    """Printed page label of a page marker, or None when the marker counts PDF pages (SBP-CTL-004)."""
+    t = (el.get('title') or '').strip()
+    if t and L.PAGE_LABEL.match(t):
+        return t
+    for v in (el.get('aria-label'), t, (el.text or '').strip()):
+        v = (v or '').strip()
+        if not v:
+            continue
+        if L.PRODUCTION_INFO.search(v) or 'PDF' in v.upper():
+            return None
+        m = (re.search(r'第\s*([0-9ivxlcdm]+[a-z]?)\s*页', v, re.I)
+             or re.search(r'(?:page|p\.)\s*([0-9ivxlcdm]+[a-z]?)\.?\s*$', v, re.I)
+             or re.match(r'^([0-9ivxlcdm]+[a-z]?)$', v, re.I))
+        if m:
             return m.group(1)
-    return re.sub(r'^(page|pg|p)[-_]?', '', el.get('id') or '')
+    m = re.match(r'^(?:page|pg|p)[-_]?([0-9ivxlcdm]+[a-z]?)$', el.get('id') or '', re.I)
+    return m.group(1) if m else None
+
+
+NESTED_SECTION_TYPES = ('subchapter', 'example', 'practice', 'practices', 'learning-objectives', 'summary')
 
 
 def type_ok(tag, t, is_top, doc_type):
     if doc_type == 'index' and t in L.INDEX_TYPES:
         return True
+    if tag == 'aside' and t == 'endnote':
+        return True  # intermediate: collect_endnotes() moves these into the endnotes document
     if tag == 'section':
-        return t in L.DOC_TYPES if is_top else t in ('subchapter', 'example')
+        return t in L.DOC_TYPES if is_top else t in NESTED_SECTION_TYPES
     if tag == 'li':
         return t == 'endnote'
     return t in L.TYPES_BY_TAG.get(tag, set())
@@ -442,11 +476,20 @@ def normalize(body, top, doc_type):
             title, eid, tail = page_title(el), el.get('id'), el.tail
             el.clear()
             el.tail = tail
+            el.tag = q('span')
+            if title is None:
+                # not a printed page (e.g. PDF index): keep a plain anchor so links still resolve
+                if eid:
+                    el.set('id', eid)
+                    STATS['pagebreaks_demoted']['非印刷页码→普通锚点'] += 1
+                else:
+                    drop(el)
+                    STATS['pagebreaks_demoted']['非印刷页码→删除'] += 1
+                continue
             if eid:
                 el.set('id', eid)
             el.set(EP_TYPE, 'pagebreak')
             el.set('title', title)
-            el.tag = q('span')
             STATS['pagebreaks'] += 1
             continue
         if tag == 'a' and 'backlink' in ts:
@@ -473,7 +516,8 @@ def normalize(body, top, doc_type):
                 del el.attrib[EP_TYPE]
         cls = (el.get('class') or '').split()
         if cls:
-            keep = [c for c in cls if c in L.SBP_CLASSES or c.startswith('x-')]
+            keep = [c for c in cls if c in L.SBP_CLASSES or c.startswith('x-')
+                    or (tag == 'code' and L.CODE_LANG.match(c))]
             if len(keep) != len(cls):
                 STATS['dropped_class'][f"{tag}.{' '.join(c for c in cls if c not in keep)}"] += 1
             if keep:
@@ -494,8 +538,15 @@ def normalize(body, top, doc_type):
                 continue
             STATS['unwrapped'][tag] += 1
             unwrap(el)
-        elif tag == 'img' and el.get('alt') is None:
-            el.set('alt', '')
+        elif tag == 'img':
+            alt = el.get('alt')
+            if alt is None:
+                el.set('alt', '')
+            elif L.PRODUCTION_INFO.search(alt):
+                new = re.sub(r'[（(]?\s*[，,]?\s*(?:原)?PDF\s*第?\s*\d+\s*页\s*[）)]?', '', alt)
+                new = L.PRODUCTION_INFO.sub('', new).strip(' ，,（）()')
+                el.set('alt', new)
+                STATS['alt_cleaned'] += 1
     for el in body.iter(*(q(t) for t in ('h1', 'h2', 'h3', 'h4', 'dt'))):
         kids = [c for c in el if isinstance(c.tag, str)]
         if len(kids) == 1 and local(kids[0]) in ('b', 'strong') and not (el.text or '').strip() \
@@ -625,18 +676,20 @@ def split_top(top):
 
 
 # ---------- CJK spacing ----------
-def text_segments(el, out):
+def text_segments(el, out, own=None):
+    own = own or L.Linter.lang(el)
     out.append((el, 'text'))
     for c in el:
         if isinstance(c.tag, str):
             tag = local(c)
-            opaque = (tag in L.TEXT_EXCLUDE or tag in L.TEXT_BLOCKS
+            clang = c.get('lang') or c.get(XML_LANG)
+            opaque = ((clang and clang[:2].lower() != own[:2]) or tag in L.TEXT_EXCLUDE or tag in L.TEXT_BLOCKS
                       or tag in ('ul', 'ol', 'dl', 'table', 'blockquote', 'figure') or L.ns(c) in L.FOREIGN_NS
                       or (tag == 'a' and c.xpath('string()').strip().startswith(('http', 'www.'))))
             if opaque:
                 out.append(None)
             else:
-                text_segments(c, out)
+                text_segments(c, out, own)
         else:
             out.append(None)
         out.append((c, 'tail'))
@@ -758,6 +811,146 @@ def number_headings(top):
 LAYOUT_WS = ' \u3000\t\r\n'
 
 
+FLOATING = {'figure', 'aside', 'table'}
+NOTE_MARKERS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳*†‡§'
+MARKER_SEQ = [0]
+
+
+def _segments(el):
+    """Text slots in document order, skipping MathML/SVG, code and links (a marker must not land there)."""
+    if L.ns(el) in L.FOREIGN_NS or local(el) in L.TEXT_EXCLUDE or local(el) == 'a':
+        return []
+    out = [(el, 'text')]
+    for c in el:
+        if isinstance(c.tag, str):
+            out.extend(_segments(c))
+        out.append((c, 'tail'))
+    return out
+
+
+def note_from_marker(el):
+    """A page footnote whose text starts with ①/*: make it an aside[footnote] and link the same marker in
+    the closest preceding text."""
+    block = el if local(el) in ('p', 'div') else next((a for a in el.iterancestors() if local(a) in ('p', 'div')), el)
+    text = text_of(block)
+    marker = text[:1]
+    if marker not in NOTE_MARKERS:
+        return
+    MARKER_SEQ[0] += 1
+    nid = f'fn-m{MARKER_SEQ[0]}'
+    found = None
+    sib = block.getprevious()
+    while sib is not None and found is None:
+        if isinstance(sib.tag, str) and not set(L.types(sib)) & L.NOTE_TYPES:
+            for node, attr in reversed(_segments(sib)):
+                v = getattr(node, attr) or ''
+                k = v.rfind(marker)
+                if k >= 0:
+                    found = (node, attr, k)
+                    break
+        sib = sib.getprevious()
+    aside = etree.Element(q('aside'))
+    aside.set(EP_TYPE, 'footnote')
+    aside.set('id', nid)
+    block.addprevious(aside)
+    aside.tail, block.tail = block.tail, None
+    if local(block) != 'p':
+        block.tag = q('p')
+    aside.append(block)
+    if found is None:
+        # the marker was lost from the text (OCR): attach the reference to the end of the preceding paragraph
+        # and mark it sbp-inferred, so the guess stays visible to review (SBP-SRC-004)
+        prev = aside.getprevious()
+        while prev is not None and (not isinstance(prev.tag, str) or local(prev) not in ('p', 'li', 'dd')
+                                    or set(L.types(prev)) & L.NOTE_TYPES):
+            prev = prev.getprevious()
+        STATS['notes_unmatched'].append(text[:30])
+        if prev is None:
+            return
+        a = etree.SubElement(prev, q('a'))
+        a.set(EP_TYPE, 'noteref')
+        a.set('class', 'sbp-inferred')
+        a.set('href', '#' + nid)
+        a.text = marker
+        return
+    node, attr, k = found
+    v = getattr(node, attr)
+    a = etree.Element(q('a'))
+    a.set(EP_TYPE, 'noteref')
+    a.set('href', '#' + nid)
+    a.text = marker
+    a.tail = v[k + 1:]
+    setattr(node, attr, v[:k])
+    if attr == 'text':
+        node.insert(0, a)
+    else:
+        parent = node.getparent()
+        parent.insert(parent.index(node) + 1, a)
+    STATS['notes_from_markers'] += 1
+
+
+SENTENCE_END = L.SENTENCE_END
+
+
+def merge_split_paragraphs(body):
+    """Join a paragraph cut at a printed page break: it stops mid-sentence, a page marker follows, then the
+    next paragraph continues (SBP-SRC-003)."""
+    for p in list(body.iter(q('p'))):
+        while p.getparent() is not None:
+            t = text_of(p)
+            if not t or len(t) < 20 or SENTENCE_END.search(t) or p.get('class'):
+                break
+            nxt, markers = p.getnext(), []
+            ends_with_marker = len(p) and 'pagebreak' in L.types(p[-1]) and not (p[-1].tail or '').strip()
+            while nxt is not None and (not isinstance(nxt.tag, str) or 'pagebreak' in L.types(nxt)):
+                markers.append(nxt)
+                nxt = nxt.getnext()
+            if not (markers or ends_with_marker) or nxt is None or local(nxt) != 'p' or nxt.get('class') \
+                    or set(L.types(nxt)):
+                break
+            for m in markers:
+                if isinstance(m.tag, str):
+                    m.tail = None
+                    p.append(m)
+                else:
+                    m.getparent().remove(m)
+            last = p[-1] if len(p) else None
+            if last is not None:
+                last.tail = (last.tail or '') + (nxt.text or '')
+            else:
+                p.text = (p.text or '') + (nxt.text or '')
+            for c in list(nxt):
+                p.append(c)
+            drop(nxt)
+            STATS['split_merged'] += 1
+
+
+def apply_section_types(top):
+    for h in list(top.iter(q('h1'), q('h2'), q('h3'), q('h4'))):
+        cls = (h.get('class') or '').split()
+        marks = [c for c in cls if c.startswith('x-sbp-section-')]
+        if not marks:
+            continue
+        rest = [c for c in cls if c not in marks]
+        if rest:
+            h.set('class', ' '.join(rest))
+        else:
+            del h.attrib['class']
+        sec = h.getparent() if local(h.getparent()) == 'section' else (
+            h.getparent().getparent() if local(h.getparent()) == 'header' else None)
+        if sec is not None and sec is not top:
+            sec.set(EP_TYPE, marks[0][len('x-sbp-section-'):])
+            STATS['renamed']['小节类型'] += 1
+
+
+def fix_index_separators(top):
+    """Chinese index: locators are separated by '，' (an explicit separator, kept in the source)."""
+    for a in top.iter(q('a')):
+        if 'index-locator' in L.types(a) and a.tail and re.fullmatch(r'\s*,\s*', a.tail):
+            a.tail = '，'
+            STATS['zh_punct_fixed'] += 1
+
+
 def strip_layout_whitespace(body):
     """Leading ideographic-space indentation and block-level <br> are layout, not content."""
     for el in body.iter(q('p'), q('li'), q('dd'), q('dt')):
@@ -849,12 +1042,17 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
     top = [c for c in body if isinstance(c.tag, str)][0]
     doc_type = next((t for t in L.types(top) if t in L.DOC_TYPES), None)
     normalize(body, top, doc_type)
+    if conf.get('options', {}).get('merge_split_paragraphs', True):
+        merge_split_paragraphs(body)
     number_headings(top)
     strip_layout_whitespace(body)
     drop_empty_blocks(body)
     infer_notes(body)
     unwrap_bare_sections(top)
     sectionize(top, top=True)
+    apply_section_types(top)
+    if doc_type == 'index' and (lang or '').startswith('zh'):
+        fix_index_separators(top)
     root = tree.getroot()
     doc_lang = root.get('lang') or root.get(XML_LANG) or lang
     body_type = [t for t in L.types(body) if t in L.TYPES_BY_TAG['body']]
@@ -882,6 +1080,33 @@ def finish_unit(unit, doc_rule, default_type):
         unit['lang'] = doc_rule['lang']
     unit['heading'] = heading_of(top)
     unit['title'] = doc_rule.get('title') or unit['heading'] or unit['type']
+
+
+def collect_endnotes(kept):
+    """aside[epub:type=endnote] anywhere in the book → one endnotes document with ol > li (SBP-NOTE-004)."""
+    found = [(u, el) for u in kept for el in list(u['top'].iter(q('aside')))
+             if 'endnote' in L.types(el)]
+    if not found:
+        return None
+    lang = kept[0]['lang']
+    sec = etree.Element(q('section'))
+    sec.set(EP_TYPE, 'endnotes')
+    h = etree.SubElement(sec, q('h1'))
+    h.text = '注释' if lang.startswith('zh') else 'Notes'
+    ol = etree.SubElement(sec, q('ol'))
+    for u, aside in found:
+        li = etree.SubElement(ol, q('li'))
+        li.set(EP_TYPE, 'endnote')
+        if aside.get('id'):
+            li.set('id', aside.get('id'))
+        li.text = aside.text
+        for c in list(aside):
+            li.append(c)
+        drop(aside)
+        STATS['endnotes_collected'] += 1
+    unit = {'orig': found[0][0]['orig'], 'top': sec, 'lang': lang, 'body_type': ['backmatter'],
+            'type': 'endnotes', 'heading': h.text, 'heading_full': h.text, 'title': h.text, 'order': 99_999}
+    return unit
 
 
 def heading_of(top):
@@ -945,6 +1170,9 @@ def assemble(units, doc_rules, default_type='chapter', name_fn=None):
         u['order'] = r.get('order', 10_000 + i)
         kept.append(u)
     kept.sort(key=lambda u: u['order'])
+    notes = collect_endnotes(kept)
+    if notes is not None:
+        kept.append(notes)
     for i, u in enumerate(kept, 1):
         u['name'] = name_fn(u, i) if name_fn else f"{i:03d}-{u['type']}.xhtml"
     return kept
@@ -954,11 +1182,13 @@ def rewrite_links_and_images(units, out, read_asset):
     """Point internal links at the output documents; collect images into out/images/."""
     by_orig = defaultdict(list)
     id_index = {}
+    id_owner = defaultdict(set)
     for u in units:
         by_orig[u['orig']].append(u)
         for el in u['top'].iter():
             if isinstance(el.tag, str) and el.get('id'):
                 id_index.setdefault((u['orig'], el.get('id')), u['name'])
+                id_owner[el.get('id')].add(u['name'])
     used_names = {}
     for u in units:
         for el in list(u['top'].iter()):
@@ -969,6 +1199,8 @@ def rewrite_links_and_images(units, out, read_asset):
                 path, _, frag = href.partition('#')
                 target = posixpath.normpath(posixpath.join(posixpath.dirname(u['orig']), path)) if path else u['orig']
                 dest = id_index.get((target, frag)) if frag else (by_orig[target][0]['name'] if by_orig.get(target) else None)
+                if dest is None and frag and len(id_owner.get(frag, ())) == 1:
+                    dest = next(iter(id_owner[frag]))  # the id moved to another document (e.g. collected notes)
                 if dest is None:
                     # target was skipped (image wrapper page, boilerplate) or never existed: keep the content
                     STATS['links_unresolved'].append(f"{u['name']}: {href}（已去掉链接）")
@@ -1036,14 +1268,44 @@ def toml_value(v):
     return json.dumps(str(v), ensure_ascii=False)
 
 
-def write_source(units, out, book, level=2, report_path=None, extra_report=None):
+def unreviewed_drops(conf):
+    ok = conf.get('review', {}).get('drop_ok', [])
+    return sorted(k for k in STATS['dropped_class'] if not any(fnmatch.fnmatch(k, pat) for pat in ok))
+
+
+def corrections_from(conf):
+    """[[replace]] entries and rules with sub/sub_prefix are text corrections; they travel with the source."""
+    items = []
+    for r in conf.get('replace', []):
+        n = STATS['replacements'].get(r.get('note', r['pattern']), 0)
+        items.append({'original': r['pattern'], 'corrected': r.get('with', ''), 'basis': r.get('note', ''),
+                      'count': n, 'kind': 'regex'})
+    for i, r in enumerate(conf.get('rule', [])):
+        if r.get('sub') or r.get('sub_prefix'):
+            n = sum(v for k, v in STATS['rules'].items() if k.startswith(f'{i}:'))
+            items.append({'original': r.get('sub', [r.get('sub_prefix')])[0], 'corrected': r.get('sub', ['', ''])[1],
+                          'basis': r.get('note', ''), 'count': n, 'kind': 'regex'})
+    return items
+
+
+def write_source(units, out, book, level=2, report_path=None, extra_report=None, conf=None):
+    conf = conf or {}
     for u in units:
         (out / u['name']).write_bytes(serialize_unit(u))
     book = dict(book)
     book['spine'] = [u['name'] for u in units]
-    lines = ['[sbp]', 'version = "0.4"', f'level = {level}', '', '[book]']
+    lines = ['[sbp]', 'version = "0.5"', f'level = {level}', '', '[book]']
     lines += [f'{k} = {toml_value(v)}' for k, v in book.items() if v not in (None, '', [])]
+    unrev = unreviewed_drops(conf)
+    lines += ['', '[conversion]', f'dropped_class_kinds = {len(STATS["dropped_class"])}',
+              f'unreviewed = {toml_value(unrev)}']
     (out / 'book.toml').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    corr = corrections_from(conf)
+    if corr:
+        body = ['# 文字修正记录：由转换器根据映射表生成。original 是匹配用的正则，count 是实际修正次数。', '']
+        for c in corr:
+            body += ['[[correction]]'] + [f'{k} = {toml_value(v)}' for k, v in c.items()] + ['']
+        (out / 'corrections.toml').write_text('\n'.join(body), encoding='utf-8')
     if report_path:
         report = {k: (dict(v.most_common()) if isinstance(v, Counter) else v) for k, v in STATS.items()}
         report['documents'] = [{'name': u['name'], 'type': u['type'], 'title': u['title'], 'from': u['orig']}

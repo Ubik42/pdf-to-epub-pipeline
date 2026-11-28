@@ -44,6 +44,11 @@ extensions = { "x-mix-keypoint" = "要点句" }
 [options]
 split_br = true          # 含 br 的段落：≥3 个短行转列表，否则每行一段
 bullets_to_list = true   # 以 · • - 开头的连续段落转 ul
+merge_split_paragraphs = true   # 默认开启：合并在原书换页处切断的段落
+
+[review]                 # 复核清单：这些被删除的出版社 class 只控制外观（fnmatch 通配）
+drop_ok = ["p.paraindent1", "ul.disc", "h1.*"]
+note = "判断依据"
 
 [reflow]                 # 硬换行纯文本：每行一个元素时重排成段落
 line_tags = ["p", "h4", "h5"]
@@ -89,7 +94,10 @@ keep_empty = true
 | `merge_into_previous` | 并入上一段（原书换页切断的段落），中间的页码锚点移到上一段末尾 |
 | `figure_caption_next` | 与下一个指定元素合成 `figure`/`figcaption` |
 | `figure_from_previous` | 作为图注，收入前面的 `figure`，或与前面的图片段落合成 `figure` |
-| `table_caption` | 与下一段表名合成后续表格的 `caption` |
+| `table_caption` | 与下一段表名合成后续表格的 `caption`；表后没有表格时，作为前一个表格的 `caption` |
+| `math_display_block` | 元素内的 MathML 改为 `display="block"`（行间公式） |
+| `section_type` | 标题所在的 `section` 设为该类型（例 `practices`） |
+| `note_from_marker` | 以 ①、* 等标号开头的页下注：改为 `aside[footnote]`，在前文中找到同一标号并链接；找不到时注号放在前一段末尾，加 `sbp-inferred` |
 
 文档规则的字段：`file`、`heading`（按含编号的完整标题匹配）、`index` 用于匹配；`type`、`title`、`order`、`skip`、`merge_next`（并入下一篇）、`keep_empty`（保留只有标题的文档，例如篇名页）用于设置。
 
@@ -99,8 +107,11 @@ keep_empty = true
 
 - 删除：样式、脚本、`role`/`aria-*`、不在词表中的 class 与 `epub:type`、无语义包装、空段落、块级 `br`、段首全角空格缩进、只有图片的封面页与导航页。
 - 结构：补 `section` 层级；拆掉无标题的包装层；顶层有多个同级标题时拆成多个文档；文件中途断开的章节并回上一篇；标题级别按嵌套深度重编；标题开头的编号包成 `span.sbp-num`。
-- 注释：推断丢失的 `noteref`，删除注释里的回链，把注释 id 上移到注释容器。
-- 页码：`pagebreak` 统一为带 `title` 的空 `span`。
+- 注释：推断丢失的 `noteref`，删除注释里的回链，把注释 id 上移到注释容器；全书的 `aside[endnote]` 集中成一个 `endnotes` 文档（`ol > li`）。
+- 页码：`pagebreak` 统一为带 `title` 的空 `span`，`title` 取印刷页码；PDF 页序降为普通锚点，保留链接目标。
+- 段落：合并在原书换页处切断的段落（句中结束 + 页码锚点 + 下一段）。
+- 图片：删除 `alt` 中的制作信息（“PDF第32页”）。
+- 记录：被删除的 class 种类和未复核的种类写入 `book.toml` 的 `[conversion]`；`[[replace]]` 与 `sub` 规则写入 `corrections.toml`，随源分发。
 - 中文：标点按 GB/T 15834 改为全角（修正、删空格、再修正）；删除中西文之间与中文标点两侧的空格。
 - 链接与图片：按输出文档重写内部链接；目标被删除时去掉链接、保留文字；图片收集到 `images/` 并统一命名。
 
@@ -108,6 +119,6 @@ keep_empty = true
 
 转换后助手检查三件事，并写入任务记录：
 
-1. lint：error 为 0；warning 逐类判断（例如品牌名 `Yahoo!`、英寸符号 `6"` 属合理例外）。
+1. lint：error 为 0；warning 逐类判断（例如英寸符号 `6"` 属合理例外；外文片段用 `lang` 标出）。SBP-SRC-001 列出的每一种被删除的 class 都要判断：只控制外观的列入 `[review] drop_ok`，有语义的写映射规则。SBP-SRC-004 列出的推断位置逐个对照原书。
 2. 文字覆盖：源文件的每个文字块都出现在输出中，缺少的只能是映射表有意删除的内容。
 3. 渲染：用 `sbp_build.py` 构建后，按 [VISUAL_QA](VISUAL_QA.md) 查看章首、专栏、图注、注释、诗与表格。

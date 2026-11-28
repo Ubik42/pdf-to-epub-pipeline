@@ -159,7 +159,7 @@ def main():
     book['language'] = lang
     book.setdefault('source', f'{epub.name}（sha256 {digest[:12]}）')
     book['privacy'] = conf.get('book', {}).get('privacy', a.privacy)
-    C.write_source(units, out, book, level=a.level, report_path=work / 'review' / 'sbp' / 'convert-report.json',
+    C.write_source(units, out, book, level=a.level, conf=conf, report_path=work / 'review' / 'sbp' / 'convert-report.json',
                    extra_report={'epub': epub.name, 'sha256': digest, 'map': (map_path.relative_to(ROOT).as_posix() if map_path.is_relative_to(ROOT) else map_path.name) if conf else None,
                                  'parse_modes': {k: v for k, v in parse_modes.items() if v != 'xml'}})
     print(C.summary())

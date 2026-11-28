@@ -161,3 +161,8 @@ type = "introduction"
 [[doc]]
 heading = "^PREFACE\\.$"
 type = "preface"
+
+# ---- 复核 ----
+[review]
+drop_ok = ["p.center", "span.label", "span.smcap"]
+note = "居中、注号标签、小型大写字母都是外观；小型大写的文字本身保留"

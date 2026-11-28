@@ -150,3 +150,8 @@ tag = "section"
 class = "legal"
 set_class = "sbp-original"
 note = "版权页保留英文原文"
+
+# ---- 复核：以下出版社 class 只控制外观，删除后不丢语义（2026-11-28） ----
+[review]
+drop_ok = ["figure.logo top10", "h1.*", "h3.center bd blue", "header.bot3", "ol.decimal", "ul.disc",
+           "p.edby left2 font1-5 top4", "p.fni", "p.paraindent1", "p.right", "p.t", "p.t1", "ul.index-list index-entry"]

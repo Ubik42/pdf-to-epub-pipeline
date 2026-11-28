@@ -22,7 +22,7 @@ XML_LANG = '{http://www.w3.org/XML/1998/namespace}lang'
 EP_TYPE = f'{{{EP}}}type'
 FOREIGN_NS = ('http://www.w3.org/1998/Math/MathML', 'http://www.w3.org/2000/svg')
 
-# id: (level, severity, message) — keep in sync with SBP_SPEC.md section 9.
+# id: (level, severity, message) — keep in sync with SBP_SPEC.md section 10.
 RULES = {
     'SBP-PKG-001': (1, 'error', 'book.toml 缺失或缺少必填字段'),
     'SBP-PKG-002': (1, 'error', 'spine 中的文件不存在'),
@@ -30,6 +30,7 @@ RULES = {
     'SBP-PKG-004': (1, 'error', '图片引用的文件不存在'),
     'SBP-PKG-005': (1, 'warning', 'images/ 中有未被引用的文件'),
     'SBP-PKG-006': (1, 'warning', '源目录中有 spine 之外的内容文档'),
+    'SBP-PKG-007': (1, 'error', 'corrections.toml 格式不符：每条修正需要 original、corrected、basis'),
     'SBP-DOC-001': (0, 'error', 'XML 不良构'),
     'SBP-DOC-002': (1, 'error', '根元素、命名空间或 lang 不符合要求'),
     'SBP-DOC-003': (1, 'error', 'head 含有 meta、title 以外的元素'),
@@ -51,6 +52,7 @@ RULES = {
     'SBP-STR-004': (1, 'error', 'id 重复'),
     'SBP-STR-005': (1, 'error', '内部链接指向不存在的文档或锚点'),
     'SBP-STR-006': (1, 'warning', 'aside 没有 epub:type'),
+    'SBP-STR-007': (1, 'warning', '文档标题重复（含编号）'),
     'SBP-FIG-001': (1, 'error', 'img 缺少 alt 属性'),
     'SBP-FIG-002': (1, 'error', 'figcaption 多于一个或位置错误'),
     'SBP-FIG-003': (1, 'error', 'caption 不是 table 的第一个子元素'),
@@ -58,13 +60,21 @@ RULES = {
     'SBP-NOTE-001': (1, 'error', '注号不是 a，或指向的不是注释'),
     'SBP-NOTE-002': (1, 'error', '注释没有被任何注号引用'),
     'SBP-NOTE-003': (1, 'error', '注释中有指回正文的链接'),
+    'SBP-NOTE-004': (1, 'error', '尾注不在 endnotes 文档的 ol > li 中'),
     'SBP-CTL-001': (1, 'error', '正文中出现制作控件文字'),
     'SBP-CTL-002': (1, 'error', 'pagebreak 不为空，或缺少 id/title'),
     'SBP-CTL-003': (1, 'error', '链接指向原件页面（PDF 页码等）'),
+    'SBP-CTL-004': (1, 'error', 'pagebreak 的 title 不是印刷页码'),
+    'SBP-CTL-005': (1, 'error', 'alt 或 title 中含有制作信息（PDF 页码、原页等）'),
+    'SBP-SRC-001': (1, 'warning', '转换时删除了未经复核的出版社 class（book.toml [conversion]）'),
+    'SBP-SRC-002': (1, 'error', '正文中有 OCR 或程序的原始数据（如 {\'bbox\': …}）'),
+    'SBP-SRC-003': (1, 'warning', '段落疑似在原书换页处被切断'),
+    'SBP-SRC-004': (1, 'warning', '位置由转换器推断（sbp-inferred），需要人工复核'),
     'SBP-ZH-001': (2, 'error', '中文与西文、数字之间或中文标点两侧有空格'),
     'SBP-ZH-002': (2, 'warning', '中文语境中使用半角标点'),
     'SBP-ZH-003': (2, 'warning', '中文语境中使用直引号'),
     'SBP-ZH-004': (2, 'warning', '省略号、破折号写法不规范'),
+    'SBP-ZH-005': (2, 'warning', '文字中间有孤立的全角空格（可能是转码缺字或注号残留）'),
 }
 
 STRUCT = {'section', 'header', 'h1', 'h2', 'h3', 'h4', 'aside'}
@@ -82,7 +92,8 @@ ELEMENT_ATTRS = {
 }
 SBP_CLASSES = {'sbp-num', 'sbp-label', 'sbp-byline', 'sbp-affiliation', 'sbp-verse', 'sbp-line', 'sbp-drama',
                'sbp-speech', 'sbp-speaker', 'sbp-direction', 'sbp-original',
-               'sbp-indent-1', 'sbp-indent-2', 'sbp-indent-3'}
+               'sbp-indent-1', 'sbp-indent-2', 'sbp-indent-3', 'sbp-keypoint', 'sbp-terms', 'sbp-signature', 'sbp-inferred'}
+CODE_LANG = re.compile(r'^language-[a-z0-9+#-]+$')
 DOC_TYPES = {'titlepage', 'halftitlepage', 'copyright-page', 'dedication', 'epigraph', 'foreword', 'preface',
              'introduction', 'prologue', 'acknowledgments', 'contributors', 'part', 'chapter', 'conclusion',
              'epilogue', 'afterword', 'appendix', 'glossary', 'bibliography', 'endnotes', 'index', 'colophon'}
@@ -91,13 +102,18 @@ INDEX_TYPES = {'index-entry-list', 'index-entry', 'index-term', 'index-locator',
                'index-locator-list', 'index-xref-preferred', 'index-xref-related', 'index-group', 'index-headnotes'}
 TYPES_BY_TAG = {
     'body': {'frontmatter', 'bodymatter', 'backmatter'},
-    'aside': {'sidebar', 'tip', 'notice', 'pullquote', 'footnote', 'endnote', 'example'},
-    'div': {'example'}, 'blockquote': {'epigraph', 'pullquote'}, 'a': {'noteref'},
+    'aside': {'sidebar', 'tip', 'notice', 'pullquote', 'footnote', 'example'},
+    'div': {'example', 'practice'}, 'blockquote': {'epigraph', 'pullquote'}, 'a': {'noteref'},
     'span': {'pagebreak', 'subtitle', 'credit'}, 'p': {'subtitle', 'credit'},
 }
 NOTE_TYPES = {'footnote', 'endnote'}
 NAME_RE = re.compile(r'^[a-z0-9][a-z0-9-]*\.xhtml$')
 RESERVED = {'index', 'nav', 'toc', 'cover'}
+PRODUCTION_INFO = re.compile(r'PDF\s*第?\s*\d+\s*页|原PDF|原页|源页|source page', re.I)
+PAGE_LABEL = re.compile(r'^(?:[0-9]+[a-z]?|[ivxlcdm]+|[A-Z]{0,2}-?[0-9]+)$', re.I)
+OCR_LEAK = re.compile(r"\{'(?:bbox|content|type|block_type)'\s*:|\{\"(?:bbox|content)\"\s*:")
+IDEO_SPACE = re.compile(rf'(?<=[^\s\u3000])\u3000+(?=[^\s\u3000])')
+SENTENCE_END = re.compile(r'[。！？…”’」』）)\].!?:：;；—\-]$')
 CONTROL_WORDS = ('本页注', '返回正文', '回到正文', '返回注号', '原页对照', '返回原文', '↩')
 HAN = r'㐀-䶿一-鿿豈-﫿'
 ZH_PUNCT = r'　-〿！-／：-＠［-｀｛-･“”‘’—…·'
@@ -175,6 +191,17 @@ class Linter:
         for p in self.src.glob('*.xhtml'):
             if p.name not in spine:
                 self.add('SBP-PKG-006', p.name)
+        corr = self.src / 'corrections.toml'
+        if corr.exists():
+            try:
+                items = tomllib.loads(corr.read_text(encoding='utf-8')).get('correction', [])
+                for k, c in enumerate(items, 1):
+                    if not all(c.get(f) is not None for f in ('original', 'corrected', 'basis')):
+                        self.add('SBP-PKG-007', 'corrections.toml', detail=f'第 {k} 条缺少字段')
+            except tomllib.TOMLDecodeError as e:
+                self.add('SBP-PKG-007', 'corrections.toml', detail=str(e))
+        for k in meta.get('conversion', {}).get('unreviewed', []):
+            self.add('SBP-SRC-001', 'book.toml', detail=k)
         self.docs = docs
         self.ids = {n: {el.get('id') for el in t.iter() if isinstance(el.tag, str) and el.get('id')}
                     for n, t in docs.items()}
@@ -186,6 +213,15 @@ class Linter:
             self.check_doc(name, tree)
         for name, tree in docs.items():
             self.check_links(name, tree)
+        seen_titles = defaultdict(list)
+        for name, tree in docs.items():
+            top = tree.find(f'{{{XH}}}body/{{{XH}}}section')
+            h = self.own_heading(top) if top is not None else None
+            if h is not None:
+                seen_titles[' '.join(h.xpath('string()').split())].append(name)
+        for t, names in seen_titles.items():
+            if t and len(names) > 1:
+                self.add('SBP-STR-007', names[1], detail=f'{t}：{", ".join(names[:4])}')
         for key, el in self.notes.items():
             if key not in self.noterefs:
                 self.add('SBP-NOTE-002', key[0], el, detail=key[1])
@@ -263,8 +299,10 @@ class Linter:
         for c in (el.get('class') or '').split():
             if c == 'sbp-autospace':
                 self.add('SBP-ELM-010', name, el)
-            elif c not in SBP_CLASSES and not c.startswith('x-'):
+            elif c not in SBP_CLASSES and not c.startswith('x-') and not (tag == 'code' and CODE_LANG.match(c)):
                 self.add('SBP-ELM-004', name, el, detail=c)
+        if 'sbp-inferred' in (el.get('class') or '').split():
+            self.add('SBP-SRC-004', name, el, detail=el.xpath('string()').strip())
         if tag in ('div', 'span') and not (el.get('class') or el.get(EP_TYPE) or el.get('id')
                                             or el.get('lang') or el.get(XML_LANG)):
             self.add('SBP-ELM-005', name, el)
@@ -279,6 +317,12 @@ class Linter:
         if tag == 'span' and 'pagebreak' in types(el):
             if len(el) or (el.text or '').strip() or not el.get('id') or not el.get('title'):
                 self.add('SBP-CTL-002', name, el)
+            elif not PAGE_LABEL.match(el.get('title')):
+                self.add('SBP-CTL-004', name, el, detail=el.get('title'))
+        for attr in ('alt', 'title'):
+            v = el.get(attr)
+            if v and PRODUCTION_INFO.search(v) and not (tag == 'span' and 'pagebreak' in types(el)):
+                self.add('SBP-CTL-005', name, el, detail=f'{attr}={v}')
         if tag == 'aside' and not types(el):
             self.add('SBP-STR-006', name, el)
         if tag == 'img':
@@ -305,12 +349,16 @@ class Linter:
                 self.add('SBP-FIG-003', name, el)
         if tag in ('aside', 'li') and set(types(el)) & NOTE_TYPES and el.get('id'):
             self.notes[(name, el.get('id'))] = el
+        if 'endnote' in types(el) and not (tag == 'li' and self.doc_type.get(name) == 'endnotes'
+                                            and any(local(a) == 'ol' for a in el.iterancestors())):
+            self.add('SBP-NOTE-004', name, el, detail=f'{tag}[endnote]')
 
     def check_type(self, name, el, tag, t, top):
         if self.doc_type.get(name) == 'index' and t in INDEX_TYPES:
             return
         if tag == 'section':
-            ok = (t in DOC_TYPES) if el is top else t in ('subchapter', 'example')
+            ok = (t in DOC_TYPES) if el is top else t in ('subchapter', 'example', 'practice', 'practices',
+                                                          'learning-objectives', 'summary')
         elif tag == 'li':
             ok = t == 'endnote'
         else:
@@ -383,21 +431,41 @@ class Linter:
                 text = self.inline_text(el)
                 if any(w in text for w in CONTROL_WORDS):
                     self.add('SBP-CTL-001', name, el, detail=text)
+                if OCR_LEAK.search(text):
+                    self.add('SBP-SRC-002', name, el, detail=text)
+                if local(el) == 'p':
+                    self.check_split(name, el, text)
             if self.level < 2 or text is None or not self.lang(el).startswith('zh'):
                 continue
             for rule, rx in (('SBP-ZH-001', ZH001), ('SBP-ZH-002', ZH002),
-                             ('SBP-ZH-003', ZH003), ('SBP-ZH-004', ZH004)):
+                             ('SBP-ZH-003', ZH003), ('SBP-ZH-004', ZH004), ('SBP-ZH-005', IDEO_SPACE)):
                 m = rx.search(text)
                 if m:
                     s = max(0, m.start() - 12)
                     self.add(rule, name, el, detail=f'{len(rx.findall(text))} 处：…{text[s:m.end() + 12]}…')
 
+    def check_split(self, name, el, text):
+        """A paragraph that stops mid-sentence right before a page marker and a following paragraph."""
+        t = text.rstrip()
+        if not t or SENTENCE_END.search(t) or len(t) < 20:
+            return
+        last = el[-1] if len(el) and not (el[-1].tail or '').strip() else None
+        nxt = el.getnext()
+        marker = last is not None and 'pagebreak' in types(last)
+        while nxt is not None and isinstance(nxt.tag, str) and 'pagebreak' in types(nxt):
+            marker = True
+            nxt = nxt.getnext()
+        if marker and nxt is not None and local(nxt) == 'p':
+            self.add('SBP-SRC-003', name, el, detail='…' + t[-24:])
+
     def inline_text(self, el):
         out = [el.text or '']
+        own_lang = self.lang(el)
         for c in el:
             if isinstance(c.tag, str):
                 tag = local(c)
-                if tag in TEXT_EXCLUDE or tag in TEXT_BLOCKS or tag in ('ul', 'ol', 'dl', 'table', 'blockquote', 'figure') \
+                foreign = (c.get('lang') or c.get(XML_LANG) or own_lang)[:2] != own_lang[:2]
+                if foreign or tag in TEXT_EXCLUDE or tag in TEXT_BLOCKS or tag in ('ul', 'ol', 'dl', 'table', 'blockquote', 'figure') \
                         or (tag == 'a' and (c.xpath('string()').strip().startswith(('http', 'www.')))) \
                         or ns(c) in FOREIGN_NS:
                     out.append('￼')

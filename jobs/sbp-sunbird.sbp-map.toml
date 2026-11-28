@@ -1,0 +1,13 @@
+# 郁秀《太阳鸟》本工程自制 EPUB → SBP，2026-11-28。
+
+[book]
+privacy = "personal"
+
+[[rule]]
+tag = "p"
+class = "signature"
+set_class = "sbp-signature"
+note = "信件落款"
+
+[review]
+drop_ok = ["div.front"]

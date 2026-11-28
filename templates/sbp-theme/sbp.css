@@ -53,3 +53,14 @@ section[epub\:type~="index"] li{break-inside:avoid}
 
 /* 保留原文的文档 */
 .sbp-original p{text-align:left;font-family:var(--sans);font-size:.9rem}
+
+/* v0.5：要点句、页边术语框、落款、尾注、练习 */
+.sbp-keypoint{margin:1.2em 0;padding:.2em 0 .2em 1em;border-left:3px solid var(--accent);font-family:var(--sans);font-weight:600}
+aside.sbp-terms{margin:1.2em 0;padding:.6em 1em;border:1px solid var(--line);border-radius:6px;font-size:.92em}
+aside.sbp-terms dl{margin:.3em 0}
+.sbp-signature{text-align:right;margin-top:.8em}
+section[epub\:type~="endnotes"] ol{padding-left:1.8em;font-size:.92em}
+section[epub\:type~="endnotes"] li{margin:.5em 0}
+section[epub\:type~="practices"] > :is(h2,h3,h4){border-top:1px solid var(--line);padding-top:.8em}
+math[display="block"]{display:block;margin:.8em 0;overflow-x:auto}
+.sbp-inferred{text-decoration:underline dotted}

@@ -76,7 +76,7 @@ def main():
         'source': '原件：' + JOB['source'].get('kind', '') + '；译写：' + proc.get('translator', ''),
         'privacy': JOB.get('privacy', ''),
     }
-    C.write_source(units, out, book, report_path=WORK / 'review' / 'sbp' / 'convert-report.json',
+    C.write_source(units, out, book, conf=conf, report_path=WORK / 'review' / 'sbp' / 'convert-report.json',
                    extra_report={'missing_units_by_file': missing, 'map': str(map_path)})
     print(C.summary())
     print(len(units), 'documents ->', out)

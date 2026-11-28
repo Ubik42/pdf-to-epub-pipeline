@@ -151,3 +151,6 @@ order = 14
 [[doc]]
 heading = "^社戲$"
 order = 15
+
+[review]
+drop_ok = []

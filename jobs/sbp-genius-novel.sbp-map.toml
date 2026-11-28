@@ -41,3 +41,6 @@ type = "prologue"
 [[doc]]
 heading = '^(尾声|后记)$'
 type = "epilogue"
+
+[review]
+drop_ok = []

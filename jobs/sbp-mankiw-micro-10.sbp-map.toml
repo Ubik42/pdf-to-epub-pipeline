@@ -3,7 +3,6 @@
 
 [book]
 privacy = "personal"
-extensions = { "x-mankiw-terms" = "原书页边的术语定义框" }
 
 [options]
 split_br = true
@@ -45,7 +44,7 @@ note = "页边术语“术语：释义”→ dl"
 [[rule]]
 tag = "aside"
 class = "terms"
-set_class = "x-mankiw-terms"
+set_class = "sbp-terms"
 set_type = "sidebar"
 
 [[rule]]
@@ -58,3 +57,7 @@ note = "篇名（第1篇 导言）"
 heading = '^第\d+篇'
 type = "part"
 keep_empty = true
+
+[review]
+drop_ok = ["a.noteref", "aside.footnote", "figure.*", "h1.part", "p.caption", "p.continuation", "section.book-info"]
+note = "p.continuation 余下 22 处由通用的跨页断段合并处理；页码锚点是 PDF 页序（非印刷页码），已降为普通锚点"

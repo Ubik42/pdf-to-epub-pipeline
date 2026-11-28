@@ -3,7 +3,7 @@
 
 [book]
 privacy = "personal"
-extensions = { "x-mix-keypoint" = "原书用左右竖线标出的要点句", "x-mix-audio" = "原书的音频示例框" }
+extensions = { "x-mix-audio" = "原书的音频示例框（外观区分）" }
 
 [options]
 split_br = true
@@ -30,8 +30,8 @@ note = "要点句两侧的装饰竖线"
 [[rule]]
 tag = "p"
 class = "book-emphasis"
-set_class = "x-mix-keypoint"
-note = "要点句"
+set_class = "sbp-keypoint"
+note = "要点句（原书用左右竖线标出）"
 
 [[rule]]
 tag = "aside"
@@ -67,3 +67,9 @@ note = "“表16.1”与下一段表名合成 caption"
 heading = "^第[一二三四五六]部分"
 type = "part"
 keep_empty = true
+
+[review]
+drop_ok = ["aside.page-footnote", "sup.noteref", "div.source-page", "div.table-scroll", "figcaption.figure-caption",
+           "figure.book-figure", "h1.part-title", "span.math-inline", "table.timing-table", "ul.equation-list",
+           "ul.nested-list", "p.figure-caption"]
+note = "p.figure-caption 中未并入 figure 的 25 处：原自制版把以“图 x.x 显示了……”开头的正文误标为图注，或对应图片缺失；改为普通段落是正确的"

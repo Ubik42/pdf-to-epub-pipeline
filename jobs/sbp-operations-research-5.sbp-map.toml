@@ -1,0 +1,49 @@
+# 《运筹学（第5版）》本工程自制 EPUB → SBP。AI 依据书内 class 和渲染判断，2026-11-28。
+# 自制版特征：行间公式写成 display="inline" 的 MathML，外包 div.math-display；例题、习题、页下注只靠 class 区分。
+
+[book]
+privacy = "personal"
+
+[[rule]]
+tag = "div"
+class = "math-display"
+math_display_block = true
+rename = "p"
+set_class = ""
+note = "行间公式：MathML 改为 display=block（原书只靠 class 显示成独立一行）"
+
+[[rule]]
+tag = "strong"
+class = "example-label"
+set_class = "sbp-label"
+note = "“例 2-1”例题标签"
+
+[[rule]]
+tag = "h2"
+class = "exercises-title"
+section_type = "practices"
+note = "章末习题"
+
+[[rule]]
+tag = "span"
+class = "docvortex-page-footnote"
+note_from_marker = true
+note = "页下注：注释以 ① 等标号开头，在前文中找到同一标号并链接为 noteref"
+
+[[rule]]
+tag = "p"
+class = "figure-caption"
+figure_from_previous = true
+label_pattern = '^\(?[a-z]\)?$'
+note = "图注与前面的图片、(a)(b) 子图标签合成 figure"
+
+[[rule]]
+tag = "p"
+class = "table-caption"
+table_caption = true
+note = "表题：原书有的在表前，有的在表后"
+
+[review]
+drop_ok = ["figure.book-figure", "table.book-table", "span.math-inline", "p.example-lead", "p.figure-caption", "p.table-caption",
+           "figcaption.figure-caption", "h2.exercises-title", "span.docvortex-page-footnote"]
+note = "这三类已由映射规则转成 figcaption、practices 小节和 footnote，原 class 只剩外观作用"
