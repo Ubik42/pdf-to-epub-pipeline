@@ -30,8 +30,13 @@ ROOT = Path(__file__).resolve().parents[1]
 XH, EP_TYPE = L.XH, L.EP_TYPE
 THEME = ROOT / 'templates' / 'sbp-theme'
 SHELL_ASSETS = ROOT / 'templates' / 'html-book'
-EPUBCHECK = ROOT / 'tools' / 'epubcheck' / 'epubcheck-5.4.0' / 'epubcheck.jar'
-JAVA = ROOT / 'tools' / 'java' / 'jdk-21.0.12.1+1-jre' / 'bin' / 'java.exe'
+import os
+import shutil as _sh
+# epubcheck: $SBP_EPUBCHECK (jar path) and $SBP_JAVA, else the copies under tools/, else java on PATH
+_local_jar = ROOT / 'tools' / 'epubcheck' / 'epubcheck-5.4.0' / 'epubcheck.jar'
+_local_java = ROOT / 'tools' / 'java' / 'jdk-21.0.12.1+1-jre' / 'bin' / 'java.exe'
+EPUBCHECK = Path(os.environ.get('SBP_EPUBCHECK') or _local_jar)
+JAVA = os.environ.get('SBP_JAVA') or (str(_local_java) if _local_java.exists() else (_sh.which('java') or 'java'))
 DPUB_ROLE = {'chapter': 'doc-chapter', 'introduction': 'doc-introduction', 'acknowledgments': 'doc-acknowledgments',
              'glossary': 'doc-glossary', 'index': 'doc-index', 'footnote': 'doc-footnote',
              'noteref': 'doc-noteref', 'pagebreak': 'doc-pagebreak', 'subtitle': 'doc-subtitle',
@@ -313,6 +318,8 @@ def build_epub(src, meta, book, docs, out_file):
 
 
 def epubcheck(epub):
+    if not EPUBCHECK.exists():
+        return {'error': f'epubcheck.jar not found: set SBP_EPUBCHECK (looked at {EPUBCHECK})'}
     r = subprocess.run([str(JAVA), '-jar', str(EPUBCHECK), str(epub), '--json', '-'], capture_output=True)
     try:
         data = json.loads(r.stdout.decode('utf-8', 'replace'))

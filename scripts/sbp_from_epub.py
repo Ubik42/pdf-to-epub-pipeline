@@ -2,7 +2,8 @@
 
 Usage:
   python scripts/sbp_from_epub.py <book.epub> --id <book_id> [--map jobs/<id>.sbp-map.toml]
-         [--out DIR] [--lang zh-CN] [--privacy personal|public-domain]
+         [--work DIR] [--out DIR] [--lang zh-CN] [--privacy personal|public-domain]
+Maps are looked up as jobs/<id>.sbp-map.toml, then maps/<id>.sbp-map.toml.
 
 Archives the EPUB to work/<id>/sources/ (with sha256 manifest), reads OPF metadata and spine, converts
 every spine document with sbp_convert, and writes work/<id>/source/ plus review/sbp/convert-report.json.
@@ -127,10 +128,12 @@ def main():
     ap.add_argument('--lang')
     ap.add_argument('--privacy', default='personal')
     ap.add_argument('--level', type=int, default=2)
+    ap.add_argument('--work', type=Path, default=ROOT / 'work', help='parent of the per-book work folders')
     a = ap.parse_args()
-    work = ROOT / 'work' / a.id
+    work = a.work / a.id
     epub, digest = archive(a.epub, work)
-    map_path = a.map or ROOT / 'jobs' / f'{a.id}.sbp-map.toml'
+    candidates = [ROOT / d / f'{a.id}.sbp-map.toml' for d in ('jobs', 'maps')]
+    map_path = a.map or next((c for c in candidates if c.exists()), candidates[0])
     conf = C.load_map(map_path)
     out = a.out or work / 'source'
     C.clear_dir(out)
