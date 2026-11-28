@@ -20,6 +20,7 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
 from book_job import load_job
+from epub_translation import translated_documents
 JOB, WORK = load_job()
 TEMPLATES = ROOT / 'templates' / 'html-book'
 XH = 'http://www.w3.org/1999/xhtml'
@@ -37,38 +38,6 @@ def page_name(xhtml):
     stem = xhtml.rsplit('.', 1)[0]
     # The book's Index.xhtml would collide with the home index.html on case-insensitive disks.
     return 'book-index.html' if stem.lower() == 'index' else stem + '.html'
-
-
-def parse_fragment(text):
-    return etree.fromstring(f'<div xmlns="{XH}">{text}</div>')
-
-
-def set_children(el, text, anchors):
-    frag = parse_fragment(text)
-    tail = el.tail
-    for c in list(el):
-        el.remove(c)
-    el.text = frag.text
-    for c in list(frag):
-        el.append(c)
-    el.tail = tail
-    for a in reversed(anchors):
-        span = etree.Element(q('span'))
-        span.set('id', a)
-        span.set('class', 'pb')
-        span.tail = el.text
-        el.text = None
-        el.insert(0, span)
-
-
-def load_translations():
-    out, notes = {}, {}
-    for p in sorted((WORK / 'editing' / 'imported').glob('*.json')):
-        d = json.loads(p.read_text(encoding='utf-8'))
-        notes[d['file']] = d.get('notes', [])
-        for r in d['records']:
-            out[r['id']] = r
-    return out, notes
 
 
 def clean_tree(body):
@@ -113,14 +82,8 @@ def serialize(el):
     return re.sub(r'\s+xmlns(:\w+)?="[^"]*"', '', s)
 
 
-def chapter_label(tree):
-    num = tree.find(f".//{q('span')}[@class='chnum']")
-    return (num.xpath('string()').strip() if num is not None else '')
-
-
 def build(allow_partial):
-    units = json.loads((WORK / 'extraction' / 'units.json').read_text(encoding='utf-8'))
-    tr, notes = load_translations()
+    units, docs, missing = translated_documents(WORK, allow_partial)
     src_root = WORK / 'extraction' / 'epub' / 'OEBPS'
     out = WORK / 'exports' / 'html-front'
     if out.exists():
@@ -130,48 +93,9 @@ def build(allow_partial):
     for f in TEMPLATES.glob('*'):
         if f.suffix in ('.css', '.js'):
             shutil.copy2(f, out / 'assets' / f.name)
-    by_file = {}
-    for u in units['units']:
-        by_file.setdefault(u['file'], []).append(u)
-    pages, missing = [], {}
-    for entry in units['spine']:
-        name = entry['file']
-        if entry['role'] == 'skip':
-            continue
-        us = by_file.get(name, [])
-        todo = [u for u in us if u['kind'] not in ('doi', 'copyright') and u['id'] not in tr]
-        if todo:
-            missing[name] = len(todo)
-            if not allow_partial or len(todo) == len([u for u in us if u['kind'] not in ('doi', 'copyright')]):
-                continue
-        tree = etree.parse(str(src_root / name))
-        targets = [(u, tree.xpath(u['path'])[0]) for u in us]
-        label = chapter_label(tree)
-        prev_el = prev_id = None
-        for u, el in targets:
-            if u['kind'] == 'doi':
-                el.getparent().remove(el)
-                continue
-            r = tr.get(u['id'])
-            if r is None:
-                continue
-            if r['action'] == 'merged_with_previous':
-                if u['kind'] == 'index-term' and prev_el is not None:
-                    # Wrapped index line: the second line carries the locators, so keep it
-                    # and move the merged term text into it, dropping the first line's entry.
-                    set_children(el, tr[prev_id]['translation'], [])
-                    li = prev_el.getparent()
-                    li.getparent().remove(li)
-                else:
-                    if prev_el is not None:
-                        for a in u['anchors']:  # keep index targets of the merged half
-                            span = etree.SubElement(prev_el, q('span'))
-                            span.set('id', a)
-                            span.set('class', 'pb')
-                    el.getparent().remove(el)
-                continue
-            prev_el, prev_id = el, u['id']
-            set_children(el, r['translation'], u['anchors'])
+    pages = []
+    for doc in docs:
+        entry, name, tree, label = doc['entry'], doc['name'], doc['tree'], doc['label']
         body = tree.find(q('body'))
         num = body.find(f".//{q('span')}[@class='chnum']")
         if num is not None and label:

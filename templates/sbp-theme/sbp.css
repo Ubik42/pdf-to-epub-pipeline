@@ -1,0 +1,43 @@
+/* SBP 参考主题（内容层）。只使用 SBP 语义选择器：epub:type 与 sbp-* 类名。
+   外壳（顶栏、目录、翻页、灯箱）与颜色变量来自 templates/html-book/reader.css。 */
+
+/* 中西文间距由浏览器生成（SBP-ZH-001：源文件不写空格） */
+html{text-autospace:normal;text-spacing-trim:normal}
+
+/* 章首 */
+section > header{margin:2rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:2px solid var(--accent)}
+header h1 .sbp-num{display:block;font-size:1rem;color:var(--accent);letter-spacing:.08em;margin-bottom:.5rem;font-weight:600}
+.sbp-num{font-variant-numeric:tabular-nums}
+h2 .sbp-num,h3 .sbp-num{margin-right:.35em}
+.sbp-byline{margin:.2rem 0;font-family:var(--sans);font-size:.95rem;text-align:left}
+.sbp-byline b{font-weight:600}
+section > p.sbp-byline{color:var(--accent)}
+.sbp-affiliation{margin:0;color:var(--muted);font-family:var(--sans);font-size:.9rem;text-align:left}
+
+/* 专栏 */
+aside[epub\:type~="sidebar"]{margin:1.8em 0;padding:1rem 1.2rem;background:var(--box);border-left:5px solid var(--box-edge);border-radius:0 6px 6px 0;font-size:.95rem}
+aside[epub\:type~="sidebar"] :is(h2,h3,h4){margin:.1em 0 .6em;color:var(--fg);text-align:left}
+aside[epub\:type~="sidebar"] .sbp-byline{margin:.6em 0 0;color:var(--fg)}
+aside[epub\:type~="sidebar"] .sbp-affiliation + p:not([class]){margin-top:1em}
+
+/* 图注 */
+figcaption .sbp-label{color:var(--accent);font-weight:700;margin-right:.3em}
+
+/* 注释 */
+aside[epub\:type~="footnote"],aside[epub\:type~="endnote"]{margin:1.5em 0;padding-top:.6em;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+aside[epub\:type~="footnote"] p,aside[epub\:type~="endnote"] p{text-align:left}
+a[epub\:type~="noteref"]{text-decoration:none}
+
+/* 页码锚点：不可见 */
+span[epub\:type~="pagebreak"]{display:inline}
+
+/* 术语表、索引 */
+section[epub\:type~="glossary"] > section > h2{margin-top:2em}
+[epub\:type~="index-term"]{margin-right:.6em}
+section[epub\:type~="index"] ul{list-style:none;padding-left:0;font-size:.9rem;line-height:1.6}
+section[epub\:type~="index"] ul ul{padding-left:1.4em}
+section[epub\:type~="index"] > ul{columns:2 18em;column-gap:2.5em}
+section[epub\:type~="index"] li{break-inside:avoid}
+
+/* 保留原文的文档 */
+.sbp-original p{text-align:left;font-family:var(--sans);font-size:.9rem}

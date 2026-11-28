@@ -1,0 +1,152 @@
+# 出版社标记 → SBP 语义的映射（AI 依据原书标记和渲染判断，2026-11-28）。
+# 由 scripts/sbp_from_epub.py 按顺序执行；未列出的出版社 class 一律删除，并记入转换报告。
+# 匹配字段：tag、class（整串精确匹配）、parent（"tag" 或 "tag.class串"）、file（glob）、
+#           only_child（元素只含这一个子元素且没有其他文字）。
+# 动作：rename、set_class（"" 表示删除）、set_type（"" 表示删除）、unwrap、drop、flatten（只保留纯文本）。
+
+# ---- 章首 ----
+[[rule]]
+tag = "span"
+class = "float-right font3 black"
+unwrap = true
+note = "章号外层的右浮动定位，纯表现"
+
+[[rule]]
+tag = "span"
+class = "chnum"
+set_class = "sbp-num"
+set_type = ""
+note = "章号"
+
+[[rule]]
+tag = "span"
+class = "chtitle"
+unwrap = true
+note = "章名就是 h1 本身的文字"
+
+[[rule]]
+tag = "span"
+class = "line-break"
+drop = true
+note = "用空行把章号和章名隔开，纯表现"
+
+[[rule]]
+tag = "span"
+class = "secnum"
+set_class = "sbp-num"
+note = "小节号"
+
+[[rule]]
+tag = "p"
+class = "ch-au"
+set_class = "sbp-byline"
+note = "章首作者与单位行"
+
+[[rule]]
+tag = "p"
+class = "authaff"
+set_class = "sbp-affiliation"
+
+[[rule]]
+tag = "p"
+class = "red"
+file = "ch*.xhtml"
+set_class = "sbp-byline"
+note = "插章与小节开头的红色加粗作者行"
+
+[[rule]]
+tag = "p"
+class = "para red"
+file = "ch*.xhtml"
+set_class = "sbp-byline"
+note = "访谈插章开头的作者行"
+
+# ---- 图注 ----
+[[rule]]
+tag = "span"
+class = "lbl"
+set_class = "sbp-label"
+flatten = true
+note = "“图 1.1”标签；内部橙色、加粗、label/ordinal 都是表现"
+
+[[rule]]
+tag = "span"
+class = "orange bd"
+parent = "figcaption"
+set_class = "sbp-label"
+flatten = true
+note = "第 9A 章图注标签的另一种写法"
+
+# ---- 专栏与定义 ----
+[[rule]]
+tag = "aside"
+class = "box1"
+set_class = ""
+set_type = "sidebar"
+note = "带作者的专题专栏"
+
+[[rule]]
+tag = "p"
+parent = "aside.box1"
+only_child = "b"
+set_class = "sbp-byline"
+note = "专栏作者姓名（parent 按出版社原 class 匹配）"
+
+[[rule]]
+tag = "p"
+parent = "aside.box1"
+only_child = "i"
+set_class = "sbp-affiliation"
+note = "专栏作者职务"
+
+[[rule]]
+tag = "blockquote"
+class = "speech"
+rename = "dl"
+set_class = ""
+note = "外观像对话，内容是“里程碑：定义”的术语定义列表"
+
+[[rule]]
+tag = "p"
+class = "spkr normal bd nleft2"
+rename = "dt"
+set_class = ""
+
+[[rule]]
+tag = "p"
+class = "dlog"
+rename = "dd"
+set_class = ""
+
+# ---- 作者简介 ----
+[[rule]]
+tag = "p"
+class = "para red font1-6"
+file = "contributors.xhtml"
+rename = "h2"
+set_class = ""
+note = "简介分部标题"
+
+[[rule]]
+tag = "p"
+class = "para red font1-5"
+file = "contributors.xhtml"
+rename = "h3"
+set_class = ""
+note = "核心团队成员姓名与职务"
+
+# ---- 术语表 ----
+[[rule]]
+tag = "p"
+class = "para bd font1-5"
+file = "abbreviation.xhtml"
+rename = "h2"
+set_class = ""
+note = "字母分组标题（数字、A、B……）"
+
+# ---- 版权页 ----
+[[rule]]
+tag = "section"
+class = "legal"
+set_class = "sbp-original"
+note = "版权页保留英文原文"

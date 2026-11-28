@@ -50,6 +50,7 @@
 | 已有 EPUB → HTML | `epub_to_html.py --epub ... --out work/<id>/exports/html-front` | 自制 EPUB 的快速转换：内容原样，书内 CSS 限定在 `.book` 下，套用 html-book 外壳；去掉旧 EPUB 的返回注号、本页注、原页对照页 |
 | HTML 单页切章 | `adler_html_front.py` + `templates/html-reader/` | 谱例书的单页切章变体 |
 | HTML 静态检查 | `html_qa.py` | 链接、残留英文、图注 |
+| SBP 试点（草案） | `sbp_from_epub.py`、`sbp_lint.py`、`sbp_preview.py` | 出版社 EPUB 译稿 → `work/<id>/source/` 语义源 → lint → 预览；映射表 `jobs/<id>.sbp-map.toml`，主题 `templates/sbp-theme/`。规范见 `docs/drafts/SBP_SPEC.md`，尚未替代现行交付流程 |
 | EPUB 构建 | `build_epub.py` 与各书适配器 | 次要格式 |
 | 任务目录整理 | `tidy_task_root.py` | 把任务根目录未被引用的零散文件归档 |
 | 本地书库链接 | `sync_selfmade.py` | HTML 建指向 index.html 的 `.lnk` 快捷方式，EPUB 建文件符号链接 |
