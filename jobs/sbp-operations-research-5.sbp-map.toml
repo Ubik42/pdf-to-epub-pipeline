@@ -47,3 +47,11 @@ note = "表题：原书有的在表前，有的在表后"
 drop_ok = ["figure.book-figure", "table.book-table", "span.math-inline", "p.example-lead", "p.figure-caption", "p.table-caption",
            "figcaption.figure-caption", "h2.exercises-title", "span.docvortex-page-footnote"]
 note = "这三类已由映射规则转成 figcaption、practices 小节和 footnote，原 class 只剩外观作用"
+
+# ---- 复核记录（2026-11-28，对照 work/operations-research-5/sources/运筹学（第5版）.pdf 原页） ----
+# 12 条页下注中，11 条的正文注号是 OCR 写成的 $^{①}$（MathML 公式），转换器已改为 noteref；
+# 其中原先未能对上的 8 条逐页核对，位置与原书一致：PDF 第 6、159、236、457、460、461、478、514 页。
+[[lint_allow]]
+rule = "SBP-SRC-004"
+file = "014-chapter.xhtml"
+reason = "已对照原书 PDF 第 486–488 页（印刷页 481–483）：印刷页 482 的页下注“① 本小节内容可以选讲……”在原书中没有对应注号，属原书排版缺陷；注号保留在该页正文末段，标为推断"

@@ -55,6 +55,11 @@ line_tags = ["p", "h4", "h5"]
 start_style = "margin-top"
 standalone = '^(篇名|一|二)$'
 
+[[lint_allow]]           # 复核后确认的例外，写入 book.toml 的 [[lint.allow]]
+rule = "SBP-SRC-004"
+file = "014-chapter.xhtml"
+reason = "已对照原书第 482 页：原书有注无号"
+
 [[replace]]              # 文字替换，在结构判断之前执行；必须写 note
 pattern = '冬冬\?\s*諾南歟'
 with = "冬冬喤喤的響"
@@ -97,7 +102,7 @@ keep_empty = true
 | `table_caption` | 与下一段表名合成后续表格的 `caption`；表后没有表格时，作为前一个表格的 `caption` |
 | `math_display_block` | 元素内的 MathML 改为 `display="block"`（行间公式） |
 | `section_type` | 标题所在的 `section` 设为该类型（例 `practices`） |
-| `note_from_marker` | 以 ①、* 等标号开头的页下注：改为 `aside[footnote]`，在前文中找到同一标号并链接；找不到时注号放在前一段末尾，加 `sbp-inferred` |
+| `note_from_marker` | 以 ①、* 等标号开头的页下注：改为 `aside[footnote]`，在前文中找到同一标号并链接（标号可以是文字，也可以是只含该标号的 MathML 公式，即 OCR 写成的 `$^{①}$`）；找不到时注号放在前一段末尾，加 `sbp-inferred` |
 
 文档规则的字段：`file`、`heading`（按含编号的完整标题匹配）、`index` 用于匹配；`type`、`title`、`order`、`skip`、`merge_next`（并入下一篇）、`keep_empty`（保留只有标题的文档，例如篇名页）用于设置。
 

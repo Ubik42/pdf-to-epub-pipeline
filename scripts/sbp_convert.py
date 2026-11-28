@@ -839,9 +839,16 @@ def note_from_marker(el):
     MARKER_SEQ[0] += 1
     nid = f'fn-m{MARKER_SEQ[0]}'
     found = None
+    math_marker = None
     sib = block.getprevious()
-    while sib is not None and found is None:
+    while sib is not None and found is None and math_marker is None:
         if isinstance(sib.tag, str) and not set(L.types(sib)) & L.NOTE_TYPES:
+            # OCR often writes the marker as LaTeX $^{①}$, which became a MathML formula holding only the marker
+            maths = [m for m in sib.iter('{http://www.w3.org/1998/Math/MathML}math')
+                     if ''.join(m.itertext()).strip() == marker]
+            if maths:
+                math_marker = maths[-1]
+                break
             for node, attr in reversed(_segments(sib)):
                 v = getattr(node, attr) or ''
                 k = v.rfind(marker)
@@ -857,6 +864,21 @@ def note_from_marker(el):
     if local(block) != 'p':
         block.tag = q('p')
     aside.append(block)
+    if math_marker is not None:
+        a = etree.Element(q('a'))
+        a.set(EP_TYPE, 'noteref')
+        a.set('href', '#' + nid)
+        a.text = marker
+        holder = math_marker
+        par = holder.getparent()  # unwrap a span.math-inline-style wrapper that only holds this formula
+        if par is not None and local(par) == 'span' and len(par) == 1 and not (par.text or '').strip():
+            holder = par
+        a.tail = holder.tail
+        holder.addprevious(a)
+        holder.getparent().remove(holder)
+        STATS['notes_from_markers'] += 1
+        STATS['renamed']['公式形式的注号→noteref'] += 1
+        return
     if found is None:
         # the marker was lost from the text (OCR): attach the reference to the end of the preceding paragraph
         # and mark it sbp-inferred, so the guess stays visible to review (SBP-SRC-004)
@@ -1299,6 +1321,8 @@ def write_source(units, out, book, level=2, report_path=None, extra_report=None,
     unrev = unreviewed_drops(conf)
     lines += ['', '[conversion]', f'dropped_class_kinds = {len(STATS["dropped_class"])}',
               f'unreviewed = {toml_value(unrev)}']
+    for al in conf.get('lint_allow', []):  # reviewed exceptions recorded in the map
+        lines += ['', '[[lint.allow]]'] + [f'{k} = {toml_value(v)}' for k, v in al.items()]
     (out / 'book.toml').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     corr = corrections_from(conf)
     if corr:
