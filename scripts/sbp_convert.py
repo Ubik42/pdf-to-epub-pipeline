@@ -70,8 +70,8 @@ def new_stats():
     return {'rules': Counter(), 'dropped_class': Counter(), 'dropped_attr': Counter(), 'dropped_type': Counter(),
             'dropped_element': Counter(), 'unwrapped': Counter(), 'renamed': Counter(),
             'headings_renumbered': Counter(), 'sections_added': 0, 'documents_split': 0,
-            'reflow': Counter(), 'replacements': Counter(),
-            'zh_spaces_removed': 0, 'pagebreaks': 0, 'noterefs_inferred': 0, 'links_rewritten': 0,
+            'reflow': Counter(), 'replacements': Counter(), 'br_split': Counter(),
+            'zh_spaces_removed': 0, 'zh_punct_fixed': 0, 'pagebreaks': 0, 'noterefs_inferred': 0, 'links_rewritten': 0,
             'links_unresolved': [], 'skipped_documents': [], 'merged_continuations': []}
 
 
@@ -212,6 +212,8 @@ def matches(rule, el, name, orig):
         tag, _, cls = rule['parent'].partition('.')
         if p is None or local(p) != tag or (cls and (orig.get(p) or '') != cls):
             return False
+    if 'not_contains' in rule and el.find(f".//{q(rule['not_contains'])}") is not None:
+        return False
     if 'text' in rule and not re.search(rule['text'], text_of(el)):
         return False
     return True
@@ -243,6 +245,111 @@ def apply_map(body, rules, name):
                     el.set(EP_TYPE, r['set_type'])
                 elif EP_TYPE in el.attrib:
                     del el.attrib[EP_TYPE]
+            if r.get('sub'):
+                rx, rep = re.compile(r['sub'][0]), r['sub'][1]
+                for d in el.iter():
+                    for attr in ('text', 'tail'):
+                        v = getattr(d, attr) if (d is not el or attr == 'text') else None
+                        if v and rx.search(v):
+                            setattr(d, attr, rx.sub(rep, v))
+                STATS['rules'][f'{i}:sub'] += 1
+            if r.get('sub_prefix') and el.text:
+                el.text = re.sub(r['sub_prefix'], '', el.text, count=1)
+            if r.get('sub_suffix'):
+                last = el
+                while len(last) and not (last[-1].tail or '').strip():
+                    last = last[-1]
+                if len(last) and (last[-1].tail or '').strip():
+                    last[-1].tail = re.sub(r['sub_suffix'], '', last[-1].tail, count=1)
+                elif last.text:
+                    last.text = re.sub(r['sub_suffix'], '', last.text, count=1)
+            if r.get('merge_into_previous'):
+                prev = el.getprevious()
+                moved = []
+                while prev is not None and (not isinstance(prev.tag, str) or 'pagebreak' in L.types(prev)):
+                    moved.append(prev)
+                    prev = prev.getprevious()
+                if prev is not None and local(prev) == local(el):
+                    for m in reversed(moved):  # page markers between the halves go to the end of the first half
+                        if isinstance(m.tag, str):
+                            m.tail = None
+                            prev.append(m)
+                    last = prev[-1] if len(prev) else None
+                    if last is not None:
+                        last.tail = (last.tail or '') + (el.text or '')
+                    else:
+                        prev.text = (prev.text or '') + (el.text or '')
+                    for c in list(el):
+                        prev.append(c)
+                    drop(el)
+                    STATS['rules'][f'{i}:merged'] += 1
+                break
+            if r.get('figure_from_previous'):
+                label = re.compile(r.get('label_pattern', r'^\(?[a-z0-9]\)?$'))
+                prev = el.getprevious()
+                while prev is not None and isinstance(prev.tag, str) and 'pagebreak' in L.types(prev):
+                    prev = prev.getprevious()
+                if prev is not None and local(prev) == 'figure' and prev.find(q('figcaption')) is None:
+                    el.tag = q('figcaption')
+                    prev.tail, el.tail = el.tail, prev.tail
+                    prev.append(el)
+                    STATS['rules'][f'{i}:figure'] += 1
+                    break
+                take, prev = [], el.getprevious()
+                while prev is not None and isinstance(prev.tag, str) and (
+                        (prev.xpath('.//*[local-name()="img"]') and not prev.xpath('string()').strip())
+                        or label.match(prev.xpath('string()').strip())
+                        or 'pagebreak' in L.types(prev)):
+                    take.append(prev)
+                    prev = prev.getprevious()
+                if take and any(t.xpath('.//*[local-name()="img"]') for t in take):
+                    fig = etree.Element(q('figure'))
+                    el.addprevious(fig)
+                    for t in reversed(take):
+                        fig.append(t)
+                    el.tag = q('figcaption')
+                    fig.tail, el.tail = el.tail, None
+                    fig.append(el)
+                    for t in list(fig):
+                        if local(t) == 'p' and t.xpath('.//*[local-name()="img"]') and not t.xpath('string()').strip():
+                            unwrap(t)
+                    STATS['rules'][f'{i}:figure'] += 1
+                break
+            if r.get('table_caption'):
+                nxt = el.getnext()
+                extra = None
+                if nxt is not None and local(nxt) == 'p' and nxt.getnext() is not None and (
+                        local(nxt.getnext()) == 'table' or nxt.getnext().xpath('.//*[local-name()="table"]')):
+                    extra, nxt = nxt, nxt.getnext()
+                table = None
+                if nxt is not None and local(nxt) == 'table':
+                    table = nxt
+                elif nxt is not None and nxt.xpath('.//*[local-name()="table"]'):
+                    table = nxt.xpath('.//*[local-name()="table"]')[0]
+                if table is not None:
+                    cap = etree.Element(q('caption'))
+                    lab = etree.SubElement(cap, q('span'))
+                    lab.set('class', 'sbp-label')
+                    lab.text = text_of(el)
+                    if extra is not None:
+                        lab.tail = text_of(extra)
+                        drop(extra)
+                    table.insert(0, cap)
+                    drop(el)
+                    STATS['rules'][f'{i}:caption'] += 1
+                break
+            if r.get('split_term'):
+                txt = re.sub(r'\s+', ' ', el.xpath('string()')).strip()
+                m = re.match(r'^(.{1,40}?)\s*[' + r['split_term'] + r']\s*(.+)$', txt)
+                if m:
+                    dl = etree.Element(q('dl'))
+                    etree.SubElement(dl, q('dt')).text = m.group(1)
+                    etree.SubElement(dl, q('dd')).text = m.group(2)
+                    dl.tail = el.tail
+                    el.addprevious(dl)
+                    el.getparent().remove(el)
+                    STATS['rules'][f'{i}:term'] += 1
+                break
             if r.get('figure_caption_next'):
                 nxt = el.getnext()
                 fig = etree.Element(q('figure'))
@@ -535,6 +642,146 @@ def text_segments(el, out):
         out.append((c, 'tail'))
 
 
+ZH_PUNCT_MAP = {',': '，', ';': '；', ':': '：', '?': '？', '!': '！', '(': '（', ')': '）'}
+ZH_PUNCT_RX = re.compile(rf'(?<=[{L.HAN}])[,;:?!]|[,;:](?=[{L.HAN}])|[(](?=[{L.HAN}])|(?<=[{L.HAN}])[(]|[)](?=[{L.HAN}])|(?<=[{L.HAN}])[)]')
+ZH_ELLIPSIS_RX = re.compile(rf'(?<=[{L.HAN}，。！？”])(?:\.{{3,}}|。{{3,}}|…(?!…))')
+
+
+def fix_zh_punct(body):
+    """GB/T 15834: full-width punctuation next to Chinese characters; …… for ellipses (SBP-ZH-002/004)."""
+    for el in body.iter(*(q(t) for t in L.TEXT_BLOCKS)):
+        if not L.Linter.lang(el).startswith('zh'):
+            continue
+        segs = []
+        text_segments(el, segs)
+        for s in segs:
+            if s is None:
+                continue
+            v = getattr(s[0], s[1])
+            if not v:
+                continue
+            new, n = ZH_PUNCT_RX.subn(lambda m: ZH_PUNCT_MAP[m.group(0)], v)
+            new, k = ZH_ELLIPSIS_RX.subn('……', new)
+            if n or k:
+                setattr(s[0], s[1], new)
+                STATS['zh_punct_fixed'] += n + k
+
+
+def split_br_blocks(body):
+    """p with line breaks: ≥3 short lines (each ≤ 14 chars) become a list, otherwise one p per line."""
+    for p in list(body.iter(q('p'))):
+        if p.getparent() is None or p.find(q('br')) is None or any(
+                'sbp-verse' in (a.get('class') or '') or local(a) in ('address', 'td', 'th') for a in p.iterancestors()):
+            continue
+        pieces, cur = [], [p.text or '']
+        for c in list(p):
+            if isinstance(c.tag, str) and local(c) == 'br':
+                pieces.append(cur)
+                cur = [c.tail or '']
+            else:
+                cur.append(c)
+        pieces.append(cur)
+        texts = [(pc[0] + ''.join(c.xpath('string()') + (c.tail or '') for c in pc[1:] if isinstance(c.tag, str))).strip()
+                 for pc in pieces]
+        keep = [(pc, t) for pc, t in zip(pieces, texts) if t or len(pc) > 1]
+        as_list = len(keep) >= 3 and all(len(t) <= 14 for _, t in keep)
+        container = etree.Element(q('ul')) if as_list else None
+        for pc, t in keep:
+            item = etree.Element(q('li') if as_list else q('p'))
+            item.text = pc[0].strip()
+            for c in pc[1:]:
+                item.append(c)
+            if as_list:
+                container.append(item)
+            else:
+                p.addprevious(item)
+        if as_list:
+            p.addprevious(container)
+        STATS['br_split']['列表' if as_list else '分段'] += 1
+        p.getparent().remove(p)
+
+
+BULLET = re.compile(r'^\s*[·•●▪◆\-–]\s*')
+
+
+def bullets_to_list(body):
+    """Runs of ≥2 sibling paragraphs that start with a bullet glyph become ul/li."""
+    for parent in list(body.iter()):
+        if not isinstance(parent.tag, str) or local(parent) in ('ul', 'ol', 'li'):
+            continue
+        run = []
+        for c in list(parent) + [None]:
+            if c is not None and isinstance(c.tag, str) and local(c) == 'p' and BULLET.match(c.text or ''):
+                run.append(c)
+                continue
+            if c is not None and isinstance(c.tag, str) and 'pagebreak' in L.types(c) and run:
+                run.append(c)
+                continue
+            items = [r for r in run if local(r) == 'p']
+            if len(items) >= 2:
+                while run and local(run[-1]) != 'p':
+                    run.pop()
+                ul = etree.Element(q('ul'))
+                run[0].addprevious(ul)
+                ul.tail = run[-1].tail
+                for r in run:
+                    if local(r) == 'p':
+                        r.tag = q('li')
+                        r.text = BULLET.sub('', r.text or '', count=1)
+                    r.tail = None
+                    ul.append(r)
+                STATS['br_split']['项目符号列表'] += 1
+            run = []
+
+
+HEADING_NUM = re.compile(r'^\s*(第[0-9一二三四五六七八九十百零〇]+(?:部分|[章篇节部回卷编])|[0-9]+(?:\.[0-9]+)+|[0-9]+(?=\s)|'
+                         r'[一二三四五六七八九十]+、|Chapter\s+[0-9IVXLC]+[.:]?|CHAPTER\s+[0-9IVXLC]+[.:]?)\s*')
+
+
+def number_headings(top):
+    """Wrap a leading heading number in span.sbp-num, so spacing between number and title is the theme's job."""
+    for h in top.iter(q('h1'), q('h2'), q('h3'), q('h4')):
+        if h.find(f'.//{q("span")}[@class="sbp-num"]') is not None:
+            continue
+        m = HEADING_NUM.match(h.text or '')
+        if not m or not (h.text or '')[m.end():].strip() and not len(h):
+            continue
+        num = etree.Element(q('span'))
+        num.set('class', 'sbp-num')
+        num.text = m.group(1)
+        num.tail = (h.text or '')[m.end():]
+        h.text = None
+        h.insert(0, num)
+        STATS['renamed']['标题编号→sbp-num'] += 1
+
+
+LAYOUT_WS = ' \u3000\t\r\n'
+
+
+def strip_layout_whitespace(body):
+    """Leading ideographic-space indentation and block-level <br> are layout, not content."""
+    for el in body.iter(q('p'), q('li'), q('dd'), q('dt')):
+        if el.text and el.text[:1] in LAYOUT_WS:
+            new = el.text.lstrip(LAYOUT_WS)
+            if new != el.text:
+                el.text = new
+                STATS['unwrapped']['段首缩进空格'] += 1
+    for br in list(body.iter(q('br'))):
+        par = br.getparent()
+        if par is not None and local(par) in ('section', 'body', 'div', 'blockquote', 'aside', 'header'):
+            drop(br)
+            STATS['unwrapped']['块级 br'] += 1
+
+
+def drop_empty_blocks(body):
+    for el in reversed(list(body.iter(q('p'), q('div')))):
+        if el.getparent() is not None and not el.xpath('string()').strip() and not len(
+                el.xpath('.//*[local-name()="img" or local-name()="math" or local-name()="svg" or @id]')) \
+                and not el.get('id'):
+            STATS['unwrapped']['空段落'] += 1
+            drop(el)
+
+
 def fix_zh_spaces(body):
     for el in body.iter(*(q(t) for t in L.TEXT_BLOCKS)):
         if not L.Linter.lang(el).startswith('zh'):
@@ -566,7 +813,7 @@ def doc_rule_for(doc_rules, unit, index):
     for r in doc_rules:
         if 'file' in r and not fnmatch.fnmatch(unit['orig'], r['file']):
             continue
-        if 'heading' in r and not re.search(r['heading'], unit['heading'] or ''):
+        if 'heading' in r and not re.search(r['heading'], unit.get('heading_full') or unit['heading'] or ''):
             continue
         if 'index' in r and r['index'] != index:
             continue
@@ -586,6 +833,11 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
         reflow(body, conf['reflow'])
     apply_replacements(body, conf.get('replace', []))
     apply_map(body, rules, orig)
+    opts = conf.get('options', {})
+    if opts.get('split_br'):
+        split_br_blocks(body)
+    if opts.get('bullets_to_list'):
+        bullets_to_list(body)
     kids = [c for c in body if isinstance(c.tag, str)]
     if len(kids) != 1 or local(kids[0]) != 'section':
         wrapper = etree.Element(q('section'))
@@ -597,6 +849,9 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
     top = [c for c in body if isinstance(c.tag, str)][0]
     doc_type = next((t for t in L.types(top) if t in L.DOC_TYPES), None)
     normalize(body, top, doc_type)
+    number_headings(top)
+    strip_layout_whitespace(body)
+    drop_empty_blocks(body)
     infer_notes(body)
     unwrap_bare_sections(top)
     sectionize(top, top=True)
@@ -646,9 +901,12 @@ def assemble(units, doc_rules, default_type='chapter', name_fn=None):
     kept, held = [], []
     for i, u in enumerate(units, 1):
         u['heading'] = heading_of(u['top'])
+        h0 = L.Linter.own_heading(u['top'])
+        u['heading_full'] = text_of(h0) if h0 is not None else ''
         body_text = ''.join(c.xpath('string()') for c in u['top'] if isinstance(c.tag, str)
                             and c is not L.Linter.own_heading(u['top'])).strip()
-        if not body_text and not u['top'].xpath('.//*[local-name()="img"]'):
+        if not body_text and not u['top'].xpath('.//*[local-name()="img"]') \
+                and not doc_rule_for(doc_rules, u, i).get('keep_empty'):
             STATS['skipped_documents'].append(f"{u['orig']}：空文档（{u['heading'][:20]}）")
             continue
         r = doc_rule_for(doc_rules, u, i)
@@ -755,7 +1013,13 @@ def serialize_unit(u):
     body.append(u['top'])
     u['top'].tail = '\n'
     if lang.startswith('zh') and not original:
+        fix_punct = u.get('fix_punct', True)
+        if fix_punct:
+            fix_zh_punct(body)  # before spacing: '，' then drops the space that followed ','
         fix_zh_spaces(body)
+        if fix_punct:
+            fix_zh_punct(body)  # punctuation that became adjacent to Chinese once spaces were removed
+            fix_zh_spaces(body)
     etree.cleanup_namespaces(html, top_nsmap={None: XH, 'epub': EP})
     return etree.tostring(html, xml_declaration=True, encoding='utf-8', doctype='<!DOCTYPE html>')
 
@@ -796,6 +1060,6 @@ def clear_dir(out):
 
 
 def summary():
-    return {k: STATS[k] for k in ('documents_split', 'sections_added', 'zh_spaces_removed', 'pagebreaks',
+    return {k: STATS[k] for k in ('documents_split', 'sections_added', 'zh_spaces_removed', 'zh_punct_fixed', 'pagebreaks',
                                   'noterefs_inferred', 'links_rewritten')} | \
         {'links_unresolved': len(STATS['links_unresolved']), 'dropped_class_kinds': len(STATS['dropped_class'])}

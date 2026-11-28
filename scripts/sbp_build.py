@@ -209,7 +209,8 @@ def nav_doc(book, docs, lang):
     items = []
     for d in docs:
         sub = ''.join(f'<li><a href="{d["file"]}#{i}">{html.escape(t)}</a></li>' for lvl, i, t in d['heads'] if lvl == 1)
-        items.append(f'<li><a href="{d["file"]}">{html.escape(d["title"])}</a>' + (f'<ol>{sub}</ol>' if sub else '') + '</li>')
+        label = (d['label'] + ' ') if d.get('label') and not d['title'].startswith(d['label']) else ''
+        items.append(f'<li><a href="{d["file"]}">{html.escape(label + d["title"])}</a>' + (f'<ol>{sub}</ol>' if sub else '') + '</li>')
     pages = ''.join(f'<li><a href="{d["file"]}#{pid}">{html.escape(t)}</a></li>'
                     for d in docs for pid, t in d['pagebreaks'])
     body_start = next((d['file'] for d in docs if d['type'] not in ('titlepage', 'halftitlepage', 'copyright-page',
@@ -291,7 +292,7 @@ def build_epub(src, meta, book, docs, out_file):
         link.set('href', 'css/book.css')
         pbs = [(el.get('id'), el.get('title')) for el in top.iter(q('span')) if 'pagebreak' in L.types(el)]
         math = bool(tree.xpath('//*[local-name()="math"]'))
-        edocs.append({**d, 'xml': etree.tostring(tree, xml_declaration=True, encoding='utf-8', doctype='<!DOCTYPE html>'),
+        edocs.append({**d, 'label': label_of(top), 'xml': etree.tostring(tree, xml_declaration=True, encoding='utf-8', doctype='<!DOCTYPE html>'),
                       'heads': heads, 'pagebreaks': pbs, 'math': math})
     ident = book.get('identifier') or f'urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, book["title"] + str(book.get("creators")))}'
     with zipfile.ZipFile(out_file, 'w') as z:

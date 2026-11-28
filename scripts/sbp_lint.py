@@ -98,7 +98,7 @@ TYPES_BY_TAG = {
 NOTE_TYPES = {'footnote', 'endnote'}
 NAME_RE = re.compile(r'^[a-z0-9][a-z0-9-]*\.xhtml$')
 RESERVED = {'index', 'nav', 'toc', 'cover'}
-CONTROL_WORDS = ('本页注', '返回正文', '回到正文', '返回注号', '原页对照', '返回原文')
+CONTROL_WORDS = ('本页注', '返回正文', '回到正文', '返回注号', '原页对照', '返回原文', '↩')
 HAN = r'㐀-䶿一-鿿豈-﫿'
 ZH_PUNCT = r'　-〿！-／：-＠［-｀｛-･“”‘’—…·'
 ZH001 = re.compile(rf'(?<=[{HAN}{ZH_PUNCT}])[ \t]+(?=\S)|(?<=\S)[ \t]+(?=[{HAN}{ZH_PUNCT}])')

@@ -1,0 +1,60 @@
+# 《经济学原理（第10版）微观经济学分册》本工程自制 EPUB → SBP。AI 依据书内 class 和渲染判断，2026-11-28。
+# 自制版遗留：“返回注号”链接、跨页切断的段落 p.continuation、页边术语框用 br 分行、“·”开头的伪列表。
+
+[book]
+privacy = "personal"
+extensions = { "x-mankiw-terms" = "原书页边的术语定义框" }
+
+[options]
+split_br = true
+bullets_to_list = true
+
+[[rule]]
+tag = "p"
+text = "^返回注号$"
+drop = true
+note = "注释末尾的“返回注号”链接段（制作控件）"
+
+[[rule]]
+tag = "p"
+text = '''^\{'bbox''''
+sub = ['''(?s)^\{'bbox': \[[^\]]*\], 'content': '(.*)'\}$''', '\1']
+sub_prefix = '''^\{'bbox': \[[^\]]*\], 'content': ''''
+sub_suffix = '''\s*'\}\s*$'''
+figure_from_previous = true
+note = "原自制版把 OCR 原始数据 {'bbox': …, 'content': …} 写进了正文：取出文字，作为前一张图的图注"
+
+[[rule]]
+tag = "p"
+text = "^图片来源[:：]"
+set_type = "credit"
+note = "图片版权说明"
+
+[[rule]]
+tag = "p"
+class = "continuation"
+merge_into_previous = true
+note = "被原书换页切断的段落：并回上一段，页码锚点移到上一段末尾"
+
+[[rule]]
+tag = "p"
+parent = "aside.terms"
+split_term = "：:"
+note = "页边术语“术语：释义”→ dl"
+
+[[rule]]
+tag = "aside"
+class = "terms"
+set_class = "x-mankiw-terms"
+set_type = "sidebar"
+
+[[rule]]
+tag = "p"
+class = "part"
+rename = "h1"
+note = "篇名（第1篇 导言）"
+
+[[doc]]
+heading = '^第\d+篇'
+type = "part"
+keep_empty = true

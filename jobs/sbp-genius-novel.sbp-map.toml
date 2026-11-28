@@ -1,0 +1,43 @@
+# 长洱《天才基本法》（网络来源的 MOBI 转 EPUB，仅本地测试，不公开）→ SBP。AI 依据源文件结构判断，2026-11-28。
+# 源文件特征：章节标题是 p > font > b；段首用全角空格缩进；书前有封面表格、公众号推广和书内目录页。
+
+[book]
+privacy = "personal"
+
+[[rule]]
+tag = "p"
+text = '^(序|楔子|尾声|后记|番外.{0,24}|第[0-9一二三四五六七八九十百千]+章.{0,40})$'
+not_contains = "a"
+rename = "h1"
+note = "章节标题（书内目录里的链接条目除外）"
+
+[[rule]]
+tag = "p"
+text = '^目录$'
+drop = true
+note = "书内目录页标题"
+
+[[rule]]
+tag = "p"
+only_child = "a"
+drop = true
+note = "书内目录条目（只含一个链接的段落）；导航由构建器生成"
+
+[[rule]]
+tag = "p"
+text = '微信搜索|免费获取更多|本书来源于网络|如对本书有兴趣|请购买正版'
+drop = true
+note = "转载者的推广与声明文字"
+
+[[rule]]
+tag = "table"
+drop = true
+note = "封面图表格（封面由元数据提供）"
+
+[[doc]]
+heading = '^(序|楔子)$'
+type = "prologue"
+
+[[doc]]
+heading = '^(尾声|后记)$'
+type = "epilogue"

@@ -1,0 +1,69 @@
+# 《混音指南（第4版）》本工程自制 EPUB → SBP。AI 依据书内 class 和渲染判断，2026-11-28。
+# 自制版遗留：可见页码 span.source-page-number、脚注 ↩ 回链、游离图注与表题、竖线强调装饰字符。
+
+[book]
+privacy = "personal"
+extensions = { "x-mix-keypoint" = "原书用左右竖线标出的要点句", "x-mix-audio" = "原书的音频示例框" }
+
+[options]
+split_br = true
+bullets_to_list = true
+
+[[rule]]
+tag = "span"
+class = "source-page-number"
+drop = true
+note = "可见的原书页码（制作页号，SBP-CTL）；页码锚点保留"
+
+[[rule]]
+tag = "a"
+class = "footnote-back"
+drop = true
+note = "脚注末尾的 ↩ 回链"
+
+[[rule]]
+tag = "span"
+class = "emphasis-pipe"
+drop = true
+note = "要点句两侧的装饰竖线"
+
+[[rule]]
+tag = "p"
+class = "book-emphasis"
+set_class = "x-mix-keypoint"
+note = "要点句"
+
+[[rule]]
+tag = "aside"
+class = "audio-box"
+set_class = "x-mix-audio"
+set_type = "sidebar"
+note = "音频示例框"
+
+[[rule]]
+tag = "img"
+class = "audio-icon"
+drop = true
+note = "音频框的装饰图标"
+
+[[rule]]
+tag = "p"
+class = "audio-track-label"
+set_class = "sbp-label"
+
+[[rule]]
+tag = "p"
+class = "figure-caption"
+figure_from_previous = true
+note = "图注与前面的图片、(a)(b) 子图标签合成 figure"
+
+[[rule]]
+tag = "p"
+class = "table-caption"
+table_caption = true
+note = "“表16.1”与下一段表名合成 caption"
+
+[[doc]]
+heading = "^第[一二三四五六]部分"
+type = "part"
+keep_empty = true
