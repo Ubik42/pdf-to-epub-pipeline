@@ -1041,7 +1041,7 @@ def write_source(units, out, book, level=2, report_path=None, extra_report=None)
         (out / u['name']).write_bytes(serialize_unit(u))
     book = dict(book)
     book['spine'] = [u['name'] for u in units]
-    lines = ['[sbp]', 'version = "0.3"', f'level = {level}', '', '[book]']
+    lines = ['[sbp]', 'version = "0.4"', f'level = {level}', '', '[book]']
     lines += [f'{k} = {toml_value(v)}' for k, v in book.items() if v not in (None, '', [])]
     (out / 'book.toml').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     if report_path:
