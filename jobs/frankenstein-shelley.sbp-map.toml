@@ -11,6 +11,7 @@ creators = [{ name = "Mary Wollstonecraft Shelley", role = "aut" }]
 date = "1831"
 source = "Project Gutenberg #42324 (photo-reprint of the 1831 edition), restructured with the SBP pipeline"
 privacy = "public-domain"
+identifier = "urn:sbp:frankenstein-shelley:2026"
 
 # ---- 书名页：降为 h2，与各章同级，再由 [[doc]] 定为 titlepage ----
 [[rule]]
