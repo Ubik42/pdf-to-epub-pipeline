@@ -1,0 +1,163 @@
+# 《Rig It Right!：Maya 动画绑定概念（第3版）》中译校对稿（本工程自制 EPUB）→ SBP。
+# AI 依据 EPUB 标记、样式表与原书 PDF（work/rig-it-right-3-zh/sources/，只读）判断，2026-11-29。
+# 自制版特征：页码锚点是 PDF 页序（title="PDF n"）；篇名页 p.part-banner 与下一章同文件；
+# 自制目录页 s0008 是制作生成的导航；脚注末尾有“↩ 返回正文”回链；
+# 后记与索引被自制版误编为“20.4”“20.5”；索引是平铺的 p.index / p.index index-child。
+
+[book]
+privacy = "personal"
+original_title = "Rig It Right! Maya Animation Rigging Concepts (3rd ed.)"
+extensions = { "x-rig-tnote" = "译校者加注（“译校注：”开头，指出原书前后命名不一致等问题）", "x-rig-substep" = "操作步骤下的 a. b. c. 子步骤" }
+
+# ---- 制作控件 ----
+# ---- 图片说明：助手看图后写的 alt（原 alt 是书眉或制作占位文字）----
+[[rule]]
+id = "p0005-b000"
+set_alt = "CRC Press 标志（Taylor & Francis Group，Boca Raton、London、New York）"
+note = "书名页出版社标志；原 alt 只有“原书插图”"
+
+[[rule]]
+tag = "a"
+text = '返回正文'
+drop = true
+note = "脚注末尾的“↩ 返回正文”回链（制作控件）"
+
+# ---- 前置页 ----
+[[rule]]
+tag = "h1"
+id = "p0004-b001-s00"
+rename = "p"
+set_type = "subtitle"
+note = "书名页的“THIRD EDITION”：原书 PDF 第 4 页为书名下的版次行，不是第二个标题"
+
+[[rule]]
+tag = "p"
+class = "caption"
+set_type = "credit"
+note = "版权页开头的封面图片版权说明（Credit: Bird model by Alston Jones）"
+
+# ---- 篇名 ----
+[[rule]]
+tag = "p"
+class = "part-banner"
+rename = "h1"
+note = "篇名（PART I · 基础概念等）：原书 PDF 第 31、172、311 页为独立篇名页，改为篇名文档的标题"
+
+# ---- 标题编号 ----
+[[rule]]
+tag = "span"
+class = "chapter-number"
+set_class = "sbp-num"
+note = "章标题中的“第 n 章”编号"
+
+[[rule]]
+tag = "h2"
+id = "p0396-b000-s00"
+sub = ['^\s*20\.4\s*', '']
+note = "自制版把后记误编为“20.4”；原书 PDF 第 396 页标题为 EPILOGUE，无编号"
+
+[[rule]]
+tag = "h2"
+id = "p0400-b000-s00"
+sub = ['^\s*20\.5\s*', '']
+note = "自制版把索引误编为“20.5”；原书 PDF 第 400 页标题为 INDEX，无编号"
+
+# ---- 提示框 ----
+[[rule]]
+tag = "p"
+class = "callout"
+text = '^规则\d+[：:]'
+set_class = "sbp-keypoint"
+note = "章首“本章涉及的规则”中框出的规则条文（原书用框线标出）"
+
+[[rule]]
+tag = "p"
+class = "callout"
+text = '^警告[：:]'
+rename = "aside"
+set_type = "notice"
+note = "“警告：”提示框"
+
+[[rule]]
+tag = "p"
+class = "callout"
+rename = "aside"
+set_type = "tip"
+note = "“注意：”“易错点：”“流程说明：”提示框"
+
+# ---- 步骤与译校注 ----
+[[rule]]
+tag = "p"
+class = "editor-note"
+set_class = "x-rig-tnote"
+note = "译校者加注，与原书正文区分"
+
+[[rule]]
+tag = "p"
+class = "substep"
+set_class = "x-rig-substep"
+note = "a. b. c. 子步骤（编号是正文文字，保留）"
+
+# ---- 索引 ----
+[[rule]]
+tag = "p"
+class = "index index-child"
+index_level = 2
+note = "索引二级条目：嵌套到前面最近的一级条目下（ul[index-entry-list] > li[index-entry]）"
+
+[[rule]]
+tag = "p"
+class = "index"
+index_level = 1
+note = "索引一级条目；页码是原书印刷页码（纯文字，无链接）"
+
+# ---- 文档 ----
+[[doc]]
+file = "EPUB/text/s0002.xhtml"
+type = "halftitlepage"
+note = "原书 PDF 第 2–3 页：书名、内容简介与作者简介"
+
+[[doc]]
+file = "EPUB/text/s0004.xhtml"
+type = "titlepage"
+note = "原书 PDF 第 4–5 页：书名页与出版社标志"
+
+[[doc]]
+file = "EPUB/text/s0006.xhtml"
+type = "copyright-page"
+title = "版权页"
+lang = "en"
+note = "英文原版版权页，按原文保留"
+
+[[doc]]
+file = "EPUB/text/s0008.xhtml"
+skip = true
+note = "自制版生成的目录（含“半页标题”“封面页”等制作标签）；导航由构建器生成"
+
+[[doc]]
+file = "EPUB/text/s0017.xhtml"
+type = "acknowledgments"
+
+[[doc]]
+file = "EPUB/text/s0021.xhtml"
+type = "introduction"
+
+[[doc]]
+heading = '^PART '
+type = "part"
+keep_empty = true
+
+[[doc]]
+file = "EPUB/text/s0396.xhtml"
+type = "epilogue"
+
+[[doc]]
+file = "EPUB/text/s0400.xhtml"
+type = "index"
+
+[review]
+drop_ok = ["p.text", "figcaption.caption-short", "figcaption.caption-long", "p.toc-entry *", "span.page-anchor",
+           "a.noteref", "aside.footnote", "p.footnote", "ul.node-sequence", "dl.constraint-types", "ol.rule-recap",
+           "p.metadata", "p.step", "p.step-continuation", "p.callout", "p.part-banner", "span.chapter-number",
+           "p.editor-note", "p.substep", "p.index", "p.index index-child", "p.caption", "aside.callout", "h1.part-banner"]
+note = "p.text 是正文；caption-short/long 只控制对齐；page-anchor 由 epub:type=pagebreak 保留（PDF 页序降为普通锚点）；注释已有 epub:type；列表类名只控制间距；p.metadata 是版权页 DOI 行的字号；p.step 是被换页切出 ol 的第 4 步（编号为正文文字），step-continuation 是 li 内的续段；其余已由映射规则转换（aside.callout、h1.part-banner 是改名后的同一批元素）"

@@ -54,3 +54,6 @@ require_all_blocks_translated = true
 require_epubcheck = true
 require_manual_sample_pages = true
 require_reader_smoke_test = true
+
+[sbp]
+source = 'work/sbp-rig-it-right-3-zh/source'

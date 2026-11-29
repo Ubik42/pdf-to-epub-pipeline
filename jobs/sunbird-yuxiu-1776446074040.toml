@@ -29,3 +29,6 @@ koodo_key = "1776446074040"
 status = "complete"
 full_word_by_word_source_proofread = false
 reader_verified = true
+
+[sbp]
+source = 'work/sbp-sunbird/source'

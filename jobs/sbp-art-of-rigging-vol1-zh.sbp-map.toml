@@ -1,0 +1,145 @@
+# 《绑定的艺术：第一卷》（The Art of Rigging, Vol. I）本工程中译校对稿 EPUB → SBP。
+# AI 依据源文件 class、原样式表 book.css 和上下文判断，2026-11-29。个人学习稿，不公开发布。
+# 源文件特征：一章一个文件；PDF 页序锚点（title="PDF n"，转换器降为普通锚点）；
+# 第 4 章的 FACS 动作单元与形状集条目是无标题的 section.action-entry，条目名是 p.action-title；
+# 译校注 aside.review-note 与作者正文分开；自制版遗留：脚注“返回正文”链接、指向 nav.xhtml 的目录链接。
+
+[book]
+privacy = "personal"
+extensions = { "x-rig-step" = "练习中的操作步骤（原书以编号步骤排出）", "x-rig-tnote" = "译校注：译者对原文错误、歧义或编号差异的说明，与作者正文分开" }
+
+[options]
+code_pattern = '(?:[A-Za-z_]\w*\([^()（）\s]*\)(?:-\d+)?|\(\([\d+]+\)/\d+\)|\((?:[\w.$-]+,)+[\w.$-]+\)|\[\d+(?:,\d+)+\]|"?[A-Za-z_$][\w$]*(?:\.\.)?"?;)'   # 正文里夹在中文中的 MEL 命令、函数调用、坐标与数组：包成 code，标点保持半角（对照原件 chapter-01–06 共约 40 处）
+split_br = true
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "004-chapter.xhtml"
+reason = "练习标题“练习2.1　用MEL表达式……”中练习编号与标题之间的全角空格是标题内分隔，不是缺字"
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "005-chapter.xhtml"
+reason = "练习标题“练习3.1　……”中练习编号与标题之间的全角空格是标题内分隔，不是缺字"
+
+[[lint_allow]]
+rule = "SBP-ZH-003"
+file = "007-chapter.xhtml"
+reason = "直引号是 MEL 字符串字面量的一部分（\"This is a string\"、\"MEL is great!\\n\"），按代码原样保留"
+
+[[lint_allow]]
+rule = "SBP-ZH-004"
+reason = "“Expressions...”“All Inputs...”“Open Scene...”等是 Maya 菜单项原名，三个西文句点属于软件界面文字"
+
+# ---- 自制版遗留的制作控件 ----
+[[rule]]
+tag = "a"
+text = '^返回正文$'
+drop = true
+note = "第 4 章唯一脚注末尾的“返回正文”回链（制作控件，SBP-CTL-001）"
+
+[[rule]]
+tag = "p"
+contains = "a"
+text = '^查看本书分层目录'
+file = "EPUB/chapter-00.xhtml"
+drop = true
+note = "指向 nav.xhtml 的目录链接及 PDF 页说明；导航由构建器从标题生成"
+
+# ---- 注释与译校注 ----
+[[rule]]
+tag = "aside"
+id = "p0049-b025"
+set_class = ""
+note = "作者的星号脚注（epub:type=footnote 已有，注号 * 在前文）；原 class review-note 只是借用外观，不是译校注"
+
+[[rule]]
+tag = "aside"
+class = "review-note"
+set_type = "sidebar"
+set_class = "x-rig-tnote"
+note = "译校注（均以“译校注：”开头），与作者正文分开"
+
+[[rule]]
+tag = "p"
+class = "review-note"
+rename = "aside"
+set_type = "sidebar"
+set_class = "x-rig-tnote"
+note = "第 4 章形状条目 lowerLid 中的一条译校注，原写成 p；与其他译校注统一为 aside"
+
+# ---- 练习步骤 ----
+[[rule]]
+tag = "p"
+class = "step"
+contains = "br"
+set_class = "x-rig-step"
+split_br = true
+note = "步骤后用 br 列出的参数值或节点名（Stiffness = 0.2、lLegIk……），按行分段，仍属该步骤"
+
+[[rule]]
+tag = "p"
+class = "step"
+set_class = "x-rig-step"
+note = "练习的操作步骤（原样式表 .step 左侧色条）；第 6 章少数不带编号的段落同样属于练习操作"
+
+[[rule]]
+tag = "p"
+class = "body"
+text = '^\d+\. '
+file = "EPUB/chapter-0[23].xhtml"
+set_class = "x-rig-step"
+note = "译稿补出的 4 个步骤段落（7.、8.、9.、11.，无 id）漏标 step，前后都是同一练习的步骤"
+
+# ---- 第 4 章动作单元与形状集条目 ----
+[[rule]]
+tag = "p"
+class = "action-title"
+rename = "h4"
+note = "动作单元（AU 1……）与形状（jawJoint……）条目名，是 section.action-entry 的标题；条目都在 h3 小节内"
+
+[[rule]]
+tag = "p"
+class = "callout"
+rename = "blockquote"
+note = "第 1 章引用的 Maya 警告信息原文"
+
+# ---- 标题 ----
+[[rule]]
+tag = "h1"
+text = '^第 ?\d+ ?章'
+sub = ['^第 ?(\d+) ?章[　 ]*', '第\g<1>章 ']
+note = "章名“第 2 章　挤压与拉伸”“第 4 章 面部”的编号写法不一致，统一为“第2章 ”，使编号能识别为 sbp-num；只改空白"
+
+[[rule]]
+tag = "h2"
+text = '^笔记$'
+file = "EPUB/chapter-07.xhtml"
+drop = true
+note = "原书末尾空白笔记页的标题（无内容），不属于索引"
+
+# ---- 索引 ----
+# ul.index-entries 为普通 ul > li（“术语——页码”，页码沿用原书印刷页，未链接）。
+# index-entry 词表只在源文件本身是 index 文档时保留；[[doc]] 设类型发生在规范化之后，set_type 会被清掉，因此不写。
+
+# ---- 文档 ----
+[[doc]]
+file = "EPUB/study-edition.xhtml"
+type = "colophon"
+note = "本学习稿的来源、译写方式与版权说明"
+
+[[doc]]
+file = "EPUB/chapter-00.xhtml"
+type = "introduction"
+note = "书名、引言、各章概览、献辞与参与制作人员"
+
+[[doc]]
+heading = '^索引$'
+type = "index"
+
+[review]
+drop_ok = ["p.body", "p.shape-description", "p.parameters", "section.action-entry", "figure.opener",
+           "pre.matrix", "p.action-title", "h4.action-title", "p.callout", "blockquote.callout", "aside.review-note", "p.review-note", "p.step",
+           "ul.index-entries"]
+note = "body、shape-description（形状条目正文）、matrix（矩阵代码块）、opener（章首插图，仍为 figure）只控制外观；parameters 只标了每组参数的第一项，标记不一致，作普通段落；action-entry 已由 action-title 改成的 h4 成为有标题的 section；其余已按上方规则转成 SBP 语义"
+

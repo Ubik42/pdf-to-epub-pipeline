@@ -36,7 +36,7 @@ def main():
     a = ap.parse_args()
     job_path = a.job if a.job.is_absolute() else ROOT / a.job
     job = tomllib.loads(job_path.read_text(encoding='utf-8'))
-    work = ROOT / job['paths']['work']
+    work = ROOT / job['paths'].get('work', f"work/{job['id']}")
     sbp = job.get('sbp', {})
     if 'source' not in sbp:
         sys.exit(f'{job_path.name}: missing [sbp] source')

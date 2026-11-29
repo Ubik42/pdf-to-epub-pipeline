@@ -28,3 +28,6 @@ chapters = 16
 appendices = 3
 full_word_by_word_source_proofread = true
 reader_verified = true
+
+[sbp]
+source = 'work/sbp-basic-music-theory-yan-tong/source'

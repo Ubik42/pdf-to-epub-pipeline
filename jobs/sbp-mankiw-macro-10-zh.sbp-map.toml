@@ -1,0 +1,347 @@
+# 《经济学原理（第10版）宏观经济学分册》本工程自制 EPUB（扫描件 OCR 校对稿）→ SBP。
+# AI 依据书内 class、原页图（EPUB 内的原页对照图）判断，2026-11-29。
+# 自制版遗留：原页对照文档与“本章原页对照”链接、“本页注 n”注号段与“返回注号”、OCR 块 id 包装 div、
+# 页边栏 aside.glossary-aside（术语、英文原书边码、即测即评标签、图表题混排）、二维码处的 OCR 模型回复、
+# 书眉“经济学原理（第10版）:宏观经济学分册”误识为脚注/图注/标题/正文。
+
+[book]
+title = "经济学原理（第10版）：宏观经济学分册"
+publisher = "北京大学出版社"
+identifier = "urn:isbn:9787301361221"
+source = "北京大学出版社 2025 年 9 月第 1 版扫描件，本工程 OCR 重排校对稿（自制 EPUB，未完成全文逐字校勘）；正文边码为英文原书页码，作为 pagebreak 保留，供索引查询"
+privacy = "personal"
+
+[[replace]]
+pattern = '(?<=[”)%])\s*\?\s*(?=[一-鿿])'
+with = "？"
+note = "OCR 半角问号（第24、25章 3 处），中文语境改全角；转换器只处理紧邻汉字的问号"
+
+[[replace]]
+pattern = '"(对因果关系分析的方法论贡献)"'
+with = '“\1”'
+note = "第38章：OCR 直引号改为中文引号"
+
+[[replace]]
+pattern = '(?<=\.)--(?=北京|ISBN)'
+with = "——"
+note = "版权页 CIP 数据：原页 PDF 3 为破折号“——”，OCR 写成“--”"
+
+[[replace]]
+pattern = '^\s*\.{6}\s*$'
+with = "……"
+note = "第28章计算示例中单独一行的省略号，OCR 写成 6 个句点"
+
+[options]
+split_br = true
+bullets_to_list = true
+
+# ---------- 制作控件与非原书文档 ----------
+# ---- 图片说明：助手看图后写的 alt（原 alt 是书眉或制作占位文字）----
+[[rule]]
+id = "p0195-b006"
+set_alt = "表31-1 通货膨胀如何增加了储蓄的税收负担：比较物价稳定的经济A与通货膨胀率8%的经济B，25%的利息税使经济A的税后真实利率从4%降到3%，使经济B的降到1%"
+note = "原 alt 是书眉“172 经济学原理……”；图为表格扫描"
+
+[[rule]]
+id = "p0259-b009"
+set_alt = "图34-2 总需求与总供给：纵轴为物价水平，横轴为产量，向右下倾斜的总需求曲线与向右上倾斜的总供给曲线相交于均衡物价水平和均衡产量"
+note = "原 alt 是书眉"
+
+[[rule]]
+id = "p0281-b011"
+set_alt = "图34-11 抵消总供给曲线的不利移动：短期总供给从AS1左移到AS2时，决策者把总需求从AD1右移到AD2，经济从A点移到C点，产量保持在自然产出水平，物价水平从P1升到P3"
+note = "原 alt 是书眉"
+
+[[rule]]
+id = "p0319-b006"
+set_alt = "图36-3 长期菲利普斯曲线：在自然失业率处垂直；货币供给增长率提高使通货膨胀率从A点升到B点，失业率不变"
+note = "原 alt 是书眉"
+
+[[rule]]
+tag = "p"
+class = "source-jump"
+text = "^本章原页对照$"
+drop = true
+note = "章末“本章原页对照”链接（制作控件，原页对照文档已跳过）"
+
+[[rule]]
+tag = "p"
+id = "ref-0012-1"
+drop = true
+note = "书眉误识为脚注（PDF 12：“经济学原理（第10版）:宏观经济学分册”），其注号段一并删除"
+
+[[rule]]
+tag = "p"
+id = "ref-0343-1"
+drop = true
+note = "书眉误识为脚注（PDF 343：“320 经济学原理（第10版）:宏观经济学分册”），其注号段一并删除"
+
+[[rule]]
+tag = "aside"
+id = "fn-0012-1"
+drop = true
+note = "书眉误识为脚注，删除"
+
+[[rule]]
+tag = "aside"
+id = "fn-0343-1"
+drop = true
+note = "书眉误识为脚注，删除"
+
+[[rule]]
+tag = "p"
+class = "source-jump"
+drop = true
+note = "自制版另起一段的“本页注 n”注号（制作控件）；注号由下方 note_from_marker 按原书标号 ①②* 重建"
+
+[[rule]]
+tag = "p"
+text = "^返回注号$"
+drop = true
+note = "注释末尾的“返回注号”链接段（制作控件）"
+
+[[rule]]
+tag = "aside"
+class = "footnote"
+unwrap = true
+note = "自制版脚注容器：拆开后由注文段落按标号重建 aside[footnote]"
+
+[[rule]]
+tag = "p"
+text = '^当你完成学业并开始寻找一份全职工作时'
+sub = ['(进入。)$', '\1*']
+note = "第24章首段：原页 PDF 26 编者注标号 * 印在首行旁的边码“491*”上，OCR 丢失边码与标号；补回 * 供注号链接"
+
+[[rule]]
+tag = "h3"
+text = '^教辅资源\\\*$'
+sub = ['\\\*$', '*']
+note = "OCR 把注号 * 转义成“\\*”：去掉反斜杠"
+
+[[rule]]
+tag = "p"
+text = '^[①②③*]\s*\S'
+note_from_marker = true
+note = "页下注（①②为译者注，* 为编者注）：正文中的注号多为 OCR 写成的 MathML 上标，按标号链接"
+
+# ---------- 书眉、OCR 回复与幻觉文字 ----------
+[[rule]]
+tag = "p"
+text = '^\d*\s*经济学原理（第10版）[:：]宏观经济学分册$'
+drop = true
+note = "书眉（偶数页“页码 + 书名”）误识为正文段落"
+
+[[rule]]
+tag = "figcaption"
+text = '^\s*\d*\s*经济学原理（第10版）[:：]宏观经济学分册\s*$'
+drop = true
+note = "书眉误识为表格图片的图注（第31、34、36章）；图片本身是真实表格，保留"
+
+[[rule]]
+tag = "h3"
+text = '^\d*\s*经济学原理（第10版）[:：]宏观经济学分册$'
+drop = true
+note = "书眉误识为标题（书前资料 PDF 14）"
+
+[[rule]]
+tag = "p"
+text = '^经济学原理（第10版）[:：]宏观经济学分册\S'
+sub_prefix = '^经济学原理（第10版）[:：]宏观经济学分册'
+note = "索引 PDF 407：书眉与下一条目粘连，裁掉书眉"
+
+[[rule]]
+tag = "p"
+text = '^The (image provided|provided image) is a QR code'
+drop = true
+note = "OCR 模型对二维码图片的英文回复（OCR 泄漏），不是原书文字"
+
+[[rule]]
+tag = "p"
+text = '(?i)^\[QR CODE\]$'
+drop = true
+note = "封底二维码处的 OCR 占位文字"
+
+[[rule]]
+tag = "div"
+text = '^\s*2023年1月1日，公司召开第三届董事会'
+drop = true
+note = "版权页 OCR 幻觉文字（对照原页 PDF 3：该页无此内容）"
+
+[[rule]]
+tag = "p"
+text = '^LJreg Monkai$'
+drop = true
+note = "中文版序末尾手写签名的 OCR 乱码（原页 PDF 7 为签名图）"
+
+[[rule]]
+tag = "p"
+text = '^(N\.\s*格里高利·曼昆|2022年5月)$'
+file = "EPUB/text/front.xhtml"
+set_class = "sbp-signature"
+note = "中文版序、致学生的落款"
+
+[[rule]]
+tag = "p"
+text = '^(514|527|574|593|636|770)\s+\S'
+sub_prefix = '^\d{3}\s+'
+note = "英文原书边码与相邻文字粘连（6 处）：裁掉边码，该处边码不再保留"
+
+[[rule]]
+tag = "h3"
+text = '^\$NCO = NX\$$|^资本净流出 \$=\$'
+sub = ['\s*\$\s*', ' ']
+rename = "p"
+note = "OCR 把行间公式写成带 $ 的 LaTeX 并识别为标题：去掉 $，改为段落"
+
+# ---------- 原页对照的书前与目录 ----------
+[[rule]]
+tag = "h3"
+id = "sec-p0018-b000"
+drop_until = '(?!)'
+note = "书前资料末尾的印刷目录（PDF 18–23，从“第8篇”起到文件末尾）：页码为中文印刷页，与导航重复，导航由标题生成"
+
+[[rule]]
+tag = "div"
+class = "part-summary"
+drop = true
+note = "篇首页列出本篇各章的章目（与导航重复），自制版放在章标题之后"
+
+[[rule]]
+tag = "div"
+class = "part"
+rename = "h1"
+note = "篇名（第8篇 宏观经济学的数据）"
+
+# ---------- 英文原书边码 ----------
+[[rule]]
+tag = "div"
+text = '^\s*[4-8]\d\d\s*$'
+flatten = true
+rename = "span"
+set_type = "pagebreak"
+note = "页边或正文中单独一行的英文原书边码（索引按边码检索）：改为 pagebreak，title 取边码"
+
+# ---------- 页边栏 ----------
+[[rule]]
+tag = "aside"
+class = "glossary-aside"
+text = '[:：；]|。\s*$'
+set_class = "sbp-terms"
+set_type = "sidebar"
+note = "页边术语框（含术语与释义）"
+
+[[rule]]
+tag = "aside"
+class = "glossary-aside"
+unwrap = true
+note = "只有边码、即测即评标签或图表题的页边块：不是术语框，拆开放回正文"
+
+[[rule]]
+tag = "div"
+unwrap = true
+note = "OCR 块 id 包装（p0024-b001 等），无链接指向"
+
+[[rule]]
+tag = "p"
+parent = "aside.glossary-aside"
+text = '^(研究整体经济现象|家庭用于物品与服务|外国对国内生产商品的支出|用名义GDP与真实GDP之比|自前一个时期以来价格指数|已对通货膨胀的影响进行校正|工人通过教育、培训和经验|由自然界提供的用于生产|储蓄者可以直接向借款者|家庭在支付税收和消费之后|政府在支付其支出后剩下|税收收入大于政府支出的余额|研究人们如何做出关于跨期|在现行利率下，产生一定|在现行利率下，一定的当前|货币量\(比如银行账户上|包括就业者和失业者在内|一种资产转换为经济中的交换|没有内在价值、由政府法令|一个人可以用一国的物品|表示在每一种物价水平下,家庭|当扩张性财政政策增加了收入|提供多个主体\(如个人、企业或国家\)在某个特定|提供多个主体\(如个人、企业或国家\)在不同时点|引起与随机对照实验类似)'
+merge_into_previous = true
+note = "页边术语的释义被 OCR 分成另一块（25 处）：并回“术语:”一段"
+
+[[rule]]
+tag = "p"
+parent = "aside.glossary-aside"
+text = '^[^:：；]{1,25}[:：；]\s*\S.{3,}'
+split_term = ":：；"
+note = "页边术语“术语：释义”→ dl"
+
+# ---------- 误识为标题的图题与页边术语 ----------
+[[rule]]
+tag = "h3"
+text = '^图\d+-\d+$'
+rename = "p"
+note = "图号误识为小节标题（13 处）"
+
+[[rule]]
+tag = "h3"
+text = '^(美国的真实GDP|—篮子物品与服务|美国经济的国际化程度|开放经济的实际均衡|观察短期经济波动|总需求曲线|长期总供给曲线|长期均衡|1900年以来美国的真实GDP增长|货币市场与总需求曲线的斜率|乘数效应|估计最佳拟合线)$'
+rename = "p"
+note = "紧跟图号的图名误识为小节标题"
+
+[[rule]]
+tag = "h3"
+text = '^[^问]{1,10}[:：]$'
+rename = "p"
+note = "页边术语（“收益递减:”等）误识为小节标题"
+
+[[rule]]
+tag = "h3"
+file = "EPUB/text/index.xhtml"
+text = '^0$'
+sub = ['^0$', 'O']
+note = "索引字母标题 OCR 错误：数字 0 → 字母 O"
+
+[[rule]]
+tag = "h3"
+file = "EPUB/text/index.xhtml"
+text = '^s$'
+sub = ['^s$', 'S']
+note = "索引字母标题 OCR 错误：小写 s → S"
+
+[[rule]]
+tag = "p"
+text = "^图片来源[:：]"
+set_type = "credit"
+note = "图片版权说明"
+
+# ---------- 封底 ----------
+[[rule]]
+tag = "h1"
+file = "EPUB/text/back_cover.xhtml"
+drop = true
+note = "自制标题“封底资料”：删除后，文件开头的 5 条索引条目（PDF 408，原书索引第385页）并回索引"
+
+[[rule]]
+tag = "p"
+file = "EPUB/text/back_cover.xhtml"
+text = "^简明的经济学$"
+rename = "h1"
+note = "封底（PDF 409）第一行宣传语作为封底文档的标题"
+
+# ---------- 文档 ----------
+[[doc]]
+file = "EPUB/text/source-*.xhtml"
+skip = true
+note = "原页对照文档（PDF 页图与“返回重排正文”链接），制作控件"
+
+[[doc]]
+file = "EPUB/text/edition.xhtml"
+skip = true
+note = "自制版“版本与制作说明”：书目信息写入 book.toml，质量说明指向已删除的原页对照"
+
+[[doc]]
+heading = '^书前资料$'
+type = "preface"
+note = "半标题、版权页、在线资源、献词、作者简介、中文版序、致学生、前言合为一篇：OCR 丢失各篇标题图，无法拆分"
+
+[[doc]]
+heading = '^第\d+篇'
+type = "part"
+keep_empty = true
+
+[[doc]]
+heading = '^术语表$'
+type = "glossary"
+
+[[doc]]
+heading = '^索引$'
+type = "index"
+
+[[doc]]
+heading = '^简明的经济学$'
+type = "colophon"
+note = "封底文字：SBP 词表没有封底类型，用书末的 colophon"
+
+[review]
+drop_ok = ["h1.part", "span.math-inline", "figure.book-figure", "figure.small-figure", "figure.equation", "section.source-page", "div.book-data", "div.quality-note", "aside.footnote", "p.source-jump", "div.part", "div.part-summary", "aside.glossary-aside"]
+note = "math-inline 只包裹行内 MathML；figure 三种 class 只控制图宽（equation 为公式图片，仍是 figure+img）；source-page、book-data、quality-note 在跳过的文档中；其余 class 由上方规则处理。PDF 页序锚点（“PDF 26 · 原书 003”）不是印刷页码，降为普通锚点"

@@ -74,7 +74,7 @@ def new_stats():
             'zh_spaces_removed': 0, 'zh_punct_fixed': 0, 'pagebreaks': 0, 'noterefs_inferred': 0, 'links_rewritten': 0,
             'links_unresolved': [], 'skipped_documents': [], 'merged_continuations': [],
             'pagebreaks_demoted': Counter(), 'alt_cleaned': 0, 'split_merged': 0, 'endnotes_collected': 0,
-            'notes_from_markers': 0, 'notes_unmatched': []}
+            'notes_from_markers': 0, 'notes_unmatched': [], 'index_entries': 0}
 
 
 STATS = new_stats()
@@ -249,6 +249,10 @@ def apply_map(body, rules, name):
                     el.set(EP_TYPE, r['set_type'])
                 elif EP_TYPE in el.attrib:
                     del el.attrib[EP_TYPE]
+            if 'set_alt' in r:  # image description written by the assistant from the picture itself
+                for im in ([el] if local(el) == 'img' else list(el.iter(q('img')))):
+                    im.set('alt', r['set_alt'])
+                    STATS['rules'][f'{i}:set_alt'] += 1
             if r.get('sub'):
                 rx, rep = re.compile(r['sub'][0]), r['sub'][1]
                 for d in el.iter():
@@ -369,6 +373,104 @@ def apply_map(body, rules, name):
                     el.getparent().remove(el)
                     STATS['rules'][f'{i}:term'] += 1
                 break
+            if r.get('wrap_code'):
+                wrap_code(el, re.compile(r['wrap_code']))
+            if r.get('index_level'):
+                el.set('data-sbp-index-level', str(int(r['index_level'])))  # nested by build_index_lists()
+            if r.get('split_at'):
+                # one source element holds two (e.g. a credit line merged with the next epigraph):
+                # cut its plain text at the first match; the rest becomes a sibling described by split_rest
+                txt = el.xpath('string()')
+                m = re.search(r['split_at'], txt)
+                if m and m.start() > 0:
+                    rest = r.get('split_rest', {})
+                    twin = etree.Element(q(rest.get('tag', local(el))))
+                    if rest.get('class'):
+                        twin.set('class', rest['class'])
+                    if rest.get('type'):
+                        twin.set(EP_TYPE, rest['type'])
+                    twin.text = txt[m.start():].strip()
+                    for c in list(el):
+                        el.remove(c)
+                    el.text = txt[:m.start()].rstrip()
+                    twin.tail, el.tail = el.tail, None
+                    if rest.get('wrap'):  # e.g. the rest is a quotation: blockquote[epigraph] > p
+                        box = etree.Element(q(rest['wrap']))
+                        if rest.get('wrap_type'):
+                            box.set(EP_TYPE, rest['wrap_type'])
+                        box.tail, twin.tail = twin.tail, None
+                        box.append(twin)
+                        twin = box
+                    if rest.get('place') == 'after_parent' and el.getparent() is not None and el.getparent().getparent() is not None:
+                        el.getparent().addnext(twin)  # el already sits in a wrapper made by an earlier rule
+                    else:
+                        el.addnext(twin)
+                    for _ in range(rest.get('take_next', 0)):  # pull the following element(s) into the new wrapper
+                        nxt = twin.getnext()
+                        while nxt is not None and not isinstance(nxt.tag, str):
+                            nxt = nxt.getnext()
+                        if nxt is None:
+                            break
+                        tail, nxt.tail = nxt.tail, None
+                        twin.append(nxt)
+                        twin.tail = (twin.tail or '') + (tail or '')
+                    STATS['rules'][f'{i}:split_at'] += 1
+            if r.get('wrap'):
+                # wrap this element and the next N element siblings (wrap_next, default 0) in a new container
+                box = etree.Element(q(r['wrap']))
+                if r.get('wrap_type'):
+                    box.set(EP_TYPE, r['wrap_type'])
+                if r.get('wrap_class'):
+                    box.set('class', r['wrap_class'])
+                group, nxt = [el], el.getnext()
+                while nxt is not None and len(group) <= r.get('wrap_next', 0):
+                    if isinstance(nxt.tag, str):
+                        group.append(nxt)
+                    nxt = nxt.getnext()
+                el.addprevious(box)
+                box.tail, group[-1].tail = group[-1].tail, None
+                for g in group:
+                    box.append(g)
+                STATS['rules'][f'{i}:wrap'] += 1
+            if r.get('caption_for_next'):
+                # a label before its figure ("例1-1"): becomes the figcaption of the next figure,
+                # or wraps the next image-only block into a figure
+                nxt = el.getnext()
+                while nxt is not None and not isinstance(nxt.tag, str):
+                    nxt = nxt.getnext()
+                want = r['caption_for_next']
+                want = [want] if isinstance(want, str) else want
+                skip = r.get('caption_skip', [])  # "tag.class" (source class) allowed between label and figure
+                while nxt is not None and (not isinstance(nxt.tag, str)
+                                           or f"{local(nxt)}.{orig.get(nxt) or ''}" in skip):
+                    nxt = nxt.getnext()
+                if nxt is not None and local(nxt) in want:
+                    if local(nxt) != 'figure':
+                        fig = etree.Element(q('figure'))
+                        nxt.addprevious(fig)
+                        fig.tail, nxt.tail = nxt.tail, None
+                        fig.append(nxt)
+                        if local(nxt) in ('p', 'div') and nxt.find(q('img')) is not None and not has_direct_text(nxt):
+                            unwrap(nxt)
+                        nxt = fig
+                    tail = el.tail
+                    el.getparent().remove(el)
+                    el.tag, el.tail = q('figcaption'), None
+                    for k in list(el.attrib):
+                        if k != 'id':
+                            del el.attrib[k]
+                    kids = [k for k in el if isinstance(k.tag, str)]
+                    if len(kids) == 1 and local(kids[0]) in ('p', 'div') and not (el.text or '').strip():
+                        unwrap(kids[0])  # div.caption > p: the caption text itself
+                    nxt.insert(0, el)
+                    prev = nxt.getprevious()
+                    if tail and tail.strip():
+                        if prev is not None:
+                            prev.tail = (prev.tail or '') + tail
+                        else:
+                            nxt.getparent().text = (nxt.getparent().text or '') + tail
+                    STATS['rules'][f'{i}:caption_for_next'] += 1
+                break
             if r.get('figure_caption_next'):
                 nxt = el.getnext()
                 fig = etree.Element(q('figure'))
@@ -443,6 +545,9 @@ def page_title(el):
         v = (v or '').strip()
         if not v:
             continue
+        m = re.search(r'原书\s*第?\s*([0-9ivxlcdm]+[a-z]?)\s*页?\s*$', v, re.I)  # "PDF 19 · 原书 3"
+        if m:
+            return m.group(1)
         if L.PRODUCTION_INFO.search(v) or 'PDF' in v.upper():
             return None
         m = (re.search(r'第\s*([0-9ivxlcdm]+[a-z]?)\s*页', v, re.I)
@@ -528,6 +633,8 @@ def normalize(body, top, doc_type):
             elif EP_TYPE in el.attrib:
                 del el.attrib[EP_TYPE]
         cls = (el.get('class') or '').split()
+        if 'class' in el.attrib and not cls:
+            del el.attrib['class']
         if cls:
             keep = [c for c in cls if c in L.SBP_CLASSES or c.startswith('x-')
                     or (tag == 'code' and L.CODE_LANG.match(c))]
@@ -710,6 +817,7 @@ def text_segments(el, out, own=None):
 
 ZH_PUNCT_MAP = {',': '，', ';': '；', ':': '：', '?': '？', '!': '！', '(': '（', ')': '）'}
 ZH_PUNCT_RX = re.compile(rf'(?<=[{L.HAN}])[,;:?!]|[,;:](?=[{L.HAN}])|[(](?=[{L.HAN}])|(?<=[{L.HAN}])[(]|[)](?=[{L.HAN}])|(?<=[{L.HAN}])[)]')
+ZH_HALF_PAIR_RX = re.compile(r'（([^（）()]*)\)|\(([^（）()]*)）')  # a pair with mixed widths
 ZH_ELLIPSIS_RX = re.compile(rf'(?<=[{L.HAN}，。！？”])(?:\.{{3,}}|。{{3,}}|…(?!…))')
 
 
@@ -727,6 +835,8 @@ def fix_zh_punct(body):
             if not v:
                 continue
             new, n = ZH_PUNCT_RX.subn(lambda m: ZH_PUNCT_MAP[m.group(0)], v)
+            new, j = ZH_HALF_PAIR_RX.subn(lambda m: '（' + (m.group(1) if m.group(1) is not None else m.group(2)) + '）', new)
+            n += j
             new, k = ZH_ELLIPSIS_RX.subn('……', new)
             if n or k:
                 setattr(s[0], s[1], new)
@@ -802,6 +912,26 @@ def bullets_to_list(body):
 
 HEADING_NUM = re.compile(r'^\s*(第[0-9一二三四五六七八九十百零〇]+(?:部分|[章篇节部回卷编])|[0-9]+(?:\.[0-9]+)+|[0-9]+(?=\s)|'
                          r'[一二三四五六七八九十]+、|Chapter\s+[0-9IVXLC]+[.:]?|CHAPTER\s+[0-9IVXLC]+[.:]?)\s*')
+
+
+CAPTION_LABEL = re.compile(r'^\s*((?:谱例|例|图|表|Figure|Fig\.|Table|Example)\s*[0-9A-Z]+(?:\s*[-—–.．·]\s*[0-9]+)*[a-z]?)(?=\s|[^0-9A-Za-z.．—–-])')
+
+
+def label_captions(top):
+    """Wrap a leading caption label ("例2—1", "图 1.1") in span.sbp-label; the theme spaces it from the title."""
+    for c in top.iter(q('figcaption'), q('caption')):
+        if c.find(f'.//{q("span")}[@class="sbp-label"]') is not None or not c.text:
+            continue
+        m = CAPTION_LABEL.match(c.text)
+        if not m or not c.text[m.end():].strip() and not len(c):
+            continue
+        lab = etree.Element(q('span'))
+        lab.set('class', 'sbp-label')
+        lab.text = m.group(1)
+        lab.tail = c.text[m.end():].lstrip()
+        c.text = None
+        c.insert(0, lab)
+        STATS['renamed']['图注标签→sbp-label'] += 1
 
 
 def number_headings(top):
@@ -978,6 +1108,86 @@ def apply_section_types(top):
             STATS['renamed']['小节类型'] += 1
 
 
+def wrap_code(el, rx):
+    """Wrap regex matches in el's own text and its children's tails (not inside code) in <code>."""
+    def split(text):
+        parts, pos = [], 0
+        for m in rx.finditer(text or ''):
+            if m.end() > m.start():
+                parts.append((text[pos:m.start()], m.group(0)))
+                pos = m.end()
+        return parts, (text or '')[pos:]
+
+    for node in [el] + [d for d in el.iterdescendants() if isinstance(d.tag, str) and local(d) != 'code'
+                        and not any(local(a) == 'code' for a in d.iterancestors() if a is not el)]:
+        parts, rest = split(node.text)
+        if parts:
+            node.text = parts[0][0]
+            at = 0
+            for before, code in parts:
+                c = etree.Element(q('code'))
+                c.text = code
+                if at:
+                    node[at - 1].tail = before
+                node.insert(at, c)
+                at += 1
+            node[at - 1].tail = rest
+            STATS['rules']['wrap_code'] += len(parts)
+        for child in list(node):
+            if not isinstance(child.tag, str) or local(child) == 'code' and child.tail is None:
+                continue
+            parts, rest = split(child.tail)
+            if not parts:
+                continue
+            child.tail = parts[0][0]
+            anchor_el = child
+            for k, (before, code) in enumerate(parts):
+                c = etree.Element(q('code'))
+                c.text = code
+                if k:
+                    anchor_el.tail = before
+                anchor_el.addnext(c)
+                anchor_el = c
+            anchor_el.tail = rest
+            STATS['rules']['wrap_code'] += len(parts)
+
+
+def build_index_lists(body):
+    """Flat index paragraphs marked by index_level (1 = main entry, 2 = sub-entry …) become nested
+    ul[index-entry-list] > li[index-entry] lists, as the SBP index profile requires."""
+    LV = 'data-sbp-index-level'
+    for first in list(body.iter()):
+        if not isinstance(first.tag, str) or first.get(LV) is None or first.getparent() is None:
+            continue
+        prev = first.getprevious()
+        if prev is not None and prev.get(LV) is not None:
+            continue  # not the start of a run
+        run, el = [], first
+        while el is not None and isinstance(el.tag, str) and el.get(LV) is not None:
+            run.append(el)
+            el = el.getnext()
+        root = etree.Element(q('ul'))
+        root.set(EP_TYPE, 'index-entry-list')
+        first.addprevious(root)
+        root.tail, run[-1].tail = run[-1].tail, None
+        stack = [(1, root)]  # (entry level the list holds, ul)
+        for e in run:
+            lv = max(1, int(e.attrib.pop(LV)))
+            while len(stack) > 1 and stack[-1][0] > lv:
+                stack.pop()
+            while stack[-1][0] < lv and len(stack[-1][1]):
+                sub = etree.SubElement(stack[-1][1][-1], q('ul'))  # nest under the last entry
+                sub.set(EP_TYPE, 'index-entry-list')
+                stack.append((stack[-1][0] + 1, sub))
+            e.tag = q('li')
+            e.set(EP_TYPE, 'index-entry')
+            if 'class' in e.attrib:
+                del e.attrib['class']
+            e.tail = None
+            stack[-1][1].append(e)
+            STATS['index_entries'] += 1
+
+
 def fix_index_separators(top):
     """Chinese index: locators are separated by '，' (an explicit separator, kept in the source)."""
     for a in top.iter(q('a')):
@@ -1061,7 +1271,14 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
         reflow(body, conf['reflow'])
     apply_replacements(body, conf.get('replace', []))
     apply_map(body, rules, orig)
+    build_index_lists(body)
     opts = conf.get('options', {})
+    if opts.get('code_pattern'):  # inline code written as plain text: protect it from Chinese punctuation fixes
+        rx = re.compile(opts['code_pattern'])
+        blocks = set(L.TEXT_BLOCKS)
+        for el in list(body.iter(*(q(t) for t in L.TEXT_BLOCKS))):
+            if not any(local(a) in blocks for a in el.iterancestors()):
+                wrap_code(el, rx)
     if opts.get('split_br'):
         split_br_blocks(body)
     if opts.get('bullets_to_list'):
@@ -1076,10 +1293,14 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
         body.append(wrapper)
     top = [c for c in body if isinstance(c.tag, str)][0]
     doc_type = next((t for t in L.types(top) if t in L.DOC_TYPES), None)
+    if doc_type is None:  # a [[doc]] rule by file name decides the type before normalize sees index markup
+        doc_type = next((d['type'] for d in conf.get('doc', []) if d.get('type') and d.get('file')
+                         and fnmatch.fnmatch(orig, d['file'])), None)
     normalize(body, top, doc_type)
     if conf.get('options', {}).get('merge_split_paragraphs', True):
         merge_split_paragraphs(body)
     number_headings(top)
+    label_captions(top)
     strip_layout_whitespace(body)
     drop_empty_blocks(body)
     infer_notes(body)

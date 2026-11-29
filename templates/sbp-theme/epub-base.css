@@ -2,7 +2,7 @@
    颜色只用于标题、标签和边线；正文颜色继承阅读器设置。 */
 :root{
   --accent:#a3211b; --muted:#6b645a; --line:#d8d1c4; --box:rgba(180,50,43,.06); --box-edge:#b4322b; --cap:#5d554b;
-  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","Segoe UI Symbol","Noto Music","Bravura",serif;
   --sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC",sans-serif;
 }
 @media (prefers-color-scheme:dark){

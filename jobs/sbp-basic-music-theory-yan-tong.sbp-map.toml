@@ -1,0 +1,194 @@
+# 《基本乐理教程（第二版修订本）》本工程自制 EPUB → SBP。AI 依据书内 class、自制任务记录与原书页图判断，2026-11-29。
+# 自制版特征：谱例为图片，“例4-1”标签是图前的 p.example；定义、口诀、原注只靠 class 区分；
+# 各章练习、附录试卷与选答用 h2 区分；表名写成 div 内的 h3；PDF 页序写成 pagebreak（已降为普通锚点）。
+
+[book]
+privacy = "personal"
+extensions = { "x-bmt-definition" = "自制版标出的概念定义段（原书正文排印，无额外标记）", "x-bmt-mnemonic" = "原书的记忆口诀（独立成行、居中）" }
+
+[options]
+split_br = true
+
+# ---- 篇目 ----
+[[doc]]
+file = "*edition.xhtml"
+type = "titlepage"
+
+[[doc]]
+file = "*publication.xhtml"
+type = "copyright-page"
+
+[[doc]]
+file = "*preface.xhtml"
+type = "preface"
+
+[[doc]]
+file = "*reprint-note.xhtml"
+type = "preface"
+
+[[doc]]
+file = "*contents.xhtml"
+skip = true
+note = "原书目录页：链接加印刷页码，导航由构建器按标题生成（SBP 源不放导航文档）"
+
+[[doc]]
+file = "*appendix-*.xhtml"
+type = "appendix"
+
+[[doc]]
+file = "*back-cover.xhtml"
+skip = true
+note = "封底：只有一张原页扫描图，属封装，与封面同样处理"
+
+# ---- 谱例标签 ----
+[[rule]]
+tag = "p"
+class = "example"
+text = "^例9-10是"
+set_class = ""
+note = "自制版把以“例9-10是……”开头的正文误标为谱例标签，改为普通段落"
+
+[[rule]]
+tag = "p"
+id = "p0232-b002-caption-00"
+set_class = "sbp-label"
+note = "例15-4 后面是十二均调名表，每张表已有自己的表名（黄钟均等），标签保留为独立段"
+
+[[rule]]
+tag = "p"
+id = "p0183-b000-caption-00"
+table_caption = true
+note = "例11-19 是表格：标签作为表的 caption"
+
+[[rule]]
+tag = "p"
+id = "p0236-b000-caption-00"
+table_caption = true
+note = "例15-9 是表格"
+
+[[rule]]
+tag = "p"
+id = "p0242-b006-caption-00"
+table_caption = true
+note = "例16-1 是表格"
+
+[[rule]]
+tag = "p"
+id = "p0245-b007"
+table_caption = true
+note = "例16-6 是表格"
+
+[[rule]]
+tag = "p"
+id = "p0247-b001-caption-00"
+table_caption = true
+note = "例16-8 是表格"
+
+[[rule]]
+tag = "p"
+id = "p0247-b003-caption-00"
+table_caption = true
+note = "例16-9 是表格"
+
+[[rule]]
+tag = "p"
+class = "example"
+set_class = "sbp-label"
+caption_for_next = "figure"
+note = "谱例编号“例4-1”：原书排在谱例图上方左侧。后面紧跟 figure 时并为它的 figcaption（295 处）；后面是表格或文字时保留为标签段"
+
+# ---- 表名 ----
+[[rule]]
+tag = "h3"
+parent = "div"
+not_contains = "img"
+text = '.'
+table_caption = true
+note = "自制版把表名（速度减慢、黄钟均、（1）等）写成 div 内的 h3，紧跟表格：改为表的 caption"
+
+[[rule]]
+tag = "div"
+file = "*appendix-1.xhtml"
+contains = "h2"
+unwrap = true
+note = "附录一的术语分类标题（(1) 表情术语等）和表格包在同一个 div 里：去掉外层，标题成为小节标题"
+
+[[rule]]
+tag = "div"
+id = "p0295-b001-caption-00"
+unwrap = true
+note = "附录三：原注与“练习八”标题包在同一个 div 里，去掉外层"
+
+# ---- 练习 ----
+[[rule]]
+tag = "h2"
+class = "exercise-heading"
+section_type = "practices"
+note = "各章末练习"
+
+[[rule]]
+tag = "h2"
+class = "section-heading"
+file = "*appendix-2.xhtml"
+section_type = "practices"
+note = "附录二的每份试卷"
+
+[[rule]]
+tag = "li"
+text = '^\s*$'
+not_contains = "img"
+drop = true
+note = "附录二试卷一第六题：自制版遗留的空列表项（原书该题只有两小题）"
+
+# ---- 特殊段落 ----
+[[rule]]
+tag = "div"
+class = "definition"
+set_class = "x-bmt-definition"
+note = "概念定义段（自制版人工标注的角色）"
+
+[[rule]]
+tag = "div"
+class = "mnemonic"
+set_class = "x-bmt-mnemonic"
+note = "记忆口诀"
+
+[[rule]]
+tag = "div"
+class = "note"
+rename = "aside"
+set_class = ""
+set_type = "notice"
+note = "原书的提示性原注（注意事项），自制版以小字与顶线区分"
+
+[[rule]]
+tag = "aside"
+class = "note"
+set_class = ""
+set_type = "notice"
+note = "附录三选答中的说明（“以上……一题有多解”）"
+
+[[rule]]
+tag = "div"
+class = "math-display"
+math_display_block = true
+rename = "p"
+set_class = ""
+note = "第十五章三分损益算式：行间公式改为 display=block"
+
+[review]
+drop_ok = ["span.math-inline", "p.toc-entry", "h2.section-heading", "h2.answer-heading", "h2.exercise-heading",
+           "div.exercise", "img.source-symbol", "table.notation-grid", "div.edition", "p.example", "div.definition",
+           "div.mnemonic", "div.note", "aside.note", "div.math-display"]
+note = "div.exercise 是练习题干的外观包装，练习的语义由 practices 小节承担；img.source-symbol 是行内记号图（alt 保留含义）；table.notation-grid 是等宽格表；p.toc-entry 随目录页删除；其余已由映射规则转成 SBP 语义"
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "013-chapter.xhtml"
+reason = "练习九（五）第 5–12 小题末尾的“（　）”是原书留给读者填写答案的空括号（印刷页 131），全角空格表示留空，不是缺字"
+
+# ---- 复核记录（2026-11-29） ----
+# lint：0 error，0 warning（ZH-005 的 8 处填空括号已列入例外）。
+# 文字覆盖：sbp_coverage.py --skip "*nav.xhtml" "*contents.xhtml" "*back-cover.xhtml" --strip "…"
+#   → blocks 2560，missing 0。nav 与目录页由构建器按标题生成；封底只有扫描图与自制标题；
+#   “…”：转换器按 GB/T 15834 把版权页 CIP 中的单个“…”改为“……”，文字未丢失。

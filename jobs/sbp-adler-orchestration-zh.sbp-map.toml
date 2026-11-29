@@ -1,0 +1,300 @@
+# 《配器法教程（第三版·上下册）》本工程自制 EPUB → SBP。AI 依据书内 class、样式表与上下文判断，2026-11-29。
+# 自制版特征：每段外包无 class 的 div；谱例标题 div.caption 位于谱例图片之前；光盘音轨标记 div.media-note；
+# 页下注 aside.note 以 ① 开头，正文注号是未链接的 ①；分级条目用 p.list-item + span.list-label 模拟；
+# 原书有五级标题（h5，第十二章的单件打击乐器等）；页码锚点的 aria-label 为“PDF n · 原书 m”。
+
+[book]
+privacy = "personal"
+title = "配器法教程（第三版·上下册）"
+extensions = { "x-adler-example-caption" = "谱例标题（“例2—1 ……:”），原书印在谱例图片之前", "x-adler-media" = "原书光盘音轨标记（CD-ROM、CD-n/TR.n），本书未附光盘", "x-adler-item-1" = "原书分级条目第一级（标号 1.、2. 保留在文字中）", "x-adler-item-2" = "原书分级条目第二级（a.、b.）", "x-adler-item-3" = "原书分级条目第三级（·）", "x-adler-item-cont" = "分级条目下的续行或子项", "x-adler-reading" = "各节末尾的“补充学习材料”作品清单", "x-adler-names" = "乐器或技法标题下的多语种名称行", "x-adler-roster" = "乐队编制清单中的一行", "x-adler-score-order" = "总谱中乐器的排列顺序清单", "x-adler-term-card" = "附录1 一件乐器的多语种名称卡", "x-adler-term-category" = "附录1 乐器组的多语种名称卡", "x-adler-annotation" = "参考书目条目后的作者评注", "x-adler-toc" = "原书印刷目录（页码为原书页码）", "x-adler-toc-1" = "原书目录中的部分或分册标题", "x-adler-toc-2" = "原书目录中的章标题", "x-adler-h5" = "原书第五级标题（SBP 标题最深为 h4），例如第十二章的单件打击乐器" }
+
+# ---- 文字修正 ----
+[[replace]]
+pattern = '例10--50'
+with = "例10—50"
+note = "第十章：自制版把谱例编号中的破折号写成“--”，对照原书 PDF 第 349 页（印刷页 333）为“例10—50”"
+
+# ---- 包装与注释 ----
+[[rule]]
+tag = "div"
+class = ""
+unwrap = true
+note = "自制版给每个段落外包无 class 的 div（id 为 PDF 页内块号，无链接指向）；先去掉，使页下注与正文成为同级元素"
+
+[[rule]]
+tag = "aside"
+class = "note"
+unwrap = true
+note = "页下注容器：去掉后由下一条规则按 ① 重建 aside[footnote] 并链接正文注号；以 * 开头的两条是谱例图内星号的说明，保留为普通段落"
+
+[[rule]]
+tag = "p"
+file = "EPUB/text/[cp]*.xhtml"
+text = '^[①②③④⑤⑥⑦⑧⑨⑩]\s'
+note_from_marker = true
+note = "页下注：以“① ”开头（标号后有空格，正文段落没有这种写法；附录1 音域卡的 ①② 说明不在匹配范围内），在前文中找到同一标号并链接为 noteref"
+
+# ---- 分部与标题 ----
+[[rule]]
+tag = "div"
+class = "part"
+rename = "h1"
+set_class = ""
+note = "篇名“第一部分 乐器法”“第二部分 配器法”，拆成独立的 part 文档"
+
+[[rule]]
+tag = "h5"
+rename = "p"
+set_class = "x-adler-h5"
+note = "原书第五级标题（h1 章、h2 节、h3 类、h4 组、h5 单件乐器或作品）。SBP 标题最深 h4，改为带类名的段落，保留层级含义"
+
+[[rule]]
+tag = "div"
+class = "edition"
+unwrap = true
+note = "自制版书名页的外观包装"
+
+[[rule]]
+tag = "p"
+file = "EPUB/text/edition.xhtml"
+contains = "br"
+split_br = true
+note = "书名页的作者、译者、出版社、ISBN 用 br 分行：每行一段"
+
+# ---- 原书目录 ----
+[[rule]]
+tag = "section"
+class = "original-contents"
+rename = "div"
+set_class = "x-adler-toc"
+note = "原书印刷目录（括号内为原书页码）。保留为原书内容，标题改为段落，不进入导航"
+
+[[rule]]
+tag = "h2"
+parent = "div.original-contents"
+rename = "p"
+set_class = "x-adler-toc-1"
+note = "目录中的分册或部分标题"
+
+[[rule]]
+tag = "h3"
+parent = "div.original-contents"
+rename = "p"
+set_class = "x-adler-toc-2"
+note = "目录中的章标题"
+
+# ---- 谱例、图与光盘标记 ----
+[[rule]]
+tag = "div"
+class = "caption"
+set_class = "x-adler-example-caption"
+caption_for_next = "figure"
+caption_skip = ["div.media-note", "p.media-note"]
+note = "谱例标题“例2—1 ……:”，原书印在谱例图片之前（中间有时隔着光盘标记）：并为后面 figure 的 figcaption，光盘标记留在图前；后面不是谱例图时（列表、文字）保留为带类名的 div"
+
+[[rule]]
+tag = "div"
+class = "media-note"
+set_class = "x-adler-media"
+note = "原书光盘音轨标记（CD-ROM · CD-1 · …、CD-1/TR.1），自制版保留原书标记"
+
+[[rule]]
+tag = "p"
+class = "media-note"
+set_class = "x-adler-media"
+note = "同上，直接写在 p 上的光盘标记"
+
+[[rule]]
+tag = "div"
+class = "source-text"
+rename = "figure"
+set_class = ""
+note = "无法转写的原书文字（乐器名排列等）保留为图片"
+
+[[rule]]
+tag = "div"
+class = "residual"
+rename = "p"
+set_class = ""
+note = "原书分例标号“a.”的图片（与后面的“b.”条目对应），作为段落内的图片保留"
+
+# ---- 条目与清单 ----
+[[rule]]
+tag = "p"
+class = "list-item list-level-1"
+set_class = "x-adler-item-1"
+note = "分级条目第一级，标号 1.、2. 在 span.list-label 中，去掉 span 后留在文字开头"
+
+[[rule]]
+tag = "p"
+class = "list-item"
+set_class = "x-adler-item-1"
+note = "同上（自制版漏写层级类名的一处）"
+
+[[rule]]
+tag = "p"
+class = "list-item list-level-2"
+set_class = "x-adler-item-2"
+note = "分级条目第二级（a.、b.）"
+
+[[rule]]
+tag = "p"
+class = "list-item list-level-3"
+set_class = "x-adler-item-3"
+note = "分级条目第三级（·、•）"
+
+[[rule]]
+tag = "div"
+class = "list-continuation"
+set_class = "x-adler-item-cont"
+note = "条目下的续行或子项（例：古典管弦乐队编制下的“2 支长笛”）"
+
+[[rule]]
+tag = "div"
+class = "instrument_list"
+set_class = "x-adler-roster"
+note = "乐队编制清单（第十七、十九章）的一行"
+
+[[rule]]
+tag = "div"
+class = "instrument-order"
+set_class = "x-adler-score-order"
+note = "总谱中乐器的排列顺序（每件乐器一段）"
+
+[[rule]]
+tag = "div"
+class = "instrument-names"
+set_class = "x-adler-names"
+note = "标题下的多语种名称“（英:Violin；意:Violino；……）”"
+
+[[rule]]
+tag = "section"
+class = "reading-materials"
+rename = "aside"
+set_type = "sidebar"
+set_class = "x-adler-reading"
+note = "“补充学习材料”作品清单框（含分类小标题 h4.reference-heading），不属于章节大纲"
+
+[[rule]]
+tag = "section"
+class = "term-card category"
+rename = "div"
+set_class = "x-adler-term-category"
+note = "附录1 乐器组（弦乐、木管……）的英、意、法、德名称卡"
+
+[[rule]]
+tag = "section"
+class = "term-card"
+rename = "div"
+set_class = "x-adler-term-card"
+note = "附录1 单件乐器的英、意、法、德名称卡（dl）"
+
+# ---- 序言、引文、书目 ----
+[[rule]]
+tag = "div"
+class = "byline"
+flatten = true
+rename = "p"
+set_class = "sbp-byline"
+note = "作者行（中文版前言的“塞缪尔·阿德勒”、书目的“Select Bibliography by …”）"
+
+[[rule]]
+tag = "div"
+class = "signature"
+flatten = true
+rename = "p"
+set_class = "sbp-signature"
+note = "序言末尾的落款日期"
+
+[[rule]]
+tag = "div"
+class = "quotation"
+rename = "blockquote"
+set_class = ""
+note = "大段引文（Carse、Schuller 等的论述）"
+
+[[rule]]
+tag = "div"
+class = "reference_entry"
+unwrap = true
+note = "参考书目或推荐总谱条目，每条一段"
+
+[[rule]]
+tag = "div"
+class = "bibliography_comment"
+set_class = "x-adler-annotation"
+note = "书目条目后的作者评注"
+
+# ---- 文档 ----
+[[doc]]
+file = "EPUB/text/edition.xhtml"
+type = "titlepage"
+
+[[doc]]
+file = "EPUB/text/front.xhtml"
+type = "copyright-page"
+
+[[doc]]
+file = "EPUB/text/lower-front.xhtml"
+type = "copyright-page"
+
+[[doc]]
+file = "EPUB/text/preface-zh.xhtml"
+type = "foreword"
+
+[[doc]]
+file = "EPUB/text/preface-author-zh.xhtml"
+type = "preface"
+
+[[doc]]
+file = "EPUB/text/preface.xhtml"
+type = "preface"
+
+[[doc]]
+file = "EPUB/text/translation-note.xhtml"
+type = "preface"
+
+[[doc]]
+heading = '^第[一二]部分'
+type = "part"
+keep_empty = true
+
+[[doc]]
+file = "EPUB/text/appendix-*.xhtml"
+type = "appendix"
+
+[review]
+drop_ok = ["span.math-inline", "img.inline-score", "span.list-label", "table.comparison", "h4.reference-heading",
+           "p.score-tempo", "section.range-card", "div.diagram-label", "aside.note", "div.caption", "div.media-note",
+           "p.media-note", "p.list-item*", "div.reference_entry", "div.source-text", "div.residual", "div.edition",
+           "div.part", "div.byline", "div.signature", "div.quotation", "section.original-contents", "div.list-continuation",
+           "div.instrument_list", "div.instrument-order", "div.instrument-names", "section.reading-materials",
+           "section.term-card*", "div.bibliography_comment"]
+note = "math-inline 只是 MathML 外包；inline-score 是行内记谱符号图片的尺寸类；list-label 的标号文字保留在条目开头；reference-heading 是补充学习材料框内的分类小标题，元素本身已是标题；range-card 是附录1 带 h4 的音域小节；score-tempo 是谱例上方的速度术语“Quite slowly”；diagram-label 是竖琴踏板排列“D C B / E F G A”，文字本身说明含义。其余已由映射规则转成 SBP 语义，原 class 只剩外观作用"
+
+# ---- 复核记录（2026-11-29，对照 work/adler-orchestration-zh/sources/ 中的原书 PDF 原页） ----
+# 57 条页下注中 54 条在前文找到同一标号，逐条核对注号与注释同页或在相邻页；以下 3 条的注号印在谱例或图表图片内。
+[[lint_allow]]
+rule = "SBP-SRC-004"
+file = "009-chapter.xhtml"
+reason = "已对照原书 PDF 第 26 页（印刷页 10）：注号①印在指法图的“第一把位 A 弦①”内，注号放在引出该图的段落末尾"
+
+[[lint_allow]]
+rule = "SBP-SRC-004"
+file = "010-chapter.xhtml"
+reason = "已对照原书 PDF 第 68 页（印刷页 52）：注号①印在图题“小提琴指法①”内（图片），注号放在引出该图的段落末尾"
+
+[[lint_allow]]
+rule = "SBP-SRC-004"
+file = "013-chapter.xhtml"
+reason = "已对照原书 PDF 第 184 页（印刷页 168）：注号①印在移调表图片的“降B调低音单簧管①”内，注号放在引出该表的段落末尾"
+
+[[lint_allow]]
+rule = "SBP-ELM-007"
+file = "029-appendix.xhtml"
+reason = "附录1 多语种术语卡中，原书对个别术语没有给出意大利文或德文，dd 按原书留空"
+
+[[lint_allow]]
+rule = "SBP-ZH-004"
+file = "028-chapter.xhtml"
+reason = "Schwantner 的作品名“...and the mountains rising nowhere”本身以英文省略号开头和结尾，属英文原题"

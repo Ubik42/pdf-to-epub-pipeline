@@ -24,3 +24,6 @@ bar_emphasis = 86
 full_word_by_word_source_proofread = false
 # AI layout triage, source-backed repairs and full narrow-screen checks;
 # not a claim of complete word-by-word OCR proofreading or Koodo GUI testing.
+
+[sbp]
+source = 'work/sbp-mixing-audio-4/source'

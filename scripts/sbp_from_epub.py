@@ -15,6 +15,7 @@ import json
 import posixpath
 import re
 import shutil
+import sys
 import tomllib
 import zipfile
 from pathlib import Path
@@ -34,6 +35,9 @@ def archive(epub, work):
     src.mkdir(parents=True, exist_ok=True)
     dest = src / epub.name
     if epub.resolve() != dest.resolve():
+        if dest.exists() and dest.read_bytes() != epub.read_bytes():
+            sys.exit(f'{dest} already holds a different original; convert from it, or remove it first '
+                     '(a delivered SBP EPUB must never replace the archived source)')
         shutil.copy2(epub, dest)
     digest = hashlib.sha256(dest.read_bytes()).hexdigest()
     man = src / 'manifest.json'

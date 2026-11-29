@@ -32,3 +32,6 @@ printed_sections = 120
 appendices = 2
 full_word_by_word_source_proofread = false
 reader_verified = true
+
+[sbp]
+source = 'work/sbp-adler-orchestration-zh/source'

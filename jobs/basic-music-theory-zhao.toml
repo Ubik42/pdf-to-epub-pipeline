@@ -30,3 +30,6 @@ candidate_epub = 'work\basic-music-theory-zhao\exports\basic-music-theory-zhao-r
 publish_epub = 'D:\text\BookInbox\基本乐理教程 -- 赵小平 -- 2011.epub'
 selfmade_name = '基本乐理教程（赵小平）.epub'
 obsidian_note = 'D:\Obsidian\Text\书库\基本乐理教程.md'
+
+[sbp]
+source = 'work/sbp-basic-music-theory-zhao/source'

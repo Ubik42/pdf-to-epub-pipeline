@@ -1,0 +1,272 @@
+# 《开始写吧！科幻、奇幻、惊悚小说创作》本工程自制 EPUB（由扫描 PDF 制作）→ SBP。AI 依据源文件结构判断，2026-11-29。
+# 受版权保护，仅本地处理。
+# 源文件特征：一篇文章一个文件；10 个部分的部分页（header.part + div.epigraph 题词）放在该部分第一篇文章的文件开头；
+# 每篇文章 h1 之后是作者简介段 p.bio，部分文章随后有不带外层的题词（p + p.attribution）；
+# 文章末尾或中间有 section.exercise 练习；页下注集中在 section.footnotes，注末有 ↩ 回链（自制版遗留）；
+# 前后附属页（书名页、版权页、顾问委员会、编者的话、丛书介绍、封底）的页码锚点记的是扫描页序（title="扫描页N"），不是印刷页码。
+
+[book]
+title = "开始写吧！科幻、奇幻、惊悚小说创作"
+privacy = "personal"
+source = "本工程自制 EPUB（由中国人民大学出版社 2016 年版扫描件制作），个人副本；经 SBP 流水线转换"
+extensions = { "x-sw-bio" = "每篇文章开头的作者简介段" }
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "001-titlepage.xhtml"
+reason = "书名页“唐奇　张威译”：全角空格分隔两位译者姓名，原书版式如此"
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "002-copyright-page.xhtml"
+reason = "版权页“145 mm × 210 mm　32开本”：全角空格分隔开本两项，原书版式如此"
+
+[[lint_allow]]
+rule = "SBP-ZH-003"
+file = "066-chapter.xhtml"
+reason = "“用an'代替and”：英文方言拼写中的撇号，属原文举例"
+
+# ---- 制作遗留 ----
+[[rule]]
+tag = "a"
+text = '^\s*↩\s*$'
+drop = true
+note = "页下注末尾的 ↩ 返回注号链接（自制版制作控件，SBP-CTL-001）"
+
+[[rule]]
+tag = "span"
+class = "pagebreak"
+file = "EPUB/text/title.xhtml"
+drop = true
+note = "扫描页序锚点（title=扫描页N），不是印刷页码；无链接指向"
+
+[[rule]]
+tag = "span"
+class = "pagebreak"
+file = "EPUB/text/copyright.xhtml"
+drop = true
+note = "同上：扫描页序 3、347"
+
+[[rule]]
+tag = "span"
+class = "pagebreak"
+file = "EPUB/text/advisor.xhtml"
+drop = true
+note = "同上：扫描页序 4"
+
+[[rule]]
+tag = "span"
+class = "pagebreak"
+file = "EPUB/text/preface.xhtml"
+drop = true
+note = "同上：扫描页序 5、6"
+
+[[rule]]
+tag = "span"
+class = "pagebreak"
+file = "EPUB/text/series.xhtml"
+drop = true
+note = "同上：扫描页序 345、346"
+
+[[rule]]
+tag = "span"
+class = "pagebreak"
+file = "EPUB/text/back-cover.xhtml"
+drop = true
+note = "同上：扫描页序 348"
+
+# ---- 书名页 ----
+[[rule]]
+tag = "section"
+class = "title-page"
+rename = "header"
+note = "书名页：丛书名、书名、副书名、编者、译者、出版社；改为 header，使书名 h1 成为文档标题"
+
+[[rule]]
+tag = "h2"
+parent = "header.title-page"
+rename = "p"
+set_type = "subtitle"
+note = "副书名"
+
+[[rule]]
+tag = "p"
+parent = "header.title-page"
+text = '(编|译)\s*$'
+set_class = "sbp-byline"
+note = "编者行、译者行"
+
+# ---- 版权页 ----
+[[rule]]
+tag = "h3"
+file = "EPUB/text/copyright.xhtml"
+rename = "p"
+note = "版权页中间的“创意写作书系”是丛书名一行，不是标题"
+
+# ---- 部分页 ----
+[[rule]]
+tag = "header"
+class = "part"
+rename = "h1"
+note = "部分页标题（第N部分 + 部分名），独立成 part 文档"
+
+[[rule]]
+tag = "span"
+class = "part-number"
+set_class = "sbp-num"
+note = "部分编号“第N部分”"
+
+[[rule]]
+tag = "span"
+class = "part-title"
+unwrap = true
+note = "部分名，作为标题文字"
+
+[[rule]]
+tag = "div"
+class = "epigraph"
+rename = "blockquote"
+set_type = "epigraph"
+note = "部分页的题词"
+
+[[rule]]
+tag = "p"
+class = "attribution"
+file = "EPUB/text/article-062.xhtml"
+text = '构成我们的料子'
+set_type = "credit"
+split_at = '构成我们的料子'
+split_rest = { wrap = "blockquote", wrap_type = "epigraph", place = "after_parent", take_next = 1 }
+note = "第 062 篇：自制版把第二条题词（《暴风雨》台词“构成我们的料子也就是那梦幻的料子。”）并进了第一条的出处行；拆成独立的题词，并把后随的出处行（《暴风雨》）收入其中"
+
+[[rule]]
+tag = "p"
+class = "attribution"
+set_type = "credit"
+note = "题词出处（——作者）"
+
+# 文章开头不带外层的题词：引文段与后随的出处段一起包进 blockquote[epigraph]，出处段为 p[credit]
+[[rule]]
+tag = "p"
+file = "EPUB/text/article-001.xhtml"
+text = '^(所有的幻想都应该有坚实的现实基础|外星人是科幻小说中最困难的主题)'
+wrap = "blockquote"
+wrap_type = "epigraph"
+wrap_next = 1
+note = "第 1 篇篇首题词（比尔博姆、贝尔）"
+
+[[rule]]
+tag = "p"
+file = "EPUB/text/article-055.xhtml"
+text = '^故事必须是冲突'
+wrap = "blockquote"
+wrap_type = "epigraph"
+wrap_next = 1
+note = "篇首题词（马克斯韦尔·安德森）"
+
+[[rule]]
+tag = "p"
+file = "EPUB/text/article-062.xhtml"
+text = '^睡着了也许还会做梦'
+wrap = "blockquote"
+wrap_type = "epigraph"
+wrap_next = 1
+note = "篇首题词（《哈姆雷特》）"
+
+[[rule]]
+tag = "p"
+file = "EPUB/text/article-064.xhtml"
+text = '^他会用不同的声音扮演警察。$'
+wrap = "blockquote"
+wrap_type = "epigraph"
+wrap_next = 1
+note = "篇首题词（《我们共同的朋友》）"
+
+# ---- 文章 ----
+[[rule]]
+tag = "p"
+class = "bio"
+set_class = "x-sw-bio"
+note = "篇首作者简介"
+
+[[rule]]
+tag = "section"
+class = "exercise"
+set_type = "practice"
+note = "练习（每篇的“练习”小节）"
+
+# ---- 作者网址：扫描换行切断的网址并回上一行 ----
+[[rule]]
+tag = "p"
+file = "EPUB/text/author-websites.xhtml"
+text = '^(videos|nm0249672/|B0050OMZYA|author/vonda-n-mcintyre)$'
+merge_into_previous = true
+note = "网址在原书行末折行，自制版拆成两段；并回上一段（网址中间不加空格）"
+
+# ---- 丛书介绍 ----
+[[rule]]
+tag = "h3"
+id = "p0345-b003"
+rename = "h4"
+note = "“丛书书目”是“创意写作书系”介绍的下一级小标题"
+
+[[rule]]
+tag = "td"
+file = "EPUB/text/series.xhtml"
+text = '^(书名|作者|出版日期|阅读参考)$'
+rename = "th"
+note = "书目表的表头行"
+
+# ---- 文档 ----
+[[doc]]
+file = "EPUB/text/title.xhtml"
+type = "titlepage"
+
+[[doc]]
+file = "EPUB/text/copyright.xhtml"
+type = "copyright-page"
+
+[[doc]]
+file = "EPUB/text/advisor.xhtml"
+type = "contributors"
+note = "丛书顾问委员会名单（姓名 + 单位），属前置附属页"
+
+[[doc]]
+file = "EPUB/text/preface.xhtml"
+type = "preface"
+note = "编者的话"
+
+[[doc]]
+heading = '^第\d+部分'
+type = "part"
+keep_empty = true
+
+[[doc]]
+file = "EPUB/text/author-websites.xhtml"
+heading = "^作者网址$"
+type = "contributors"
+note = "书末作者网址列表"
+
+[[doc]]
+file = "EPUB/text/series.xhtml"
+type = "appendix"
+note = "书末“创意写作书系”介绍与丛书书目"
+
+[[doc]]
+file = "EPUB/text/back-cover.xhtml"
+type = "colophon"
+title = "封底"
+note = "封底文字与出版说明（无标题）；单独成篇，不并入丛书介绍"
+
+[[doc]]
+file = "EPUB/text/*.xhtml"
+heading = '^$'
+keep_empty = true
+merge_next = true
+note = "部分页和作者网址页的文件开头只有一个印刷页码锚点（标题之前），保留并放到下一篇标题之后，避免页码丢失"
+
+[review]
+drop_ok = ["a.noteref", "blockquote.epigraph", "h1.part", "header.title-page", "section.footnotes", "div.table-scroll", "section.copyright", "section.title-page",
+           "header.part", "span.part-title", "div.epigraph", "p.attribution", "p.bio", "section.exercise",
+           "span.part-number"]
+note = "a.noteref 已有 epub:type=noteref；section.footnotes 只是页下注外层；div.table-scroll 是滚动外观；section.copyright 由文档类型表达；其余 class 已由映射规则转成 SBP 语义"

@@ -45,6 +45,7 @@ extensions = { "x-mix-keypoint" = "要点句" }
 split_br = true          # 含 br 的段落：≥3 个短行转列表，否则每行一段
 bullets_to_list = true   # 以 · • - 开头的连续段落转 ul
 merge_split_paragraphs = true   # 默认开启：合并在原书换页处切断的段落
+code_pattern = '[A-Za-z_]\w*\([^()\s]*\)'   # 正文中以纯文字写出的代码：包成 code，标点保持半角
 
 [review]                 # 复核清单：这些被删除的出版社 class 只控制外观（fnmatch 通配）
 drop_ok = ["p.paraindent1", "ul.disc", "h1.*"]
@@ -98,11 +99,18 @@ keep_empty = true
 | `split_term` | “术语：释义”拆成 `dl`（值是分隔符集合） |
 | `merge_into_previous` | 并入上一段（原书换页切断的段落），中间的页码锚点移到上一段末尾 |
 | `figure_caption_next` | 与下一个指定元素合成 `figure`/`figcaption` |
+| `caption_for_next` | 图前的标签段（“例1-1”）：并为后面 `figure` 的 `figcaption`；后面是只含图片的段落时先包成 `figure`。值是允许的后随元素名；`caption_skip` 列出中间可以跳过的元素（`tag.原class`，例如光盘标记） |
+| `split_at`、`split_rest` | 一个源元素含两个元素的内容：在正则第一次匹配处切开，后半段按 `split_rest` 生成（`tag`、`class`、`type`、`wrap`、`wrap_type`；`place = "after_parent"` 放到外层容器之后；`take_next = N` 把后随的 N 个元素收进新容器） |
+| `wrap`、`wrap_type`、`wrap_class`、`wrap_next` | 把本元素和后随的 `wrap_next` 个元素包进新容器（例如没有外层的题词与出处 → `blockquote[epigraph]`） |
+| `index_level` | 平铺的索引段落：1 为主条目，2 为子条目……；连续的条目段落组成嵌套的 `ul[index-entry-list] > li[index-entry]` |
+| `set_alt` | 图片说明：助手看图后写的 `alt`（作用于本元素或其中的图片） |
 | `figure_from_previous` | 作为图注，收入前面的 `figure`，或与前面的图片段落合成 `figure` |
 | `table_caption` | 与下一段表名合成后续表格的 `caption`；表后没有表格时，作为前一个表格的 `caption` |
 | `math_display_block` | 元素内的 MathML 改为 `display="block"`（行间公式） |
 | `section_type` | 标题所在的 `section` 设为该类型（例 `practices`） |
 | `note_from_marker` | 以 ①、* 等标号开头的页下注：改为 `aside[footnote]`，在前文中找到同一标号并链接（标号可以是文字，也可以是只含该标号的 MathML 公式，即 OCR 写成的 `$^{①}$`）；找不到时注号放在前一段末尾，加 `sbp-inferred` |
+
+按 `file` 指定类型的文档规则在通用转换之前生效，所以索引文档里的 `index-*` 类型不会被当作越界类型删除。
 
 文档规则的字段：`file`、`heading`（按含编号的完整标题匹配）、`index` 用于匹配；`type`、`title`、`order`、`skip`、`merge_next`（并入下一篇）、`keep_empty`（保留只有标题的文档，例如篇名页）用于设置。
 
@@ -113,11 +121,11 @@ keep_empty = true
 - 删除：样式、脚本、`role`/`aria-*`、不在词表中的 class 与 `epub:type`、无语义包装、空段落、块级 `br`、段首全角空格缩进、只有图片的封面页与导航页。
 - 结构：补 `section` 层级；拆掉无标题的包装层；顶层有多个同级标题时拆成多个文档；文件中途断开的章节并回上一篇；标题级别按嵌套深度重编；标题开头的编号包成 `span.sbp-num`。
 - 注释：推断丢失的 `noteref`，删除注释里的回链，把注释 id 上移到注释容器；全书的 `aside[endnote]` 集中成一个 `endnotes` 文档（`ol > li`）。
-- 页码：`pagebreak` 统一为带 `title` 的空 `span`，`title` 取印刷页码；PDF 页序降为普通锚点，保留链接目标。
+- 页码：`pagebreak` 统一为带 `title` 的空 `span`，`title` 取印刷页码（`aria-label` 中“原书 N”也算）；PDF 页序降为普通锚点，保留链接目标。
 - 段落：合并在原书换页处切断的段落（句中结束 + 页码锚点 + 下一段）。
-- 图片：删除 `alt` 中的制作信息（“PDF第32页”）。
+- 图片与图注：删除 `alt` 中的制作信息（“PDF第32页”）；图注、表题开头的标签（“例2—1”“图 1.1”）包成 `span.sbp-label`。
 - 记录：被删除的 class 种类和未复核的种类写入 `book.toml` 的 `[conversion]`；`[[replace]]` 与 `sub` 规则写入 `corrections.toml`，随源分发。
-- 中文：标点按 GB/T 15834 改为全角（修正、删空格、再修正）；删除中西文之间与中文标点两侧的空格。
+- 中文：标点按 GB/T 15834 改为全角（修正、删空格、再修正），成对括号保持同一宽度；`code` 内不改；删除中西文之间与中文标点两侧的空格。
 - 链接与图片：按输出文档重写内部链接；目标被删除时去掉链接、保留文字；图片收集到 `images/` 并统一命名。
 
 ## 复核

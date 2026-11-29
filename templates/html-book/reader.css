@@ -1,7 +1,7 @@
 :root{
   --fs:18px; --bg:#fbfaf6; --fg:#24211d; --muted:#6b645a; --line:#e4ded2; --accent:#a3211b;
   --box:#f6efdd; --box-edge:#b4322b; --bar:#fbfaf6ee; --link:#8a2c1f; --cap:#5d554b;
-  --serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Source Han Serif SC VF","SimSun",serif;
+  --serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Source Han Serif SC VF","SimSun","Segoe UI Symbol","Noto Music","Bravura",serif;
   --sans:"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   color-scheme:light;
 }

@@ -1,0 +1,136 @@
+# 《基本乐理教程》（赵小平，2011）本工程自制 EPUB → SBP。AI 依据书内 class、book.css、
+# work/basic-music-theory-zhao/review/style-plan.md 和原书 PDF 第 14、91 页渲染判断，2026-11-29。
+# 自制版特征：谱例全部为图片（figure > div.figure-scroll > img），例号“例1-1”是图前的独立段落；
+# 原书正文没有定义框、短句标记等装饰，这些 class 是自制版按角色加的外观；没有页码文字、回链等制作控件。
+
+[book]
+privacy = "personal"
+extensions = { "x-mt-example-label" = "谱例编号行（例1-1）：原书位于谱例图之前，标示随后的谱例或谱例表", "x-mt-definition" = "概念定义段（“……叫做乐音”）：自制版按内容角色标出，原书排为普通段落", "x-mt-remark" = "补充说明：原书用小字号排印的括注段", "x-mt-figured" = "数字低音记号：上下叠排的数字（6 over 4 表示四六和弦）", "x-mt-figured-num" = "数字低音记号中的一个数字，按从上到下的顺序" }
+
+[options]
+split_br = true          # 题目与列举中的 br：≥3 短行转列表，否则每行一段
+bullets_to_list = true
+
+[[rule]]
+tag = "p"
+id = "p0163-b006"
+split_br = true
+note = "两行调名列举：用元素规则逐行拆段。通用 split_br 会裁掉首个内联元素前的全角空格，使“A调　♭D调”连在一起"
+
+[[rule]]
+tag = "p"
+class = "example-label"
+set_class = "x-mt-example-label"
+caption_for_next = "figure"
+note = "谱例编号（例1-1）。原书例号在图的左上方、图之前：后面紧跟 figure 时并为它的 figcaption（442 处）；其余（后接说明行、题目等）保留为带扩展类名的独立段落"
+
+[[rule]]
+tag = "p"
+class = "definition"
+set_class = "x-mt-definition"
+note = "概念定义段。对照 PDF 第 14 页：原书为普通段落，自制版按内容角色加框；保留角色，显示方式由主题决定"
+
+[[rule]]
+tag = "p"
+class = "auxiliary"
+set_class = "x-mt-remark"
+note = "补充说明括注段。对照 PDF 第 91 页：原书用小字号排印"
+
+[[rule]]
+tag = "p"
+class = "metric"
+split_term = ":："
+note = "音程、和弦的属性行（度数：一度 / 级数：一级 / 音数：0），转成术语与值"
+
+[[rule]]
+tag = "span"
+class = "stack"
+set_class = "x-mt-figured"
+note = "数字低音记号（上下叠排的 6、4），叠排是记号的一部分，不能拼成“64”"
+
+[[rule]]
+tag = "span"
+parent = "span.stack"
+set_class = "x-mt-figured-num"
+note = "数字低音记号中的单个数字"
+
+[[rule]]
+tag = "p"
+class = "byline"
+text = "编著"
+set_class = "sbp-byline"
+note = "书名页作者行"
+
+[[rule]]
+tag = "h2"
+class = "exercise-title"
+section_type = "practices"
+note = "章末练习（练习一……练习二十一）"
+
+[[doc]]
+file = "*imprint.xhtml"
+type = "titlepage"
+note = "书名、作者、出版社，后接 CIP 出版信息与数字化来源"
+
+[[doc]]
+file = "*preface.xhtml"
+type = "preface"
+
+[[doc]]
+file = "*back-cover.xhtml"
+type = "colophon"
+note = "原书封底图（配套教材介绍与出版信息）"
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "004-chapter.xhtml"
+reason = "律学常识的例与练习：全角空格分隔列举的音与音程（①C—E　②E—G），是原书的列举间隔"
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "009-chapter.xhtml"
+reason = "调式章练习：全角空格分隔列举的调名（♯C调　♭B调），是原书的列举间隔"
+
+[[lint_allow]]
+rule = "SBP-ZH-005"
+file = "011-chapter.xhtml"
+reason = "民族调式章练习：全角空格分隔同一行内的多道小题（9.六声C羽调式　10.六声♯F商调式）"
+
+[[lint_allow]]
+rule = "SBP-SRC-003"
+file = "004-chapter.xhtml"
+reason = "已逐处查看：段落是完整句子，只是 OCR 丢了句末句号，后接新页的例号、谱例或节标题，不是跨页切断"
+
+[[lint_allow]]
+rule = "SBP-SRC-003"
+file = "005-chapter.xhtml"
+reason = "已逐处查看：段落是完整句子，只是 OCR 丢了句末句号，后接新页的例号、谱例或节标题，不是跨页切断"
+
+[[lint_allow]]
+rule = "SBP-SRC-003"
+file = "006-chapter.xhtml"
+reason = "已逐处查看：段落是完整句子，只是 OCR 丢了句末句号，后接新页的例号、谱例或节标题，不是跨页切断"
+
+[[lint_allow]]
+rule = "SBP-SRC-003"
+file = "008-chapter.xhtml"
+reason = "已逐处查看：段落是完整句子，只是 OCR 丢了句末句号，后接新页的例号、谱例或节标题，不是跨页切断"
+
+[[lint_allow]]
+rule = "SBP-SRC-003"
+file = "014-chapter.xhtml"
+reason = "已逐处查看：段落是完整句子，只是 OCR 丢了句末句号，后接新页的例号、谱例或节标题，不是跨页切断"
+
+[[lint_allow]]
+rule = "SBP-SRC-003"
+file = "020-chapter.xhtml"
+reason = "已逐处查看：段落是完整句子，只是 OCR 丢了句末句号，后接新页的例号、谱例或节标题，不是跨页切断"
+
+[review]
+drop_ok = ["div.figure-scroll", "div.table-scroll", "div.cover", "p.short-label", "p.question", "p.role", "span.music",
+           "p.imprint", "p.byline", "table.glossary", "p.example-label", "p.definition", "p.auxiliary", "p.metric",
+           "span.stack", "h2.exercise-title"]
+note = """figure-scroll、table-scroll、cover 是滚动与居中容器；short-label（短句无缩进黑体）、question（编号题悬挂缩进，185 处在练习之外）、
+role（“1. 理论结构：”左边线，标签已有 strong）对照 PDF 第 14、91 页均为原书普通段落，只是自制版外观；span.music 只指定 Bravura 字体，
+升降号等字符本身保留；imprint 是版权页小字号；“人民音乐出版社”一行 byline 只控制居中；table.glossary 只设两列宽度；
+其余几类已由映射规则转成 SBP 语义，原 class 只剩外观作用"""

@@ -41,3 +41,6 @@ require_all_logical_units_edited = true
 require_epubcheck = true
 require_reader_smoke_test = true
 publication_grade_human_review = false
+
+[sbp]
+source = 'work/sbp-art-of-rigging-vol1-zh/source'

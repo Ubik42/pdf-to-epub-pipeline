@@ -25,6 +25,7 @@ work = 'work\production-pipeline-fundamentals-zh'
 units = 'work\production-pipeline-fundamentals-zh\extraction\units.json'
 translations = 'work\production-pipeline-fundamentals-zh\editing\imported'
 html = 'work\production-pipeline-fundamentals-zh\exports\html-front\index.html'
+publish_epub = 'D:/text/BookInbox/电影与游戏制作管线基础（个人学习中译稿）.epub'
 selfmade_html_name = '电影与游戏制作管线基础（HTML）'
 github_private = 'Ubik42/production-pipeline-fundamentals-zh'
 
@@ -35,3 +36,7 @@ html_sha256 = "c3dbd38f762f44184e3a3333807d7507423206a4a94fd444cd56984588a07066"
 [epub]
 skip_files = ['cover.xhtml', 'halftitle.xhtml', 'Toc.xhtml', 'nav.xhtml', 'fm-chapter1.xhtml'] # fm-chapter1: Focal Press promotional page
 preserve_files = ['copyright.xhtml']
+
+[sbp]
+source = 'work/production-pipeline-fundamentals-zh/source'
+front = 'work/production-pipeline-fundamentals-zh/editing/front.html'

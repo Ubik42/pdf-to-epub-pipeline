@@ -29,3 +29,6 @@ full_word_by_word_source_proofread = false
 full_extracted_text_read = true
 source_visual_checks = true
 reader_verified = true
+
+[sbp]
+source = 'work/sbp-start-writing/source'
