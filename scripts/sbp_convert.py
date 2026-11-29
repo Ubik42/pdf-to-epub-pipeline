@@ -915,6 +915,7 @@ HEADING_NUM = re.compile(r'^\s*(第[0-9一二三四五六七八九十百零〇]+
 
 
 CAPTION_LABEL = re.compile(r'^\s*((?:谱例|例|图|表|Figure|Fig\.|Table|Example)\s*[0-9A-Z]+(?:\s*[-—–.．·]\s*[0-9]+)*[a-z]?)(?=\s|[^0-9A-Za-z.．—–-])')
+CAPTION_LABEL_ONLY = re.compile(r'^\s*((?:谱例|例|图|表|Figure|Fig\.|Table|Example)\s*[0-9A-Z]+(?:\s*[-—–.．·]\s*[0-9]+)*[a-z]?)\s*$')
 
 
 def label_captions(top):
@@ -922,8 +923,8 @@ def label_captions(top):
     for c in top.iter(q('figcaption'), q('caption')):
         if c.find(f'.//{q("span")}[@class="sbp-label"]') is not None or not c.text:
             continue
-        m = CAPTION_LABEL.match(c.text)
-        if not m or not c.text[m.end():].strip() and not len(c):
+        m = CAPTION_LABEL.match(c.text) or CAPTION_LABEL_ONLY.match(c.text)  # the caption may be the label alone
+        if not m:
             continue
         lab = etree.Element(q('span'))
         lab.set('class', 'sbp-label')
