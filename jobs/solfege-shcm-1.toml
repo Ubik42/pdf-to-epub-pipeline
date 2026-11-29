@@ -1,0 +1,261 @@
+id = "solfege-shcm-1"
+title = "单声部视唱教程（上）有声版"
+short_title = "单声部视唱教程（上）"
+author = "上海音乐学院视唱练耳教研组"
+publisher = "上海音乐出版社"
+published = "2006"
+isbn = "9787806674640"
+language = "zh-CN"
+category = "音乐"
+privacy = "personal"
+
+[source]
+pdf = 'work/solfege-shcm-1/sources/单声部视唱教程有声版上 (上海音乐学院视唱练耳教研组（编）) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+original_pdf = 'D:\Downloads\单声部视唱教程有声版上 (上海音乐学院视唱练耳教研组（编）) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+sha256 = "48fde175726f8f5a1953a26d20bbf02893a7d16ba3cbd2b6fae47c011f3ff3ab"
+bytes = 7548631
+kind = "scan_only"
+text_layer = false
+
+[processing]
+primary = "score_pages.py：谱线检测切分谱例 + RapidOCR 文字，助手逐页对照原页复核"
+remote_upload = false
+
+[paths]
+work = 'work/solfege-shcm-1'
+html = 'work/solfege-shcm-1/exports/html-front/index.html'
+publish_epub = 'D:/text/BookInbox/单声部视唱教程（上）有声版--上海音乐学院视唱练耳教研组.epub'
+selfmade_html_name = '单声部视唱教程（上）有声版（HTML）'
+selfmade_name = '单声部视唱教程（上）有声版.epub'
+
+[sbp]
+source = 'work/solfege-shcm-1/source'
+
+[score]
+skip_pages = [1, 5, 215, 216]  # 215–216：扫描软件生成的书目信息与书签页
+folio_offset = 4
+first_exercise = 1
+exercise_from = 11
+
+
+[[score.heading]]
+title = "书名页"
+level = 1
+page = 2
+printed = false
+
+[[score.heading]]
+title = "版权页"
+level = 1
+page = 3
+printed = false
+
+[[score.heading]]
+title = "序言"
+level = 1
+page = 4
+printed = false
+
+[[score.heading]]
+title = "教学法建议"
+level = 1
+page = 6
+
+[[score.heading]]
+title = "第一章　识谱与基本节拍节奏的训练"
+level = 1
+page = 11
+
+[[score.heading]]
+title = "（一）二拍子"
+level = 2
+page = 11
+
+[[score.heading]]
+title = "（二）四拍子及休止符"
+level = 2
+page = 15
+
+[[score.heading]]
+title = "（三）三拍子"
+level = 2
+page = 19
+
+[[score.heading]]
+title = "（四）附点节奏及十六分音符的组合"
+level = 2
+page = 22
+
+[[score.heading]]
+title = "（五）简易的切分节奏"
+level = 2
+page = 34
+
+[[score.heading]]
+title = "（六）弱起节奏"
+level = 2
+page = 40
+
+[[score.heading]]
+title = "第二章　调式调性的训练"
+level = 1
+page = 45
+
+[[score.heading]]
+title = "（一）a小调"
+level = 2
+page = 45
+
+[[score.heading]]
+title = "（二）一个升号各调式"
+level = 2
+page = 47
+
+[[score.heading]]
+title = "（三）一个降号各调式"
+level = 2
+page = 68
+
+[[score.heading]]
+title = "（四）两个升号各调式"
+level = 2
+page = 84
+
+[[score.heading]]
+title = "（五）两个降号各调式"
+level = 2
+page = 103
+
+[[score.heading]]
+title = "（六）三个升号各调式"
+level = 2
+page = 122
+
+[[score.heading]]
+title = "（七）三个降号各调式"
+level = 2
+page = 139
+
+[[score.heading]]
+title = "第三章　较复杂的节拍节奏"
+level = 1
+page = 157
+
+[[score.heading]]
+title = "（一）六拍子、九拍子、十二拍子"
+level = 2
+page = 157
+
+[[score.heading]]
+title = "（二）三连音"
+level = 2
+page = 176
+
+[[score.heading]]
+title = "（三）切分节奏"
+level = 2
+page = 188
+
+[[score.heading]]
+title = "（四）混合拍子及变拍子"
+level = 2
+page = 194
+
+[[score.heading]]
+title = "第四章　雅乐、燕乐及特种自然大、小调式"
+level = 1
+page = 205
+
+[[score.heading]]
+title = "音乐术语"
+level = 1
+page = 212
+printed = false
+
+[[score.heading]]
+title = "指挥图式"
+level = 1
+page = 214
+printed = false
+
+# ---- 助手对照原页转写的书名页与版权页（版式不规则，OCR 行序不可靠）----
+[[score.page]]
+page = 2
+html = '''<p>单声部视唱教程</p><p>（上）</p><p>修订版</p><p>上海音乐学院视唱练耳教研组</p><p>汝　洁　徐　临　程卓如　沈　枚　郭法先　黄祖庚　徐嘉生　范明双　陈白华　吴祖廉　陈晓敏　晏　铮　孙纹瑜　范鹤英</p><p>上海音乐出版社</p>'''
+
+[[score.page]]
+page = 3
+html = '''<p>图书在版编目（CIP）数据</p><p>单声部视唱教程．上：有声版／上海音乐学院视唱练耳教研组编．—上海：上海音乐出版社，2006.7重印</p><p>ISBN 7-80667-464-0</p><p>Ⅰ．单…　Ⅱ．上…　Ⅲ．视唱练耳—师范大学—教材　Ⅳ．J613.1</p><p>中国版本图书馆CIP数据核字（2004）第008327号</p><p>责任编辑：于　爽</p><p>音像编辑：杨光和　曹德玲</p><p>封面设计：于文盛　麦荣邦</p><p>单声部视唱教程（上）有声版</p><p>上海音乐学院视唱练耳教研组</p><p>上海音乐出版社出版、发行</p><p>地址：上海绍兴路74号</p><p>上海文艺出版总社网址：www.shwenyi.com</p><p>上海音乐出版社网址：www.smph.sh.cn</p><p>营销部电子信箱：market@smph.sh.cn</p><p>编辑部电子信箱：editor@smph.sh.cn</p><p>上海市印刷十厂有限公司印刷</p><p>开本787×1092　1/16　印张13.25　谱、文209面</p><p>2004年2月第1版　2006年7月第4次印刷</p><p>印数：9,201—11,200册</p><p>ISBN 7-80667-464-0/J·436　定价：38.00元</p><p>告读者　如发现本书有质量问题请与印刷厂质量科联系　T：021-65414992</p>'''
+
+# ---- 附录“音乐术语”：两栏排版、用大括号合并同义术语，助手对照原页转写（work/solfege-shcm-1/editing/glossary.txt）----
+
+[[score.page]]
+page = 212
+html = '''<dl><dt>Accelerando (accel.)</dt><dd>渐快</dd><dt>Adagio</dt><dd>慢板，柔板；从容地</dd><dt>Adagietto</dt><dd>较adagio快</dd><dt>Affettuoso</dt><dd>柔情的</dd><dt>Affrettare</dt><dt>affrettoso</dt><dd>加快的</dd><dt>Agitato</dt><dd>急促地，不安地</dd><dt>Al fine</dt><dd>直到结束</dd><dt>Allargando</dt><dd>逐渐宽广</dd><dt>Allegretto</dt><dd>小快板</dd><dt>Allegro</dt><dd>快板</dd><dt>Allegro molto</dt><dd>非常快</dd><dt>Amabile</dt><dd>柔和可爱的，慈祥的</dd><dt>Amoroso</dt><dd>柔情的</dd><dt>Ancora</dt><dd>又，再</dd><dt>Andante</dt><dd>行板</dd><dt>Andantino</dt><dd>小行板</dd><dt>Animando</dt><dd>渐活跃</dd><dt>Animato</dt><dt>Anime（法）</dt><dd>活跃的</dd><dt>A piacere</dt><dd>随兴处理</dd><dt>Appassionato</dt><dd>热情的</dd><dt>Assai</dt><dd>很，十分</dd><dt>Au mouvement（法）</dt><dd>恢复原速</dd><dt>A tempo</dt><dd>恢复原速</dd><dt>Brio</dt><dd>活力</dd><dt>Brillante</dt><dd>光辉的</dd><dt>Buffo</dt><dd>诙谐的</dd><dt>Cantabile</dt><dd>歌唱地</dd><dt>Capriccioso</dt><dd>幻想地，变幻无常地</dd><dt>Crescendo (cresc.)</dt><dd>渐强</dd><dt>Comodo</dt><dd>自在地</dd><dt>Con anima</dt><dd>勇敢地，有精神地，有活力地</dd><dt>Con brio</dt><dd>有活力地</dd><dt>Con foco</dt><dt>fuoco</dt><dd>有力地，热忱地，热烈地</dd><dt>Con forza</dt><dd>有力量</dd><dt>Con tutta forza</dt><dd>用全部音量，尽可能响亮地</dd><dt>Da capo (D.C.)</dt><dd>从头再奏一遍</dd><dt>Da capo al fine</dt><dd>从头再奏到结束处</dd><dt>Dal. segno (D.S.)</dt><dd>从记号处再奏一遍</dd><dt>Deciso</dt><dd>肯定的</dd><dt>Decrescendo (decres)</dt><dd>渐弱</dd><dt>Delicatissimo</dt><dd>极细微</dd><dt>Delicato</dt><dd>细微</dd><dt>Diminuendo (dim.)</dt><dd>渐弱</dd><dt>Dolce</dt><dd>柔和</dd><dt>Dolore</dt><dt>Doloroso</dt><dd>悲痛的</dd><dt>e</dt><dt>ed</dt><dd>及，与，而，然而</dd><dt>Energico</dt><dd>坚定有力</dd><dt>Espansione</dt><dd>情感洋溢的</dd><dt>Espressivo</dt><dd>富有表情</dd><dt>Espressione</dt><dd>富有表情地</dd><dt>Evenly and machanically（英）</dt><dd>平稳地，机械地</dd><dt>Festoso</dt><dd>欢乐的</dd><dt>Foco</dt><dt>Fuoco</dt><dd>热忱，热情，兴奋</dd><dt>Forte (f)</dt><dd>有力的</dd><dt>Forte-piano (fp)</dt><dd>一响就轻下</dd><dt>Free and easy（英）</dt><dd>悠闲随意地</dd><dt>Furioso</dt><dd>狂怒的</dd></dl>'''
+
+[[score.page]]
+page = 213
+html = '''<dl><dt>Gaiamente</dt><dd>愉快的</dd><dt>Giocoso</dt><dd>快乐的，戏谑的</dd><dt>Giusto</dt><dd>适当的，精确的</dd><dt>Grandioso</dt><dd>雄伟的</dd><dt>Grave</dt><dd>沉重</dd><dt>Grazia</dt><dt>Grazioso</dt><dt>Grimando</dt><dd>优美的</dd><dt>Lamento</dt><dd>怨诉</dd><dt>Larghetto</dt><dd>小广板</dd><dt>Largo</dt><dd>广板</dd><dt>Largamente</dt><dd>广阔地</dd><dt>Largemente（法）</dt><dd>广阔地</dd><dt>Legatissimo</dt><dd>极园滑的</dd><dt>Legato</dt><dd>连奏</dd><dt>Leggiero</dt><dd>轻巧地，温柔地</dd><dt>Lentement</dt><dd>缓慢地</dd><dt>Lento</dt><dd>慢板</dd><dt>Listesso</dt><dd>同样的</dd><dt>Listesso tempo</dt><dd>用原先的速度</dd><dt>Ma</dt><dd>但是，可是，而</dd><dt>Maestoso</dt><dd>庄严的</dd><dt>Malinconico</dt><dd>忧郁的，意志消沉地</dd><dt>Marcato</dt><dd>强调，着重</dd><dt>Mazurka</dt><dd>玛祖卡舞曲</dd><dt>Meno</dt><dd>少些</dd><dt>Meno mosso</dt><dd>少快些（慢些）</dd><dt>Meno piano (mp)</dt><dd>不太轻</dd><dt>Mezzo</dt><dd>一半</dd><dt>Mezzo forte (mf)</dt><dd>不太响</dd><dt>Moderato</dt><dd>中板，中速，适中</dd><dt>Molto</dt><dd>很多</dd><dt>Morendo</dt><dd>逐渐消失</dd><dt>Moto</dt><dd>流动，运动，速度</dd><dt>Non</dt><dd>不，不要</dd><dt>Non troppo</dt><dd>不太过分</dd><dt>Parlando</dt><dd>接近说话似的唱法</dd><dt>Passione</dt><dd>热情洋溢的</dd><dt>Pesante</dt><dd>沉重的</dd><dt>Più</dt><dd>更</dd><dt>Più mosso</dt><dd>更快些</dd><dt>Poco</dt><dd>一点</dd><dt>Poco a poco</dt><dd>逐渐地</dd><dt>Pochissimo</dt><dd>很少的</dd><dt>Presto</dt><dd>急速</dd><dt>Quasi</dt><dd>近乎</dd><dt>Rallentando (rall.)</dt><dd>渐慢地</dd><dt>Recitativo</dt><dd>朗诵地</dd><dt>Risoluto</dt><dd>坚定地</dd><dt>Ritardando (rit.)</dt><dd>渐慢</dd><dt>Ritenuto (riten.)</dt><dd>突慢</dd><dt>Rubato</dt><dd>节奏自由</dd><dt>Scherzo</dt><dd>逗趣的，嬉戏的</dd><dt>Sempre</dt><dd>保持，一直</dd><dt>Senza</dt><dd>无，不带</dd><dt>Sentimento</dt><dd>情感</dd><dt>Sentito</dt><dd>深厚的表情</dd><dt>Sforzando (sf)</dt><dd>突破，加强</dd><dt>Spiritoso</dt><dd>有精神地</dd><dt>Solenne</dt><dd>庄严地，隆重地</dd><dt>Sostenuto</dt><dd>保持着</dd><dt>Tanto</dt><dd>如此</dd><dt>Tempo</dt><dd>速度</dd><dt>Tempo primo (Tempo I)</dt><dd>按原速</dd><dt>Theme</dt><dd>主题</dd><dt>Trillo (tr.)</dt><dd>颤音</dd><dt>Tranquillo</dt><dd>安静的</dd><dt>Valse</dt><dd>圆舞曲</dd><dt>Variation (var.)</dt><dd>变奏</dd><dt>Vivace</dt><dd>快而活泼</dd><dt>Vivente</dt><dd>活泼的，精力旺盛的</dd></dl>'''
+
+[[score.page]]
+page = 214
+crop = [0.04, 0.11, 0.96, 0.97]
+alt = "八种拍子的指挥图式：二拍子、三拍子、四拍子、六拍子（或用二拍子图式）、九拍子（或用三拍子图式）、五拍子（3+2 或 2+3）、七拍子（2+2+3，或 2+3+2、3+2+2，用三拍子图式）、九拍子（2+2+2+3，用四拍子图式）；箭头表示手的运动方向，数字标出各拍的拍点，其他拍子以此类推"
+html = '<figure class="x-solf-example">{img}</figure>'
+
+# ---- 序言（PDF 第 4 页）：OCR 漏识两行，助手对照原页整页转写 ----
+[[score.page]]
+page = 4
+html = '''<p>视唱练耳课是一门系统发展音乐听觉的课程，而视唱在其中起着非常重要的作用。视唱的具体任务除了培养视谱即唱的能力、正确的音准及节奏感之外，很重要的一点是积累音乐语汇。因此，视唱教材的选材问题就成了关键。</p><p>我们在多年的视唱教学中积累了不少材料，又不断地吸取了外国视唱教材中对我们有用的东西，编成了这本《单声部视唱教程》。其中除少部份为了训练需要而编写的练习曲外，大部份都选自中外优秀的音乐作品及民间音乐。</p><p>本教程是根据调性和节奏两条线的循序渐进和在某一阶段突出重点、集中解决某一个问题这两项原则编排的。如教程中第一章主要是解决基本节拍节奏感的问题，调性就只是无升降的。第二章主要是解决调性问题（三升三降之内），节拍节奏就只是复习第一章学过的，没有新课题。第三章是进一步加强节拍节奏问题，调性则仍是复习三升三降各调。这样的编排既突出了每章新课题的重点，又复习巩固了旧课题，教学实践中效果较好。</p><p>本教程是按照固定唱名法的要求编写的。在教程前两章中的调性很集中，所以也适合于首调唱名法。</p><p>本教程内容由简易到复杂，数量很多，适合于高等音乐院校、师范大学艺术系和中等音乐专科学校采用。也可供艺术师范学校和中等师范学校参考用。</p><p>鉴于我们的教学经验与音乐视野有限，请同志们在采用过程中，对本书的不足之处提出宝贵意见。</p><p class="sbp-signature">上海音乐学院视唱练耳教研组</p><p class="sbp-signature">一九八七年</p>'''
+
+# ---- 行文中的节奏型（PDF 第 7、9 页）：OCR 读成乱码或丢掉，助手对照原页标出位置，裁成行内图片 ----
+[[score.inline]]
+page = 7
+text = "如在学习』和两种节奏型时"
+html = "如在学习{0}和{1}两种节奏型时"
+boxes = [[355, 640, 505, 708], [585, 640, 735, 708]]
+alt = ["四分音符与两个八分音符", "两个八分音符与四分音符"]
+
+[[score.inline]]
+page = 9
+text = "时，必须抓住的感觉才能唱好。又如在唱第665首时，必须保持的感觉"
+html = "时，必须抓住{0}和{1}的感觉才能唱好。又如在唱第665首时，必须保持{2}的感觉"
+boxes = [[463, 935, 556, 1012], [640, 935, 745, 1012], [1700, 935, 1812, 1012]]
+alt = ["附点八分音符、十六分音符与八分音符的节奏型", "十六分音符与八分音符组合的节奏型", "附点八分音符与十六分音符的节奏型"]
+
+# ---- 图注出处：同模型子代理逐页对照原页的复核结果（review/visual-*.json），以原页印刷为准 ----
+[score.captions]
+59 = "傅晶、李伟才"
+60 = "湖北民歌"
+77 = "山田耕作"
+84 = "李刚"
+85 = "延河"
+94 = "淮剧曲调"
+102 = "夏康、袁至刚"
+122 = "四川民歌"
+134 = "阿根廷民歌"
+146 = "丹、德·波克拉斯"
+193 = "台湾民歌"
+200 = "刘念劬"
+304 = "冼星海《黄水谣》"
+334 = "佟富功"
+335 = "张风等"
+336 = "刘保忠《夜航之兵》"
+347 = "匈牙利民歌"
+356 = "德沃夏克《幽默曲》"
+368 = "冼星海《保卫黄河》"
+381 = "浙江民歌《马灯调》"
+403 = "冼星海《救国军歌》"
+404 = "贺绿汀《人民领袖万万岁》"
+435 = "冼星海《二月里来》"
+451 = "茅源《瑶族舞曲》"
+538 = "〔朝鲜〕金善一"
+561 = "〔朝鲜〕姜基畅"
+577 = "达斡尔族民歌"
+588 = "鞑靼民歌"
+656 = "阿伯特"
+664 = "〔古巴〕布埃勃拉"
+669 = "藏族民歌"
+676 = "鞑靼民歌"
+705 = "唐诃、生茂"
+706 = "〔朝鲜〕俞正哲"

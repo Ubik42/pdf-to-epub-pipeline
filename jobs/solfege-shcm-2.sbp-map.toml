@@ -1,0 +1,84 @@
+# 《单声部视唱教程》扫描 PDF → score_pages.py / score_book.py 中间 XHTML → SBP（sbp_from_xhtml.py）。
+# 谱例按谱线检测切成图片：编号谱例为 figure.x-solf-exercise（图注是编号与出处），教学示例为 figure.x-solf-example。
+
+[book]
+privacy = "personal"
+theme_ext = ["solfege"]
+extensions = { "x-solf-exercise" = "编号视唱曲：图注为原书编号与出处，图片为原书谱例扫描切图", "x-solf-example" = "教学法建议等处的无编号示例谱", "x-solf-inline" = "行文中的节奏型记号（原书排在文字行内）" }
+
+[[doc]]
+heading = '^书名页$'
+type = "titlepage"
+
+[[doc]]
+heading = '^版权页$'
+type = "copyright-page"
+
+[[doc]]
+heading = '^(序言|序　言)$'
+type = "preface"
+
+[[doc]]
+heading = '^教学法建议$'
+type = "introduction"
+
+[[doc]]
+heading = '^音乐术语'
+type = "glossary"
+
+[[doc]]
+heading = '^指挥图式$'
+type = "appendix"
+
+[review]
+drop_ok = []
+
+# ---- 教学法建议：各章小标题（原书粗体“第五章　变化音”等）----
+[[rule]]
+tag = "p"
+file = "003.xhtml"
+text = '^第[五六七八九]章\s*\S{1,20}$'
+rename = "h2"
+sub = ['^(第[五六七八九]章)\s*', '\1　']
+note = "教学法建议内按章分节的小标题（PDF 第 5–7 页）"
+
+# ---- OCR 误识：助手对照原页（PDF 第 5–7 页）逐句校对 ----
+[[replace]]
+pattern = '^、(内容)'
+with = '一、\1'
+note = "行首“一”漏识（第五章、第九章的“一、内容”），对照 PDF 第 5、7 页"
+
+[[replace]]
+pattern = '^要求：'
+with = "二、要求："
+note = "行首“二、”漏识（第六章、第九章），对照 PDF 第 6、7 页"
+
+[[replace]]
+pattern = '^三、\s+'
+with = "三、"
+note = "“三、 教学法建议”中的多余空格"
+
+[[replace]]
+pattern = '一一(?=些|章|线)|(?<=但)一-(?=定)'
+with = "一"
+note = "OCR 把“一”重复识出（“一一些”“这一一章”“一一线”“一-定”），对照 PDF 第 5–7 页"
+
+[[replace]]
+pattern = '兰线'
+with = "三线"
+note = "OCR 误识，原书 PDF 第 7 页为“（三线、四线）”"
+
+[[replace]]
+pattern = '^([1-9])[。，]'
+with = '\1.'
+note = "条目编号后的点被识成句号或逗号（“2。为了”“1，为了”）"
+
+[[replace]]
+pattern = '加强调性感$'
+with = "加强调性感。"
+note = "行末句号漏识，原书 PDF 第 5 页为“加强调性感。”"
+
+[[replace]]
+pattern = '导音倾向。·$'
+with = "导音倾向。"
+note = "行末污点被识成间隔号"

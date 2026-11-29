@@ -145,7 +145,8 @@ def build_html(src, meta, book, docs, out, front):
         shutil.copytree(src / 'images', out / 'images')
     for f in ('reader.css', 'reader.js'):
         shutil.copy2(SHELL_ASSETS / f, out / 'assets' / f)
-    shutil.copy2(THEME / 'sbp.css', out / 'assets' / 'sbp.css')
+    (out / 'assets' / 'sbp.css').write_text((THEME / 'sbp.css').read_text(encoding='utf-8') + theme_ext(book),
+                                           encoding='utf-8')
     pages = []
     for d in docs:
         top = etree.fromstring(etree.tostring(d['top']))
@@ -203,8 +204,19 @@ def insert_autospace(top):
     return count
 
 
-def epub_css():
-    sbp = (THEME / 'sbp.css').read_text(encoding='utf-8').replace('epub\\:type', 'epub|type')
+def theme_ext(book):
+    """Theme extensions named in book.toml ([book] theme_ext = ["solfege"]): templates/sbp-theme/ext/<name>.css.
+    They style a book's x- extension classes; the source itself never carries CSS (SBP 1)."""
+    out = ''
+    for name in (book or {}).get('theme_ext', []):
+        f = THEME / 'ext' / f'{name}.css'
+        if f.exists():
+            out += f'\n/* ext: {name} */\n' + f.read_text(encoding='utf-8')
+    return out
+
+
+def epub_css(book=None):
+    sbp = ((THEME / 'sbp.css').read_text(encoding='utf-8') + theme_ext(book)).replace('epub\\:type', 'epub|type')
     base = (THEME / 'epub-base.css').read_text(encoding='utf-8')
     return ('@namespace epub "http://www.idpf.org/2007/ops";\n' + base + '\n' + sbp +
             '\n/* EPUB：间距已由 span.sbp-autospace 提供 */\nhtml{text-autospace:no-autospace}\n')
@@ -309,7 +321,7 @@ def build_epub(src, meta, book, docs, out_file):
         z.writestr('OEBPS/content.opf', opf(book, edocs, images, ident, any(d['pagebreaks'] for d in edocs)),
                    compress_type=zipfile.ZIP_DEFLATED)
         z.writestr('OEBPS/nav.xhtml', nav_doc(book, edocs, lang), compress_type=zipfile.ZIP_DEFLATED)
-        z.writestr('OEBPS/css/book.css', epub_css(), compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr('OEBPS/css/book.css', epub_css(book), compress_type=zipfile.ZIP_DEFLATED)
         for d in edocs:
             z.writestr(f'OEBPS/{d["file"]}', d['xml'], compress_type=zipfile.ZIP_DEFLATED)
         for img in images:

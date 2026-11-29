@@ -1,0 +1,106 @@
+# 《单声部视唱教程》扫描 PDF → score_pages.py / score_book.py 中间 XHTML → SBP（sbp_from_xhtml.py）。
+# 谱例按谱线检测切成图片：编号谱例为 figure.x-solf-exercise（图注是编号与出处），教学示例为 figure.x-solf-example。
+
+[book]
+privacy = "personal"
+theme_ext = ["solfege"]
+extensions = { "x-solf-exercise" = "编号视唱曲：图注为原书编号与出处，图片为原书谱例扫描切图", "x-solf-example" = "教学法建议等处的无编号示例谱", "x-solf-inline" = "行文中的节奏型记号（原书排在文字行内）" }
+
+[[doc]]
+heading = '^书名页$'
+type = "titlepage"
+
+[[doc]]
+heading = '^版权页$'
+type = "copyright-page"
+
+[[doc]]
+heading = '^(序言|序　言)$'
+type = "preface"
+
+[[doc]]
+heading = '^教学法建议$'
+type = "introduction"
+
+[[doc]]
+heading = '^音乐术语'
+type = "glossary"
+
+[[doc]]
+heading = '^指挥图式$'
+type = "appendix"
+
+[review]
+drop_ok = []
+
+# ---- OCR 误识：助手对照原页（PDF 第 4、6–10 页）逐句校对 ----
+[[replace]]
+pattern = '^[（(]\s*-?\s*([一二三四五六七])\s*[)）]'
+with = '（\1）'
+note = "教学法建议各条的“（一）”“（二）”：OCR 把括号识成半角或漏掉一侧；对照 PDF 第 6–10 页"
+
+[[replace]]
+pattern = '^([一二三四五六七])[)）]'
+with = '（\1）'
+note = "同上：左括号漏识（“三)视唱的训练方式”“三)建议”）"
+
+[[replace]]
+pattern = '自已'
+with = "自己"
+note = "OCR 误识，原书 PDF 第 6 页为“自己”"
+
+[[replace]]
+pattern = '视曙练耳'
+with = "视唱练耳"
+note = "序言落款：OCR 误识，原书 PDF 第 4 页为“视唱练耳教研组”"
+
+[[replace]]
+pattern = '每出现种'
+with = "每出现一种"
+note = "OCR 漏字，原书 PDF 第 7 页为“每出现一种新的节奏型”"
+
+[[replace]]
+pattern = '(?<=角、)徽(?=、羽)'
+with = "徵"
+note = "五声音阶“宫商角徵羽”：OCR 把“徵”识成“徽”，对照 PDF 第 7–8 页"
+
+[[replace]]
+pattern = '^([1-9])。'
+with = '\1.'
+note = "条目编号后的点被 OCR 识成句号（“3。要在学习……”），原书为“3.”"
+
+[[replace]]
+pattern = '(?<=[某是般])一一(?=[个般])|(?<=都)一一(?=样)|(?<=第)一～(?=章)|(?<=掌握)-(?=一拍)'
+with = "一"
+note = "OCR 把“一”重复识出或混入符号（“某一一个调”“一一般音乐”“都一一样”“第一～章”“掌握-一拍”），对照 PDF 第 8–9 页"
+
+# ---- 教学法建议的标题层级 ----
+[[rule]]
+tag = "p"
+file = "004.xhtml"
+text = '^[一二]、(练习视唱|关于本书)'
+rename = "h2"
+note = "教学法建议的两大部分（PDF 第 6 页居中标题）"
+
+[[rule]]
+tag = "p"
+file = "004.xhtml"
+text = '^第[一二三四]章[：:]?\s*\S{2,24}$'
+rename = "h3"
+sub = ['^(第[一二三四]章)[：:]?\s*', '\1　']
+note = "各章的教学说明（原书粗体小标题，如“第一章　识谱及基本节拍节奏的训练”）"
+
+[[replace]]
+pattern = '这里就从略$'
+with = "这里就从略了）"
+note = "OCR 漏识行末“了）”，原书 PDF 第 8 页为“……这里就从略了）”"
+
+[[replace]]
+pattern = '^EL和『.*必须保持\[$'
+with = ""
+note = "PDF 第 9 页含节奏型的一行被重复识别出的乱码行，删除（正文已由正确识别的一行和行内图片给出）"
+
+[[replace]]
+pattern = '^第([一二三四])章：\s*'
+with = '第\1章：'
+note = "教学法建议各章小标题冒号后的多余空格"
