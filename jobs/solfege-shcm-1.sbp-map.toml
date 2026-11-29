@@ -4,6 +4,13 @@
 [book]
 privacy = "personal"
 theme_ext = ["solfege"]
+category = "Arts / Music"
+original_date = "1987"
+subjects = ["视唱练耳", "视唱", "音乐教材"]
+series = "单声部视唱教程"
+series_index = 1
+edition = "有声版"
+description = "上海音乐学院视唱练耳教研组编的单声部视唱教材上册，按节拍节奏与调式调性两条线循序编排：识谱与基本节拍节奏、三升三降以内各调式、较复杂的节拍节奏、雅乐燕乐及特种自然调式，收视唱曲第 1–744 条，附教学法建议、音乐术语与指挥图式。"
 extensions = { "x-solf-exercise" = "编号视唱曲：图注为原书编号与出处，图片为原书谱例扫描切图", "x-solf-example" = "教学法建议等处的无编号示例谱", "x-solf-inline" = "行文中的节奏型记号（原书排在文字行内）" }
 
 [[doc]]

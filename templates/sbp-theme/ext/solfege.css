@@ -6,6 +6,3 @@ figure.x-solf-exercise figcaption .sbp-label{color:var(--accent);font-weight:700
 img.x-solf-inline{display:inline;height:1.5em;width:auto;vertical-align:-.35em;margin:0 .1em}
 :root[data-theme="dark"] figure.x-solf-exercise img,:root[data-theme="dark"] figure.x-solf-example img,:root[data-theme="dark"] img.x-solf-inline{filter:invert(.88)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.x-solf-exercise img,:root:not([data-theme="light"]) figure.x-solf-example img,:root:not([data-theme="light"]) img.x-solf-inline{filter:invert(.88)}}
-/* 窄屏：五线谱缩到屏宽会看不清，保持约 34rem 的最小宽度，谱例内左右滑动 */
-@media (max-width:36rem){figure.x-solf-exercise,figure.x-solf-example{overflow-x:auto;-webkit-overflow-scrolling:touch}
-figure.x-solf-exercise img,figure.x-solf-example img{width:34rem;max-width:none}}

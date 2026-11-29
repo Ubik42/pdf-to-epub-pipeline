@@ -113,4 +113,3 @@ numbered = false
 ## 6. 阅读显示
 
 - 主题扩展 `templates/sbp-theme/ext/solfege.css`：谱例整宽显示，图注编号加粗；行内节奏型高 1.5em；深色主题对谱例图反相。
-- 窄屏（< 36rem）谱例保持约 34rem 最小宽度，谱例内左右滑动：五线谱缩到手机屏宽就看不清。

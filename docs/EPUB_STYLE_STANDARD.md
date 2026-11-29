@@ -29,7 +29,7 @@ EPUB 从 SBP 源构建，内容结构只在 SBP 源中修改：
 
 1. `sbp_lint.py`：error 为 0。
 2. epubcheck 5.4（`--check`）：0 fatal、0 error、0 warning。
-3. 按 [CONTENT_READING](CONTENT_READING.md) 完成全文阅读和原页检查；按 [VISUAL_QA](VISUAL_QA.md) 完成全书窄屏检查，并在真实阅读器中检查宽屏、窄屏和双页。
+3. 按 [CONTENT_READING](CONTENT_READING.md) 完成全文阅读和原页检查；按 [VISUAL_QA](VISUAL_QA.md) 完成全书检查，并在真实阅读器中检查桌面宽屏和双页（手机端窄屏不在标准范围内）。
 4. 记录出版方样式和阅读器用户样式的实际设置。各项结果分别记录。
 
 规范依据：[EPUB 3.3](https://www.w3.org/TR/epub-33/)；EPUB 3.4 候选推荐（2026）的变更在发布正式版后同步。

@@ -51,8 +51,13 @@ def main():
     book = {'title': job['title'], 'language': lang,
             'creators': [{'name': job.get('author', ''), 'role': job.get('author_role', 'aut')}],
             'publisher': job.get('publisher', ''), 'identifier': f"urn:isbn:{job['isbn']}" if job.get('isbn') else '',
-            'date': job.get('published', ''), 'source': job.get('source_note', f"{original.name}（扫描件）"),
+            'date': job.get('published', ''), 'edition': job.get('edition', ''), 'source': job.get('source_note', f"{original.name}（扫描件）"),
             'privacy': job.get('privacy', 'personal'), **conf.get('book', {})}
+    if not book.get('cover') and original.suffix.lower() == '.pdf':  # cover: the first page of the scan
+        import sbp_cover
+        data, ext = sbp_cover.pdf_cover(original, job.get('cover_page', 1))
+        (out / f'cover{ext}').write_bytes(data)
+        book['cover'] = f'cover{ext}'
     C.write_source(units, out, book, level=a.level, conf=conf,
                    conversion={'input': original.name, 'input_sha256': sha},
                    report_path=work / 'review' / 'sbp' / 'convert-report.json',
