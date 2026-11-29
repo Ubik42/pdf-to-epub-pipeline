@@ -214,6 +214,8 @@ def matches(rule, el, name, orig):
         tag, _, cls = rule['parent'].partition('.')
         if p is None or local(p) != tag or (cls and (orig.get(p) or '') != cls):
             return False
+    if 'contains' in rule and el.find(f".//{q(rule['contains'])}") is None:
+        return False
     if 'not_contains' in rule and el.find(f".//{q(rule['not_contains'])}") is not None:
         return False
     if 'text' in rule and not re.search(rule['text'], text_of(el)):

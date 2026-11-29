@@ -85,7 +85,7 @@ keep_empty = true
 | `tag`、`class`、`id` | 元素名；出版社原 class 整串；id |
 | `parent` | 父元素 `tag` 或 `tag.class串`（按原 class 匹配） |
 | `file` | 源文件路径 glob |
-| `only_child`、`not_contains` | 只含某个子元素；不含某种后代 |
+| `only_child`、`contains`、`not_contains` | 只含某个子元素；含有某种后代；不含某种后代 |
 | `text` | 元素文字的正则 |
 
 | 动作 | 含义 |

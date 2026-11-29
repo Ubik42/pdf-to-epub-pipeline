@@ -7,6 +7,7 @@ export PYTHONIOENCODING=utf-8
 S="D:/text/Selfmade"; B="D:/text/BookInbox"
 conv() { python scripts/sbp_from_epub.py "$2" --id "$1" > /dev/null 2>&1 || echo "  convert failed: $1"; }
 python scripts/sbp_from_job.py --job jobs/production-pipeline-fundamentals-zh.toml > /dev/null 2>&1 || echo "  convert failed: pilot"
+python scripts/sbp_from_job.py --job jobs/one-day-all-this-will-be-yours-zh.toml > /dev/null 2>&1 || echo "  convert failed: one-day zh"
 conv nahan-lu-xun work/nahan-lu-xun/sources/pg27166-images-3.epub
 conv frankenstein-shelley "$B/Frankenstein -- Mary Wollstonecraft Shelley -- Project Gutenberg 42324.epub"
 conv sbp-mixing-audio-4 "$S/混音指南（第4版）.epub"
@@ -16,7 +17,7 @@ conv sbp-sunbird "$S/太阳鸟--郁秀.epub"
 conv one-day-all-this-will-be-yours "work/one-day-all-this-will-be-yours/sources/One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 conv sbp-genius-novel "$B/天才基本法 -- 长洱 [长洱] -- 2019 -- d18c4b70592d8eab8f0ef70ff8ab44a5 -- Anna’s Archive.epub"
 for b in production-pipeline-fundamentals-zh nahan-lu-xun frankenstein-shelley sbp-mixing-audio-4 \
-         sbp-operations-research-5 sbp-mankiw-micro-10 sbp-sunbird sbp-genius-novel one-day-all-this-will-be-yours; do
+         sbp-operations-research-5 sbp-mankiw-micro-10 sbp-sunbird sbp-genius-novel one-day-all-this-will-be-yours one-day-all-this-will-be-yours-zh; do
   python scripts/sbp_lint.py "work/$b/source" --json "work/$b/review/sbp/lint.json" --max-show 0 > /dev/null
   python - "$b" <<'PY'
 import json, sys, collections

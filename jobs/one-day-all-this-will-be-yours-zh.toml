@@ -1,0 +1,41 @@
+id = "one-day-all-this-will-be-yours-zh"
+title = "总有一天，这一切都是你的（个人学习中译稿）"
+short_title = "总有一天，这一切都是你的"
+original_title = "One Day All This Will Be Yours"
+author = "Adrian Tchaikovsky"
+publisher = "Solaris (Rebellion Publishing Ltd)"
+original_isbn = "9781786183309"
+language = "zh-CN"
+privacy = "personal_study_only"
+
+[source]
+epub = 'work\one-day-all-this-will-be-yours-zh\sources\One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+original_path = 'D:\Downloads\One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+sha256 = "b11782a78cc5388cf9ff55f0a7947ecde67ed1840e5d91ee9496d6ea94f52c3e"
+bytes = 425544
+kind = "publisher_epub_calibre_converted"
+
+[processing]
+extractor = "scripts/epub_extract.py"
+translator = "Claude 直接读译：第一章由主会话译写，其余各章由同模型子代理并行直译；不使用外部机翻、API 或本地模型"
+route = "epub_extract → 直接译写 → unit_translation import → sbp_from_job + jobs/one-day-all-this-will-be-yours-zh.sbp-map.toml → sbp_lint → sbp_build"
+output_format = "html"
+remote_upload = false
+
+[paths]
+work = 'work\one-day-all-this-will-be-yours-zh'
+units = 'work\one-day-all-this-will-be-yours-zh\extraction\units.json'
+translations = 'work\one-day-all-this-will-be-yours-zh\editing\imported'
+html = 'work\one-day-all-this-will-be-yours-zh\exports\html-front\index.html'
+selfmade_html_name = '总有一天，这一切都是你的（HTML）'
+
+[epub]
+skip_files = ['Cover.html', 'titles1.xhtml', 'titles2.xhtml', 'Ad_Walking_To_Aldebaran.xhtml', 'Ad_Incredible_Exploding_Man.xhtml', 'Ad_Ninefox_Gambit.xhtml']
+preserve_files = ['indicia.xhtml']
+
+[quality]
+status = "html_translation_complete_personal_study"
+units = "669 units: 588 translated; 47 scene-break <br/> and 13 chapter ornaments copied as-is; 21 copyright lines preserved in English"
+lint = "L2: 0 error, 0 warning"
+epubcheck = "0 fatal, 0 error, 0 warning (exports/one-day-all-this-will-be-yours-zh.epub, not delivered)"
+review = "人名与设定词跨章一致；每章抽查一段英中对照；子代理 notes 已逐条看过"

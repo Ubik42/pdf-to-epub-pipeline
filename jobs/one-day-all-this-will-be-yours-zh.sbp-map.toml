@@ -1,0 +1,66 @@
+# 《总有一天，这一切都是你的》中译稿 → SBP（sbp_from_job.py）。结构判断与英文原版映射表
+# jobs/one-day-all-this-will-be-yours.sbp-map.toml 相同；译稿流程中的文件名不带 OEBPS/ 前缀。
+# 译稿已按译者说明处理：章首小型大写去掉，01-0016 的句中断行在译文中删除，09-0073 保留 <br/>。
+
+# ---- 版权页（保留英文原文）：空段落只是行间留白 ----
+[[rule]]
+tag = "p"
+only_child = "br"
+file = "indicia.xhtml"
+drop = true
+note = "版权页各行之间的留白"
+
+# ---- 第九章：同一人两段话之间的换行，按分段处理 ----
+[[rule]]
+tag = "p"
+file = "09.xhtml"
+text = '\S'
+contains = "br"
+split_br = true
+note = "09-0073：斯曼莎的两段话之间换行"
+
+# ---- 正文 ----
+[[rule]]
+tag = "p"
+only_child = "br"
+rename = "hr"
+flatten = true
+note = "空段落是场景分隔；章首、连续、首尾的 hr 由通用整理删除，只留下章内的分隔"
+
+[[rule]]
+tag = "p"
+class = "centre_text"
+only_child = "img"
+file = "[01]*.xhtml"
+drop = true
+note = "每章开头重复出现的恐龙装饰图（alt=Allosaur），属于版式"
+
+[[rule]]
+tag = "p"
+class = "centre_text"
+only_child = "img"
+file = "abouttheauthor.xhtml"
+drop = true
+note = "作者简介页开头的同一张装饰图"
+
+[[rule]]
+tag = "p"
+class = "title"
+rename = "h1"
+flatten = true
+note = "章名（第一章……）与“关于作者”"
+
+# ---- 文档 ----
+[[doc]]
+file = "indicia.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+lang = "en"
+
+[[doc]]
+file = "abouttheauthor.xhtml"
+type = "contributors"
+
+[review]
+drop_ok = ["p.centre_text", "p.section", "p.title", "h1.title", "hr.centre_text"]
+note = "居中、章首段与章名的 class 只控制外观；章名已改为 h1"
