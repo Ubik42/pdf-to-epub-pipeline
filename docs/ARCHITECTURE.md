@@ -31,6 +31,7 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 | 提取、来源类型、版本和书目核对 | WORKFLOW.md |
 | 阅读、内容修订与原页核对 | CONTENT_READING.md |
 | 整理语义结构、转换为 SBP 源、lint | SBP_SPEC.md、SBP_PIPELINE.md |
+| 扫描乐谱书（视唱、练习曲集：谱例按图片切分） | SCORE_BOOKS.md |
 | 视觉方案、编辑约定（两种输出共用） | PRESENTATION.md |
 | 英文译写 | TRANSLATION_WORKFLOW.md；中文书跳过 |
 | HTML 外壳与验收 | HTML_READING.md |
@@ -50,6 +51,7 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 | --- | --- | --- |
 | 原件归档 | `archive_sources.py` | 所有书通用 |
 | PDF 提取 | `native_book.py`（文本层）、`parse_book.py`（扫描件，MinerU） | 所有 PDF 书通用 |
+| 扫描乐谱书 | `score_pages.py`（谱线检测、编号）、`score_book.py`（编号计划、切图、文字）、`score_review.py`（复核图）、`sbp_from_xhtml.py`（中间 XHTML → SBP） | 见 SCORE_BOOKS；首例《单声部视唱教程》上下册 |
 | EPUB/XHTML 提取 | `epub_extract.py --job jobs/<id>.toml` | 出版社语义化 EPUB，无需 OCR；首例为《电影与游戏制作管线基础》 |
 | 直接译写 | `unit_translation.py`（XHTML 单元）、`agent_translation.py`（PDF 结构单元） | 只做来源与完整性校验，不调用模型 |
 | HTML 构建（旧链） | `build_html.py` + `templates/html-book/` | 2026-11-28 以前的书；新书用 `sbp_build.py` |
