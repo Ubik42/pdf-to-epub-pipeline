@@ -382,6 +382,17 @@ def apply_map(body, rules, name):
                 if local(el) in ('div', 'p', 'span'):
                     unwrap(el)
                 break
+            if r.get('join_br'):
+                for br in list(el.iter(q('br'))):  # a stray line break inside a sentence
+                    tail = br.tail or ''
+                    prev = br.getprevious()
+                    if prev is not None:
+                        prev.tail = (prev.tail or '').rstrip() + ' ' + tail.lstrip()
+                    else:
+                        br.getparent().text = (br.getparent().text or '').rstrip() + ' ' + tail.lstrip()
+                    br.getparent().remove(br)
+                    STATS['rules'][f'{i}:join_br'] += 1
+                break
             if r.get('split_br'):
                 pieces, cur = [], [el.text or '']
                 for c in list(el):
@@ -1085,8 +1096,25 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
     return units
 
 
+def tidy_breaks(top):
+    """A thematic break (hr) only means something between two runs of text: drop it at the start or end of a
+    section, right after a heading, and when it repeats."""
+    for hr in list(top.iter(q('hr'))):
+        prev = hr.getprevious()
+        while prev is not None and (not isinstance(prev.tag, str) or 'pagebreak' in L.types(prev)):
+            prev = prev.getprevious()
+        nxt = hr.getnext()
+        while nxt is not None and (not isinstance(nxt.tag, str) or 'pagebreak' in L.types(nxt)):
+            nxt = nxt.getnext()
+        if prev is None or nxt is None or local(prev) in L.HEADINGS or local(prev) in ('header', 'hr') \
+                or local(nxt) in ('hr', 'section'):
+            drop(hr)
+            STATS['unwrapped']['无分隔意义的 hr'] += 1
+
+
 def finish_unit(unit, doc_rule, default_type):
     top = unit['top']
+    tidy_breaks(top)
     for k in ('lang', XML_LANG):
         if k in top.attrib:
             del top.attrib[k]

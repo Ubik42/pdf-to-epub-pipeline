@@ -64,3 +64,9 @@ section[epub\:type~="endnotes"] li{margin:.5em 0}
 section[epub\:type~="practices"] > :is(h2,h3,h4){border-top:1px solid var(--line);padding-top:.8em}
 math[display="block"]{display:block;margin:.8em 0;overflow-x:auto}
 .sbp-inferred{text-decoration:underline dotted}
+
+/* 西文书：西文字体优先（中文字体会把 ’ “ ” 排成全角，撑宽 I’m） */
+html:lang(en){--serif:Georgia,"Noto Serif","Times New Roman",serif;--sans:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+html:lang(en) p{hyphens:auto}
+@media (max-width:600px){html:lang(en) p{text-align:left}}  /* 窄屏两端对齐会拉出大词距 */
+section[epub\:type~="copyright-page"] p{text-align:left}

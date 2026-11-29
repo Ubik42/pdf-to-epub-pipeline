@@ -13,9 +13,10 @@ conv sbp-mixing-audio-4 "$S/混音指南（第4版）.epub"
 conv sbp-operations-research-5 "$S/运筹学（第5版）.epub"
 conv sbp-mankiw-micro-10 "$S/经济学原理（第10版）微观经济学分册（校对稿）.epub"
 conv sbp-sunbird "$S/太阳鸟--郁秀.epub"
+conv one-day-all-this-will-be-yours "work/one-day-all-this-will-be-yours/sources/One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub"
 conv sbp-genius-novel "$B/天才基本法 -- 长洱 [长洱] -- 2019 -- d18c4b70592d8eab8f0ef70ff8ab44a5 -- Anna’s Archive.epub"
 for b in production-pipeline-fundamentals-zh nahan-lu-xun frankenstein-shelley sbp-mixing-audio-4 \
-         sbp-operations-research-5 sbp-mankiw-micro-10 sbp-sunbird sbp-genius-novel; do
+         sbp-operations-research-5 sbp-mankiw-micro-10 sbp-sunbird sbp-genius-novel one-day-all-this-will-be-yours; do
   python scripts/sbp_lint.py "work/$b/source" --json "work/$b/review/sbp/lint.json" --max-show 0 > /dev/null
   python - "$b" <<'PY'
 import json, sys, collections

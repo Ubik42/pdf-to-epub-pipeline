@@ -36,7 +36,10 @@ def archive(epub, work):
     if epub.resolve() != dest.resolve():
         shutil.copy2(epub, dest)
     digest = hashlib.sha256(dest.read_bytes()).hexdigest()
-    (src / 'manifest.json').write_text(json.dumps(
+    man = src / 'manifest.json'
+    if epub.resolve() == dest.resolve() and man.exists():
+        return dest, digest  # reconverting from the archived copy: keep the record of the original location
+    man.write_text(json.dumps(
         {'file': dest.name, 'original_path': str(epub), 'sha256': digest, 'bytes': dest.stat().st_size},
         ensure_ascii=False, indent=1), encoding='utf-8')
     return dest, digest
