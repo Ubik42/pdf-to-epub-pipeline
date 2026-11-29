@@ -166,6 +166,12 @@ def main():
     book['language'] = lang
     book.setdefault('source', f'{epub.name}（sha256 {digest[:12]}）')
     book['privacy'] = conf.get('book', {}).get('privacy', a.privacy)
+    import sbp_cover
+    data, ext = sbp_cover.epub_cover(epub)
+    if data:
+        ext = '.jpg' if ext == '.jpeg' else ext
+        (out / f'cover{ext}').write_bytes(data)
+        book['cover'] = f'cover{ext}'
     C.write_source(units, out, book, level=a.level, conf=conf, conversion={'input': epub.name, 'input_sha256': digest},
                    report_path=work / 'review' / 'sbp' / 'convert-report.json',
                    extra_report={'epub': epub.name, 'sha256': digest, 'map': (map_path.relative_to(ROOT).as_posix() if map_path.is_relative_to(ROOT) else map_path.name) if conf else None,

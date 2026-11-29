@@ -7,6 +7,14 @@
 [book]
 privacy = "personal"
 extensions = { "x-rig-step" = "练习中的操作步骤（原书以编号步骤排出）", "x-rig-tnote" = "译校注：译者对原文错误、歧义或编号差异的说明，与作者正文分开" }
+date = "2026"
+original_date = "2005"
+series = "The Art of Rigging"
+series_index = "1"
+category = "Computers / Computer Graphics & Design"
+subjects = ["Maya", "角色绑定", "三维动画"]
+description = "Maya 角色绑定教程第一卷：骨骼与约束、变形器、自动化脚本、面部绑定和身体绑定的制作流程，配有分步练习。个人学习中译稿。"
+cover = "cover.png"
 
 [options]
 code_pattern = '(?:\([^()（）\s]*\$[^()（）]*\)|\$[A-Za-z_]\w*(?:\[\d*\])?|\((?:float|int|string)\)|[A-Z][A-Za-z ]*:(?=\s*标签)|(?<=分号)\s*;|"[^"“”]*"|[A-Za-z_]\w*\([^()（）\s]*\)(?:-\d+)?|\(\([\d+]+\)/\d+\)|\((?:\s*-?[\w.$]+\s*,)+\s*-?[\w.$]+\s*\)|\[\s*-?\d+(?:\s*,\s*-?\d+)+\s*\]|"?[A-Za-z_$][\w$]*(?:\.\.)?"?;)'   # 正文里夹在中文中的 MEL 命令、函数调用、坐标与数组：包成 code，标点保持半角（对照原件 chapter-01–06 共约 40 处）

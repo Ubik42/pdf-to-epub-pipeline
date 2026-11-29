@@ -3,6 +3,11 @@
 
 [book]
 privacy = "personal"
+edition = "第10版"
+category = "Business & Economics / Economics"
+subjects = ["微观经济学", "经济学教材"]
+description = "曼昆《经济学原理》第 10 版的微观经济学分册中译本，讲解供给与需求、弹性、市场效率、外部性与公共物品、企业行为与市场结构、要素市场和收入分配。"
+cover = "cover.png"
 
 [options]
 split_br = true

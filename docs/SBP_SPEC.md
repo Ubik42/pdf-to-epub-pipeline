@@ -34,11 +34,19 @@ level = 1                      # 声明达到的一致性等级：0–3
 title = "书名"
 language = "zh-CN"             # BCP 47
 creators = [{ name = "作者", role = "aut" }]   # role 用 MARC relator 代码
-publisher = "出版社"            # 可选
-identifier = "urn:isbn:..."    # 可选
+publisher = "出版社"            # 建议
+identifier = "urn:isbn:..."    # 建议：有 ISBN 时必须写 urn:isbn
 source = "来源说明"             # 原件、译写方式等
-date = "1923"                  # 可选：原作出版年
+date = "2024-10"               # 建议：本版出版时间；自译稿写译稿完成年
+original_date = "2021"         # 可选：译作或重排本的原书出版年
 original_title = "..."         # 可选：译作的原书名
+edition = "第4版"              # 可选：版次，按原书写法
+series = "音频技术与录音艺术译丛"  # 可选：丛书名，按封面或版权页
+series_index = "1"             # 可选：丛书中的序号
+category = "Arts / Music"      # 建议：取自 docs/zlib-categories.tsv，写“大类”或“大类 / 小类”
+subjects = ["混音", "录音工程"]  # 可选：自由主题词
+description = "一到三句的内容简介"  # 建议：讲书的内容，不写制作说明
+cover = "cover.jpg"            # 建议：源目录根下的封面图（jpg/png）；sbp_from_epub 自动从原件提取，其他来源用 scripts/sbp_cover.py
 privacy = "public-domain"      # public-domain | personal：personal 的书不得公开发布
 extensions = { "x-mix-keypoint" = "原书用竖线标出的要点句" }   # 本书使用的 x- 扩展类名及含义
 
@@ -51,6 +59,8 @@ reason = "原书正文讨论“返回正文”按钮"
 ```
 
 `[conversion]` 由转换器写入（`dropped_class_kinds`、`unreviewed`、`input`、`input_sha256`），含义见 9.1 和 9.5。
+
+书目字段写进 EPUB 的 OPF：`category` 与 `subjects` 写成 `dc:subject`（`category` 在前），`description` 写成 `dc:description`，`series` 同时写成 EPUB 3 的 `belongs-to-collection` 和 Calibre 的 `calibre:series`，`edition` 写成 `schema:bookEdition`，`cover` 写成 `properties="cover-image"` 的清单项和 `<meta name="cover">`。书籍网站和 Calibre 按这些字段自动识别书目；缺少时它们会改用文件名或按 ISBN 联网抓取，结果不一定准确。HTML 首页显示封面、版次、丛书和简介。
 
 ## 3. 内容文档
 
@@ -254,6 +264,8 @@ basis = "原书 PDF 第 12 页篇名页"   # 对照来源
 | SBP-PKG-005 | 1 | warning | images/ 中有未被引用的文件 |
 | SBP-PKG-006 | 1 | warning | 源目录中有 spine 之外的内容文档 |
 | SBP-PKG-007 | 1 | error | corrections.toml 格式不符：每条修正需要 original、corrected、basis |
+| SBP-PKG-008 | 1 | warning | 书目元数据不全：缺少 publisher、date、identifier、description、category 或 cover |
+| SBP-PKG-009 | 1 | error | 书目元数据无效：cover 文件不存在或格式不符，category 不在 docs/zlib-categories.tsv 中 |
 | SBP-DOC-001 | 0 | error | XML 不良构 |
 | SBP-DOC-002 | 1 | error | 根元素、命名空间或 lang 不符合要求 |
 | SBP-DOC-003 | 1 | error | head 含有 meta、title 以外的元素 |
@@ -323,6 +335,7 @@ basis = "原书 PDF 第 12 页篇名页"   # 对照来源
 
 ## 12. 修订记录
 
+- v0.6.1（2026-11-29）：书目元数据。book.toml 增加 `edition`、`series`、`series_index`、`category`、`subjects`、`description`、`cover`、`original_date`；`date` 明确为本版出版时间；构建器写入 OPF 与 HTML 首页；新增 SBP-PKG-008、009（共 60 条）。
 - v0.6（2026-11-29）：根据 Selfmade 14 本书的转换结果修订。新增原样保留区（8.1，`sbp-verbatim`，`copyright-page` 全文）；新增列表规则（6.1，`sbp-labeled`）；`alt` 不得用占位文字和书眉，有图注时可以为空；新增结构修正记录（9.2 `kind = "structure"`）和原件不可变规则（9.5）；成对括号同宽，`code` 外的代码片段改为 `code`；内容模型与空 `class` 检查；新增 7 条规则（共 58 条）。
 - v0.5（2026-11-28）：根据 8 本书的试用结果修订。新增第 9 节（转换复核、修正记录、推断、来源遗留）；尾注改为 `endnotes` 文档内的 `ol > li`；`pagebreak` 只写印刷页码；`alt`/`title` 不得含制作信息；行间公式写 `display="block"`；词表增加 `practice`、`practices`、`learning-objectives`、`summary`、`sbp-keypoint`、`sbp-terms`、`sbp-signature`、`sbp-inferred` 与 `code` 的 `language-*`；中文规则跳过标了外文 `lang` 的片段；新增 10 条规则（共 51 条）。
 - v0.4（2026-11-28）：增加 `sbp-indent-1`～`3`；book.toml 增加 `date`、`original_title`、`privacy`、`extensions`；新增第 10 节；“↩”计入制作控件（SBP-CTL-001）。

@@ -9,6 +9,13 @@ title = "配器法教程（第三版·上下册）"
 extensions = { "x-adler-example-caption" = "谱例标题（“例2—1 ……:”），原书印在谱例图片之前", "x-adler-media" = "原书光盘音轨标记（CD-ROM、CD-n/TR.n），本书未附光盘", "x-adler-reading" = "各节末尾的“补充学习材料”作品清单", "x-adler-names" = "乐器或技法标题下的多语种名称行", "x-adler-roster" = "乐队编制清单中的一行", "x-adler-score-order" = "总谱中乐器的排列顺序清单", "x-adler-term-card" = "附录1 一件乐器的多语种名称卡", "x-adler-term-category" = "附录1 乐器组的多语种名称卡", "x-adler-annotation" = "参考书目条目后的作者评注", "x-adler-toc" = "原书印刷目录（页码为原书页码）", "x-adler-toc-1" = "原书目录中的部分或分册标题", "x-adler-toc-2" = "原书目录中的章标题", "x-adler-h5" = "原书第五级标题（SBP 标题最深为 h4），例如第十二章的单件打击乐器" }
 
 # ---- 文字修正 ----
+edition = "第三版"
+series = "北京现代音乐节音乐译著丛书"
+category = "Arts / Music"
+subjects = ["配器法", "管弦乐", "音乐教材"]
+description = "塞缪尔·阿德勒的配器法教材中译本，上下册合一。逐一讲解管弦乐队各乐器组的音域、音色与演奏技法，再讲配器、编配与总谱写作，附大量谱例。"
+cover = "cover.jpg"
+
 [[replace]]
 pattern = '例10--50'
 with = "例10—50"

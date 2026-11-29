@@ -6,6 +6,10 @@
 [book]
 privacy = "personal"
 extensions = { "x-mt-example-label" = "谱例编号行（例1-1）：原书位于谱例图之前，标示随后的谱例或谱例表", "x-mt-definition" = "概念定义段（“……叫做乐音”）：自制版按内容角色标出，原书排为普通段落", "x-mt-remark" = "补充说明：原书用小字号排印的括注段", "x-mt-figured" = "数字低音记号：上下叠排的数字（6 over 4 表示四六和弦）", "x-mt-figured-num" = "数字低音记号中的一个数字，按从上到下的顺序" }
+category = "Arts / Music"
+subjects = ["乐理", "音乐教材"]
+description = "赵小平编著的基本乐理教材，讲解音与音高、记谱法、节奏节拍、音程、和弦、调式调性和常用音乐术语，配有谱例。"
+cover = "cover.jpg"
 
 [options]
 split_br = true          # 题目与列举中的 br：≥3 短行转列表，否则每行一段

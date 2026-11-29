@@ -4,6 +4,12 @@
 [book]
 privacy = "personal"
 extensions = { "x-mix-audio" = "原书的音频示例框（外观区分）" }
+edition = "第4版"
+series = "音频技术与录音艺术译丛"
+category = "Arts / Digital Music"
+subjects = ["混音", "录音工程", "音乐制作"]
+description = "罗伊·伊扎吉的混音教程中译本，从混音的概念、监听与工作流程讲起，再逐一讲解声像、均衡、动态处理、混响、延时等工具和完整混音实践。"
+cover = "cover.jpg"
 
 [options]
 split_br = true

@@ -10,6 +10,11 @@ title = "开始写吧！科幻、奇幻、惊悚小说创作"
 privacy = "personal"
 source = "本工程自制 EPUB（由中国人民大学出版社 2016 年版扫描件制作），个人副本；经 SBP 流水线转换"
 extensions = { "x-sw-bio" = "每篇文章开头的作者简介段" }
+series = "创意写作书系"
+category = "Reference / Writing"
+subjects = ["创意写作", "类型小说"]
+description = "劳丽·拉姆森编的创作指南，收集科幻、奇幻、惊悚作家谈写作的文章，内容包括构思、人物、世界观、情节节奏和写作习惯，并附写作练习。"
+cover = "cover.jpg"
 
 [[lint_allow]]
 rule = "SBP-ZH-005"

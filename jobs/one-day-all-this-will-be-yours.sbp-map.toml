@@ -15,6 +15,11 @@ source = "出版社 EPUB（Solaris，2021），个人副本；经 SBP 流水线�
 privacy = "personal"
 
 # ---- 版权页：空段落只是行间留白 ----
+category = "Science Fiction / Time Travel"
+subjects = ["Novella", "Time travel"]
+description = "A novella by Adrian Tchaikovsky. After the Causality War has wrecked history, a lone veteran keeps watch at the end of time and deals with every time traveller who finds his perfect day."
+cover = "cover.jpg"
+
 [[rule]]
 tag = "p"
 only_child = "br"

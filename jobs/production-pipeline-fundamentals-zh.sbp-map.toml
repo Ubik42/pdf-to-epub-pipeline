@@ -155,3 +155,12 @@ note = "版权页保留英文原文"
 [review]
 drop_ok = ["figure.logo top10", "h1.*", "h3.center bd blue", "header.bot3", "ol.decimal", "ul.disc",
            "p.edby left2 font1-5 top4", "p.fni", "p.paraindent1", "p.right", "p.t", "p.t1", "ul.index-list index-entry"]
+
+[book]
+
+date = "2026"
+original_date = "2014"
+category = "Computers / Computer Graphics & Design"
+subjects = ["制作管线", "影视特效", "游戏开发"]
+description = "电影与游戏制作管线的入门读本，由多位业内作者分章撰写，讲解管线的组成、资产与数据管理、部门协作、工具开发和项目规划。个人学习中译稿。"
+cover = "cover.jpg"

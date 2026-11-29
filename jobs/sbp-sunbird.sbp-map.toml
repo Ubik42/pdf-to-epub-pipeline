@@ -2,6 +2,10 @@
 
 [book]
 privacy = "personal"
+category = "Fiction / Contemporary Fiction"
+subjects = ["长篇小说", "留学", "青春"]
+description = "郁秀的长篇小说，写中国留学生在美国的学业、生活与感情。"
+cover = "cover.jpg"
 
 [[rule]]
 tag = "p"

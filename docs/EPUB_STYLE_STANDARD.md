@@ -15,7 +15,7 @@ EPUB 从 SBP 源构建，内容结构只在 SBP 源中修改：
 `python scripts/sbp_build.py work/<id>/source --format epub --check`。构建器生成：
 
 - EPUB 3.3 包：`mimetype`（不压缩，第一个条目）、`META-INF/container.xml`、`OEBPS/content.opf`、`OEBPS/nav.xhtml`、`OEBPS/css/book.css`、内容文档和 `OEBPS/images/`。
-- OPF：书名、语言、作者及 MARC 角色、出版者、年份、来源、`dcterms:modified`、无障碍元数据；含 MathML 的文档声明 `mathml` 属性。
+- OPF：书名、语言、作者及 MARC 角色、出版者、出版时间、ISBN、来源、分类与主题、简介、丛书、版次、封面（字段见 SBP_SPEC 第 2 节）、`dcterms:modified`、无障碍元数据；含 MathML 的文档声明 `mathml` 属性。
 - 导航：每个文档一级、`h2` 二级，章号显示在标题前；有页码锚点时生成 page-list；landmarks 指向第一个正文文档。导航中的每个链接都指向存在的文档或锚点。
 - 样式：`epub-base.css` + `sbp.css`（`epub|type` 命名空间选择器）+ 本书补充样式。
 

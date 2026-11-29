@@ -50,6 +50,9 @@ section[epub\:type~="index"] li{break-inside:avoid}
 [epub\:type~="subtitle"]{font-family:var(--sans);font-size:1.05em;margin:.2em 0}
 .home-titlepage{text-align:center;margin-bottom:2rem}
 .home-titlepage figure img{max-height:60vh;width:auto}
+.home-cover{margin:0 0 1.5rem}
+.home-cover img{display:block;max-height:46vh;max-width:min(320px,70%);width:auto;height:auto;border-radius:4px;box-shadow:0 2px 10px rgb(0 0 0 / .18)}
+.home-description{margin:1.2em 0;line-height:1.8}
 
 /* 保留原文的文档 */
 .sbp-original p{text-align:left;font-family:var(--sans);font-size:.9rem}

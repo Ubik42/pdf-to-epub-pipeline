@@ -31,6 +31,8 @@ RULES = {
     'SBP-PKG-005': (1, 'warning', 'images/ 中有未被引用的文件'),
     'SBP-PKG-006': (1, 'warning', '源目录中有 spine 之外的内容文档'),
     'SBP-PKG-007': (1, 'error', 'corrections.toml 格式不符：每条修正需要 original、corrected、basis'),
+    'SBP-PKG-008': (1, 'warning', '书目元数据不全：缺少 publisher、date、identifier、description、category 或 cover'),
+    'SBP-PKG-009': (1, 'error', '书目元数据无效：cover 文件不存在或格式不符，category 不在 docs/zlib-categories.tsv 中'),
     'SBP-DOC-001': (0, 'error', 'XML 不良构'),
     'SBP-DOC-002': (1, 'error', '根元素、命名空间或 lang 不符合要求'),
     'SBP-DOC-003': (1, 'error', 'head 含有 meta、title 以外的元素'),
@@ -189,6 +191,7 @@ class Linter:
                 self.add('SBP-PKG-001', 'book.toml', detail=f'缺少 book.{key}')
         if not meta.get('sbp', {}).get('version'):
             self.add('SBP-PKG-001', 'book.toml', detail='缺少 sbp.version')
+        self.check_bibliographic(book)
         spine = book.get('spine', [])
         docs = {}
         for name in spine:
@@ -253,6 +256,23 @@ class Linter:
                 if p.is_file() and p.resolve() not in self.used_images:
                     self.add('SBP-PKG-005', p.relative_to(self.src).as_posix())
         return self.findings
+
+    def check_bibliographic(self, book):
+        missing = [k for k in ('publisher', 'date', 'identifier', 'description', 'category', 'cover') if not book.get(k)]
+        if missing:
+            self.add('SBP-PKG-008', 'book.toml', detail='缺少 ' + '、'.join(missing))
+        cover = book.get('cover')
+        if cover and (not (self.src / cover).is_file() or Path(cover).suffix.lower() not in ('.jpg', '.jpeg', '.png')):
+            self.add('SBP-PKG-009', 'book.toml', detail=f'cover = {cover}')
+        cat = book.get('category')
+        if cat:
+            tsv = Path(__file__).resolve().parents[1] / 'docs' / 'zlib-categories.tsv'
+            names = set()
+            for line in tsv.read_text(encoding='utf-8').splitlines()[1:]:
+                _, top, sub = line.split('	')
+                names.add(f'{top} / {sub}' if sub else top)
+            if cat not in names:
+                self.add('SBP-PKG-009', 'book.toml', detail=f'category = {cat}')
 
     # ---------- document ----------
     def check_doc(self, name, tree):

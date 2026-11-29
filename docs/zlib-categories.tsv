@@ -1,0 +1,842 @@
+id	top	sub
+1	Arts	
+40	Arts	Architecture
+49	Arts	Business of Art
+852	Arts	Calligraphy
+51	Arts	Conservation, Restoration & Care
+46	Arts	Contemporary Art
+754	Arts	Dance
+179	Arts	Digital Music
+47	Arts	Fashion, Decorative Arts & Design
+44	Arts	Film
+41	Arts	Graphic Arts
+50	Arts	History & Criticism
+53	Arts	Museums & Collections
+42	Arts	Music
+56	Arts	Painting
+48	Arts	Performing Arts
+43	Arts	Photography
+45	Arts	Sculpture
+853	Arts	Sheet music
+54	Arts	Study & Teaching
+52	Arts	Techniques
+2	Astronomy	
+855	Astronomy	Astrobiology
+856	Astronomy	Astronautics
+57	Astronomy	Astronomers & Astrophysicists - Biography
+58	Astronomy	Astronomical Star Guides
+62	Astronomy	Astrophysics & Space Science
+60	Astronomy	Cosmology
+63	Astronomy	Galaxies - Astronomical Studies & Observations
+61	Astronomy	History of Astronomy
+64	Astronomy	Outer Space - Observation & Exploration
+65	Astronomy	Stars - Astronomical Studies & Observations
+66	Astronomy	The Solar System - Astronomical Studies & Observations
+67	Astronomy	The Universe - Astonomical Studies & Observations
+3	Biography & Autobiography	
+68	Biography & Autobiography	Artists, Architects & Photographers
+70	Biography & Autobiography	Business & Finance
+72	Biography & Autobiography	Education Biography
+73	Biography & Autobiography	Entertainment Biography
+74	Biography & Autobiography	Essays, Journals & Letters
+75	Biography & Autobiography	Film, Television & Music
+76	Biography & Autobiography	General & Miscellaneous Biography
+77	Biography & Autobiography	Historical
+78	Biography & Autobiography	Holocaust
+79	Biography & Autobiography	Literary Biography
+80	Biography & Autobiography	Medical, Legal & Social Sciences
+857	Biography & Autobiography	Memoir
+81	Biography & Autobiography	Novelists, Poets & Playwrights
+82	Biography & Autobiography	Peoples & Cultures - Biography
+83	Biography & Autobiography	Political
+84	Biography & Autobiography	Reference
+85	Biography & Autobiography	Religious
+86	Biography & Autobiography	Science, Mathematics & Technology
+87	Biography & Autobiography	Social & Health Issues
+88	Biography & Autobiography	Sports & Adventure Biography
+89	Biography & Autobiography	Theatre & Performance Art
+90	Biography & Autobiography	Tragic Life Stories
+91	Biography & Autobiography	True Crime
+92	Biography & Autobiography	War & Espionage
+4	Biology and other natural sciences	
+863	Biology and other natural sciences	Anatomy
+862	Biology and other natural sciences	Bioinformatics
+94	Biology and other natural sciences	Biology
+97	Biology and other natural sciences	Biophysics
+98	Biology and other natural sciences	Biostatistics
+99	Biology and other natural sciences	Biotechnology
+109	Biology and other natural sciences	Cytology
+100	Biology and other natural sciences	Ecology
+858	Biology and other natural sciences	Evolution
+101	Biology and other natural sciences	Genetics
+110	Biology and other natural sciences	History of Biology
+741	Biology and other natural sciences	Human Biology
+864	Biology and other natural sciences	Marine: Aquaculture and biology
+102	Biology and other natural sciences	Microbiology
+103	Biology and other natural sciences	Molecular
+860	Biology and other natural sciences	Mycology
+108	Biology and other natural sciences	Paleontology
+865	Biology and other natural sciences	Pathology
+104	Biology and other natural sciences	Plants: Agriculture and Forestry
+105	Biology and other natural sciences	Plants: Botany
+106	Biology and other natural sciences	Virology
+107	Biology and other natural sciences	Zoology
+5	Business & Economics	
+111	Business & Economics	Accounting
+112	Business & Economics	E-Commerce
+121	Business & Economics	Econometrics
+867	Business & Economics	Economic Theory
+819	Business & Economics	Economics
+866	Business & Economics	History of Economics
+773	Business & Economics	Human Resources
+757	Business & Economics	Industries
+122	Business & Economics	Investing
+774	Business & Economics	Job Hunting & Careers
+116	Business & Economics	Logistics
+113	Business & Economics	Management & Leadership
+123	Business & Economics	Markets
+124	Business & Economics	Mathematical Economics
+756	Business & Economics	Others
+118	Business & Economics	Personal Finance
+125	Business & Economics	Popular
+119	Business & Economics	Professional Finance
+115	Business & Economics	Project Management
+758	Business & Economics	Real Estate
+117	Business & Economics	Responsibility and Business Ethics
+114	Business & Economics	Sales & Marketing
+120	Business & Economics	Small Business
+820	Business & Economics	Trading
+6	Chemistry	
+126	Chemistry	Analytical Chemistry
+133	Chemistry	Biochemistry
+135	Chemistry	Chemistry - General & Miscellaneous
+130	Chemistry	History of Chemistry
+127	Chemistry	Inorganic Chemistry
+131	Chemistry	Microchemistry
+128	Chemistry	Organic Chemistry
+129	Chemistry	Physical Chemistry
+132	Chemistry	Technical & Industrial Chemistry
+7	Children's Books	
+136	Children's Books	Activities, Crafts & Games
+137	Children's Books	Animals
+138	Children's Books	Arts, Music & Photography
+139	Children's Books	Cars, Trains & Things That Go
+140	Children's Books	Comics & Graphic Novels
+141	Children's Books	Computers & Technology
+142	Children's Books	Early Learning
+143	Children's Books	Education & Reference
+144	Children's Books	Fairy Tales, Folk Tales & Myths
+145	Children's Books	Geography & Cultures
+146	Children's Books	Growing Up & Facts of Life
+147	Children's Books	History
+148	Children's Books	Holidays & Celebrations
+149	Children's Books	Humour
+150	Children's Books	Literature & Fiction
+151	Children's Books	Mysteries & Detective Stories
+718	Children's Books	Others
+868	Children's Books	Picture Books
+152	Children's Books	Religions
+153	Children's Books	Science Fiction & Fantasy
+154	Children's Books	Science, Nature & How It Works
+155	Children's Books	Sports & Outdoors
+8	Comics & Graphic Novels	
+156	Comics & Graphic Novels	Alternative & Underground Comics
+157	Comics & Graphic Novels	Anime & Manga
+158	Comics & Graphic Novels	Cartooning
+159	Comics & Graphic Novels	Children's
+160	Comics & Graphic Novels	Comic Books - History & Criticism
+161	Comics & Graphic Novels	Comics & Graphic Novels - General & Miscellaneous
+163	Comics & Graphic Novels	DC Comics & Graphic Novels
+164	Comics & Graphic Novels	Marvel Comics & Graphic Novels
+165	Comics & Graphic Novels	Mystery & Thriller Comics & Graphic Novels
+762	Comics & Graphic Novels	Others
+166	Comics & Graphic Novels	Science Fiction, Fantasy & Horror Comics & Graphic Novels
+167	Comics & Graphic Novels	Superhero Comics & Graphic Novels
+10	Computers	
+168	Computers	Algorithms and Data Structures
+760	Computers	Applications & Software
+169	Computers	Artificial Intelligence (AI)
+870	Computers	Cloud Computing
+170	Computers	Computer Business & Culture
+171	Computers	Computer Certification & Training
+172	Computers	Computer Graphics & Design
+173	Computers	Computer Science
+174	Computers	Computers - General & Miscellaneous
+175	Computers	Cryptography
+176	Computers	Cybernetics
+869	Computers	Data Science
+177	Computers	Databases
+180	Computers	Digital Photography
+181	Computers	Digital Video
+182	Computers	Enterprise Computing Systems
+183	Computers	Hardware
+184	Computers	Home Computer User & Beginner
+871	Computers	Human Computer Interaction / Interface (HCI)
+185	Computers	Information Systems
+187	Computers	Internet & World Wide Web
+188	Computers	Lectures, monographs
+189	Computers	Mac OS
+190	Computers	Media
+191	Computers	Microsoft Windows
+192	Computers	Networking
+193	Computers	New to Computing
+194	Computers	Operating Systems
+195	Computers	Organization and Data Processing
+775	Computers	Other
+196	Computers	PC & Video Games
+197	Computers	Professionals
+198	Computers	Programming
+199	Computers	Security
+200	Computers	UNIX & Linux
+186	Computers	Web Development
+311	Cookbooks, Food & Wine	
+875	Cookbooks, Food & Wine	African
+874	Cookbooks, Food & Wine	American
+844	Cookbooks, Food & Wine	Asian
+838	Cookbooks, Food & Wine	Baking & Desserts
+839	Cookbooks, Food & Wine	Barbecue & Grilling
+846	Cookbooks, Food & Wine	Beginner's cookbook
+843	Cookbooks, Food & Wine	French
+872	Cookbooks, Food & Wine	Indian & South Asia
+845	Cookbooks, Food & Wine	International
+842	Cookbooks, Food & Wine	Italian
+873	Cookbooks, Food & Wine	Middle Eastern
+847	Cookbooks, Food & Wine	Quick & Easy Meals
+848	Cookbooks, Food & Wine	Special Diet
+840	Cookbooks, Food & Wine	Vegetarian & Vegan
+841	Cookbooks, Food & Wine	Wine & Beverages
+11	Crime, Thrillers & Mystery	
+201	Crime, Thrillers & Mystery	Action & Adventure
+202	Crime, Thrillers & Mystery	Anthologies
+204	Crime, Thrillers & Mystery	Cozy Mysteries & Amateur Sleuths
+205	Crime, Thrillers & Mystery	Detective & Crime Fiction
+206	Crime, Thrillers & Mystery	Historical
+207	Crime, Thrillers & Mystery	Legal
+208	Crime, Thrillers & Mystery	Medical
+209	Crime, Thrillers & Mystery	Military Thrillers
+211	Crime, Thrillers & Mystery	Other Mystery Categories
+212	Crime, Thrillers & Mystery	Other Thrillers Categories
+213	Crime, Thrillers & Mystery	Police Stories
+214	Crime, Thrillers & Mystery	Political
+215	Crime, Thrillers & Mystery	Psychological
+216	Crime, Thrillers & Mystery	Series
+218	Crime, Thrillers & Mystery	Short Stories
+219	Crime, Thrillers & Mystery	Spy Stories
+220	Crime, Thrillers & Mystery	Technothrillers
+221	Crime, Thrillers & Mystery	Thrillers
+818	Crime, Thrillers & Mystery	True Crime
+877	Crime, Thrillers & Mystery	Young Adult
+722	Earth Sciences	
+288	Earth Sciences	Cartography
+743	Earth Sciences	Earth History
+744	Earth Sciences	Geochemistry
+287	Earth Sciences	Geodesy
+15	Earth Sciences	Geography
+16	Earth Sciences	Geology
+491	Earth Sciences	Geophysics
+291	Earth Sciences	Hydrogeology
+290	Earth Sciences	Meteorology, Climatology
+134	Earth Sciences	Mineralogy
+292	Earth Sciences	Mining
+745	Earth Sciences	Oceanography
+746	Earth Sciences	Palaeontology
+747	Earth Sciences	Reference
+748	Earth Sciences	Rivers & Lakes
+749	Earth Sciences	The Environment
+750	Earth Sciences	Volcanoes, Earthquakes & Tectonics
+12	Education Studies & Teaching	
+223	Education Studies & Teaching	Academic Administration
+224	Education Studies & Teaching	Adult & Continuing Education
+225	Education Studies & Teaching	Bilingual & Multicultural Education
+878	Education Studies & Teaching	Digital Learning
+226	Education Studies & Teaching	Education - General & Miscellaneous
+228	Education Studies & Teaching	Education Management & Organisation
+229	Education Studies & Teaching	Educational Guidance & Counseling
+231	Education Studies & Teaching	Educational Theory, Research & History
+232	Education Studies & Teaching	Elementary
+233	Education Studies & Teaching	Higher & Further Education
+234	Education Studies & Teaching	History of Education
+235	Education Studies & Teaching	Homeschooling
+236	Education Studies & Teaching	Individual Colleges & Universities
+237	Education Studies & Teaching	International Conferences and Symposiums
+879	Education Studies & Teaching	Learning Experience Design
+239	Education Studies & Teaching	Philosophy of Education
+238	Education Studies & Teaching	Pre-school & Early Learning
+240	Education Studies & Teaching	School Education & Teaching
+241	Education Studies & Teaching	Special Education
+242	Education Studies & Teaching	Studying & Test Preparation
+244	Education Studies & Teaching	Teaching & Teacher Training
+243	Education Studies & Teaching	Teaching - Reading & Language
+245	Education Studies & Teaching	Theses abstracts
+721	Education Studies & Teaching	Vocational
+13	Engineering	
+246	Engineering	Aerospace Engineering
+880	Engineering	Agricultural & Food Sciences
+723	Engineering	Automotive
+724	Engineering	Bioengineering
+247	Engineering	Chemical Engineering
+248	Engineering	Civil & Structural Engineering
+249	Engineering	Computer Technology
+250	Engineering	Construction & Building Trades
+251	Engineering	Electrical & Electronic Engineering
+252	Engineering	Energy & Power Resources
+253	Engineering	Engineering - General & Miscellaneous
+254	Engineering	Engineering Technology
+725	Engineering	Environmental
+255	Engineering	Hydraulic Engineering
+256	Engineering	Industrial Engineering & Materials Science
+257	Engineering	Mechanical Engineering & Dynamics
+258	Engineering	Robotics & Artificial Intelligence
+259	Engineering	Social & Cultural Aspects of Technology
+260	Engineering	Telecommunications
+712	Erotica	
+713	Erotica	Arts & Photography
+714	Erotica	Comics & Manga
+881	Erotica	Fetishes
+715	Erotica	Fiction
+810	Erotica	LGBTQIA+
+524	Erotica	Love, Erotic
+716	Erotica	Others
+794	Fantasy	
+834	Fantasy	Dark Fantasy
+835	Fantasy	Fairy Tales
+830	Fantasy	High Fantasy
+882	Fantasy	Historical Fantasy
+831	Fantasy	Low Fantasy
+832	Fantasy	Magical Realism
+576	Fantasy	Other Fantasy Fiction Categories
+578	Fantasy	Role-Playing Game Fiction
+836	Fantasy	Superhero Fiction
+833	Fantasy	Sword And Sorcery
+837	Fantasy	Urban Fantasy
+14	Fiction	
+261	Fiction	Adventure Stories & Action
+262	Fiction	American Fiction
+263	Fiction	Anthologies
+265	Fiction	Classics
+266	Fiction	Contemporary Fiction
+768	Fiction	Drama
+769	Fiction	Essays
+269	Fiction	Family Sagas
+270	Fiction	Historical
+271	Fiction	Horror
+272	Fiction	Humour
+273	Fiction	Literary Fiction
+274	Fiction	Metaphysical & Visionary
+275	Fiction	Myths & Folklore
+276	Fiction	Nautical & Maritime Fiction
+883	Fiction	Novel
+770	Fiction	Others
+277	Fiction	Peoples & Cultures - Fiction
+278	Fiction	Psychological
+279	Fiction	Religious & Inspirational
+281	Fiction	Short Stories
+283	Fiction	War & Military Fiction
+284	Fiction	Westerns
+285	Fiction	Women's Fiction
+286	Fiction	World Fiction
+812	Fiction	Young Adult
+17	History	
+299	History	African History
+886	History	American History
+294	History	American Studies
+298	History	Ancient History
+295	History	Archaeology
+300	History	Asian History
+301	History	Australian & Oceanian History
+302	History	Canadian History
+807	History	Chinese History
+887	History	Christian History
+303	History	European History
+884	History	Historiography
+806	History	Indian History
+809	History	Islamic History
+304	History	Latin American History
+808	History	Middle Ages
+305	History	Middle Eastern History
+297	History	Military History
+885	History	Modern History
+888	History	Religious History
+306	History	Russian & Soviet History
+307	History	World History
+18	Housekeeping & Leisure	
+755	Housekeeping & Leisure	Activity & Game Books
+310	Housekeeping & Leisure	Antiques & Collectables
+55	Housekeeping & Leisure	Drawing
+312	Housekeeping & Leisure	Fashion, Jewelry
+319	Housekeeping & Leisure	Floral & Nature Crafts
+313	Housekeeping & Leisure	Games: Board Games
+308	Housekeeping & Leisure	Gardening
+321	Housekeeping & Leisure	Glass & Metal Work
+315	Housekeeping & Leisure	Handicraft
+316	Housekeeping & Leisure	Handicraft: Cutting and Sewing
+322	Housekeeping & Leisure	Interior Design & Decoration
+318	Housekeeping & Leisure	Modelmaking
+761	Housekeeping & Leisure	Others
+317	Housekeeping & Leisure	Papercrafts
+766	Housekeeping & Leisure	Role-Playing & Fantasy Games
+320	Housekeeping & Leisure	Woodworking & Carving
+20	Jurisprudence & Law	
+889	Jurisprudence & Law	Administrative Law
+349	Jurisprudence & Law	Business, Commercial & Financial Law
+350	Jurisprudence & Law	Civil Rights Law
+351	Jurisprudence & Law	Constitutional Law
+352	Jurisprudence & Law	Courts & Trial Practice
+353	Jurisprudence & Law	Criminal Law & Procedure
+355	Jurisprudence & Law	Criminology, Forensic Science
+356	Jurisprudence & Law	Criminology: Court. Examination
+357	Jurisprudence & Law	Environmental Law
+358	Jurisprudence & Law	Family Law
+359	Jurisprudence & Law	Foreign & International Law
+360	Jurisprudence & Law	General & Miscellaneous Law
+776	Jurisprudence & Law	Intellectual Property
+361	Jurisprudence & Law	Labor Law
+890	Jurisprudence & Law	Law of Evidence
+362	Jurisprudence & Law	Legal Reference
+363	Jurisprudence & Law	Legal Theory & Philosophy
+777	Jurisprudence & Law	Medical Law
+364	Jurisprudence & Law	Real Estate & Property Law
+365	Jurisprudence & Law	Religious Law
+366	Jurisprudence & Law	Tort & Liability Law
+21	Languages	
+896	Languages	African Languages Reference
+891	Languages	Arabic And Hebrew Language Reference
+367	Languages	Arabic Language Reference
+894	Languages	Artificial Languages Reference
+368	Languages	Chinese Language Reference
+369	Languages	Comparative Studies
+370	Languages	Dictionaries
+377	Languages	English as a Foreign Language & Reference
+382	Languages	Extinct languages reference
+892	Languages	Finno-Ugric Group Languages Reference
+372	Languages	French Language Reference
+373	Languages	General & Miscellaneous Languages - Reference
+378	Languages	German Language Reference
+385	Languages	Germanic Languages Reference
+374	Languages	Grammar, dictionaries & phrasebooks
+799	Languages	Hindi Language Reference
+379	Languages	Indo-Iranian Languages reference
+893	Languages	Isolated Languages Reference
+380	Languages	Italian Language Reference
+381	Languages	Japanese Language Reference
+795	Languages	Korean Language Reference
+375	Languages	Polyglot Dictionaries
+798	Languages	Portuguese Language Reference
+376	Languages	Rhetoric
+801	Languages	Romance Languages Reference
+384	Languages	Russian Language Reference
+386	Languages	Slavic Languages Reference
+796	Languages	Southeast Asia languages reference
+383	Languages	Spanish Language Reference
+800	Languages	Traditional Chinese Language Ref.
+895	Languages	Translation Studies
+797	Languages	Turkish Language Reference
+22	Linguistics	
+898	Linguistics	Applied Linguistics
+389	Linguistics	Historical & Comparative Linguistics
+387	Linguistics	Linguistics
+897	Linguistics	Morphology
+900	Linguistics	Phonetics and Phonology
+899	Linguistics	Psycholinguistics
+390	Linguistics	Semiotics
+388	Linguistics	Sociolinguistics
+391	Linguistics	Stylistics
+23	Mathematics	
+392	Mathematics	Algebra
+393	Mathematics	Analysis
+394	Mathematics	Applied Mathematics
+395	Mathematics	Automatic Control Theory
+396	Mathematics	Combinatorics
+397	Mathematics	Computational Mathematics
+398	Mathematics	Computer Algebra
+399	Mathematics	Continued fractions
+400	Mathematics	Differential Equations
+401	Mathematics	Discrete Mathematics
+402	Mathematics	Dynamical Systems
+403	Mathematics	Elementary
+404	Mathematics	Functional Analysis
+405	Mathematics	Fuzzy Logic and Applications
+406	Mathematics	Game Theory
+407	Mathematics	Geometry and Topology
+408	Mathematics	Graph Theory
+901	Mathematics	History of Mathematics
+409	Mathematics	Lectures
+410	Mathematics	Logic
+730	Mathematics	Mathematical Foundations
+411	Mathematics	Mathematical Physics
+412	Mathematics	Mathematical Statistics
+731	Mathematics	Mathematical Theory
+413	Mathematics	Number Theory
+414	Mathematics	Numerical Analysis
+415	Mathematics	Operator Theory
+416	Mathematics	Optimal control
+417	Mathematics	Optimization. Operations Research
+732	Mathematics	Others
+418	Mathematics	Probability
+419	Mathematics	Puzzle
+420	Mathematics	Symmetry and group
+421	Mathematics	The complex variable
+422	Mathematics	Wavelets and signal processing
+24	Medicine	
+423	Medicine	Anatomy and physiology
+424	Medicine	Anesthesiology and Intensive Care
+425	Medicine	Cardiology
+426	Medicine	Chinese Medicine
+427	Medicine	Clinical Medicine
+428	Medicine	Dentistry, Orthodontics
+429	Medicine	Dermatology
+430	Medicine	Diabetes
+431	Medicine	Diseases
+904	Medicine	Emergency Medicine
+433	Medicine	Endocrinology
+434	Medicine	ENT
+435	Medicine	Epidemiology
+436	Medicine	Feng Shui
+909	Medicine	First Aid
+910	Medicine	Forensic Medicine
+437	Medicine	Health-Related Professions
+438	Medicine	Histology
+911	Medicine	History of Medicine
+439	Medicine	Homeopathy
+440	Medicine	Immunology
+441	Medicine	Infectious diseases
+432	Medicine	Internal Medicine
+442	Medicine	Medicine & Nursing Reference
+443	Medicine	Medicine & Nursing Test Prep
+444	Medicine	Molecular Medicine
+445	Medicine	Natural Medicine
+906	Medicine	Nephrology
+446	Medicine	Neurology
+742	Medicine	Neuroscience
+447	Medicine	Nursing
+905	Medicine	Obstetrics & Gynecology
+448	Medicine	Oncology
+449	Medicine	Ophthalmology
+729	Medicine	Others
+902	Medicine	Pathology
+450	Medicine	Pediatrics
+451	Medicine	Pharmacology
+452	Medicine	Popular scientific literature
+814	Medicine	Psychiatry
+907	Medicine	Public Health & Medical Informatics
+813	Medicine	Radiology
+908	Medicine	Rehabilitation
+453	Medicine	Surgery, Orthopedics
+454	Medicine	Therapy, Psychotherapy
+455	Medicine	Trial
+903	Medicine	Urology
+456	Medicine	Veterinary Medicine
+457	Medicine	Yoga, Ayurveda
+25	Nature, Animals & Pets	
+309	Nature, Animals & Pets	Animal Care & Pets
+458	Nature, Animals & Pets	Animals
+459	Nature, Animals & Pets	Birds
+460	Nature, Animals & Pets	Cats
+461	Nature, Animals & Pets	Dinosaurs
+462	Nature, Animals & Pets	Dogs
+463	Nature, Animals & Pets	Exotic & Other Pets
+464	Nature, Animals & Pets	Field Guides
+465	Nature, Animals & Pets	Fossils
+466	Nature, Animals & Pets	Home Aquarium
+467	Nature, Animals & Pets	Horses
+468	Nature, Animals & Pets	Insects & Arachnids
+469	Nature, Animals & Pets	Mammals
+470	Nature, Animals & Pets	Marine & Aquatic Life
+471	Nature, Animals & Pets	Natural Disasters
+472	Nature, Animals & Pets	Natural History
+473	Nature, Animals & Pets	Natural Terrain
+474	Nature, Animals & Pets	Nature - Other
+475	Nature, Animals & Pets	Pet Birds
+476	Nature, Animals & Pets	Pet Fish
+477	Nature, Animals & Pets	Pet Memoirs
+478	Nature, Animals & Pets	Pet Mice, Rabbits, Hamsters, Etc.
+479	Nature, Animals & Pets	Pet Pigs
+480	Nature, Animals & Pets	Pet Reptiles & Amphibians
+481	Nature, Animals & Pets	Pets - General & Miscellaneous
+482	Nature, Animals & Pets	Plants & Fungi
+483	Nature, Animals & Pets	Stargazing - Amateur's Manuals
+484	Nature, Animals & Pets	Weather
+26	Others	
+912	Others	Comedy
+27	Physics	
+733	Physics	Atomic & Molecular
+734	Physics	Chaos & Dynamic Systems
+487	Physics	Crystal Physics
+488	Physics	Electricity and Magnetism
+489	Physics	Electrodynamics
+490	Physics	General Courses
+913	Physics	History of Physics
+500	Physics	Light, Optics & Laser
+492	Physics	Mechanics
+493	Physics	Mechanics: Fluid Mechanics
+494	Physics	Mechanics: Mechanics of deformable bodies
+495	Physics	Mechanics: Nonlinear dynamics and chaos
+496	Physics	Mechanics: Oscillations and Waves
+497	Physics	Mechanics: Strength of Materials
+498	Physics	Mechanics: Theory of Elasticity
+736	Physics	Nuclear
+499	Physics	Optics
+735	Physics	Others
+501	Physics	Physics of the Atmosphere
+502	Physics	Plasma Physics
+503	Physics	Quantum Mechanics
+504	Physics	Quantum Physics
+737	Physics	Relativity
+505	Physics	Solid State Physics
+506	Physics	Spectroscopy
+738	Physics	States of Matter
+739	Physics	Theoretical Physics
+507	Physics	Theory of Relativity and Gravitation
+821	Physics	Thermodynamics
+28	Poetry	
+914	Poetry	African poetry
+508	Poetry	American Poetry
+509	Poetry	Ancient & Classical Poetry
+510	Poetry	Arabic & Middle Eastern Poetry
+511	Poetry	Asian Poetry
+512	Poetry	Australian, New Zealand, & Pacific Island Poetry
+513	Poetry	Canadian Poetry
+514	Poetry	English, Irish, & Scottish Poetry
+515	Poetry	European Poetry
+516	Poetry	General & Miscellaneous Poetry
+915	Poetry	Indian poetry
+517	Poetry	Inspirational & Religious Poetry
+518	Poetry	Latin American & Caribbean Poetry
+916	Poetry	Poetics
+519	Poetry	Poetry Anthologies
+520	Poetry	Russian Poetry
+29	Psychology	
+521	Psychology	Clinical Psychology
+778	Psychology	Cognitive Psychology
+779	Psychology	Developmental Psychology
+780	Psychology	Neuropsychology
+526	Psychology	Pedagogy
+917	Psychology	Psychoanalysis
+527	Psychology	Psychological Disorders
+528	Psychology	Psychology - Theory, History & Research
+918	Psychology	Psychology of Crime and Justice
+781	Psychology	Psychopathy
+782	Psychology	Psychotherapy
+816	Psychology	Social Psychology
+30	Reference	
+530	Reference	Almanacs & Yearbooks
+531	Reference	Atlases & Maps
+532	Reference	Consumer Guides
+534	Reference	Encyclopaedias
+535	Reference	Genealogy & Family History
+536	Reference	Library & Information Science
+537	Reference	Other Reference By Subject
+538	Reference	School Guides & Test Preparation
+533	Reference	Thesauri
+539	Reference	Writing
+31	Religion & Spirituality	
+923	Religion & Spirituality	Astrology
+815	Religion & Spirituality	Atheism & Agnosticism
+540	Religion & Spirituality	Bible
+541	Religion & Spirituality	Buddhism
+542	Religion & Spirituality	Christianity
+543	Religion & Spirituality	Esoteric, Occult, & Divination
+544	Religion & Spirituality	Hinduism
+545	Religion & Spirituality	Islam
+924	Religion & Spirituality	Jainism
+546	Religion & Spirituality	Judaism
+547	Religion & Spirituality	Kabbalah
+549	Religion & Spirituality	Other Religions
+550	Religion & Spirituality	Religious Conflict
+551	Religion & Spirituality	Religious Studies
+552	Religion & Spirituality	Sacred Texts
+920	Religion & Spirituality	Sikhism
+553	Religion & Spirituality	Spirituality
+817	Religion & Spirituality	Taoism & Confucianism
+922	Religion & Spirituality	Theology
+753	Religion & Spirituality	Theosophy & New Age
+921	Religion & Spirituality	Wicca
+32	Romance	
+927	Romance	Christmas Romance
+554	Romance	Collections & Anthologies
+555	Romance	Contemporary Romance
+802	Romance	Dark Romance
+805	Romance	Erotic Romance
+557	Romance	Fantasy
+558	Romance	Gothic Romance
+559	Romance	Historical Romance
+560	Romance	Interracial
+803	Romance	LGBTQ+ Romance
+561	Romance	Military Romance
+926	Romance	New Adult
+562	Romance	Other Romance Categories
+563	Romance	Paranormal Romance
+564	Romance	Religious Romance
+565	Romance	Romantic Comedy
+566	Romance	Romantic Westerns
+567	Romance	Science Fiction Romance
+940	Romance	Sport Romance
+568	Romance	Time Travel Romance
+804	Romance	Young Adult Romance
+33	Science (General)	
+928	Science (General)	History of Science
+569	Science (General)	International Conferences and Symposiums
+740	Science (General)	Research & Development
+570	Science (General)	Science of Science
+572	Science (General)	Scientific and popular: Journalism
+571	Science (General)	Scientific-popular
+767	Science (General)	Theories of Science
+34	Science Fiction	
+573	Science Fiction	Alternate Realities
+933	Science Fiction	Anthologies & Short Stories
+934	Science Fiction	Apocalyptic
+828	Science Fiction	Cyberpunk
+825	Science Fiction	Dystopian Fiction
+574	Science Fiction	Fantasy Fiction
+575	Science Fiction	High Tech & Hard Sci-Fi
+823	Science Fiction	Military Science Fiction
+577	Science Fiction	Other Sci-Fi
+826	Science Fiction	Space Opera
+827	Science Fiction	Space Western
+829	Science Fiction	Steampunk
+822	Science Fiction	Supernatural Fiction
+931	Science Fiction	Time Travel
+930	Science Fiction	Urban Fiction
+824	Science Fiction	Utopian Fiction
+932	Science Fiction	Young Adult
+35	Self-Help, Relationships & Lifestyle	
+582	Self-Help, Relationships & Lifestyle	Addiction & Recovery
+583	Self-Help, Relationships & Lifestyle	Aging
+584	Self-Help, Relationships & Lifestyle	Alternative Medicine & Natural Healing
+585	Self-Help, Relationships & Lifestyle	Beauty & Fashion
+587	Self-Help, Relationships & Lifestyle	Dating
+588	Self-Help, Relationships & Lifestyle	Diet & Nutrition
+178	Self-Help, Relationships & Lifestyle	Digital Lifestyle
+589	Self-Help, Relationships & Lifestyle	Divorce
+590	Self-Help, Relationships & Lifestyle	Emotional Healing
+591	Self-Help, Relationships & Lifestyle	Exercise & Fitness
+592	Self-Help, Relationships & Lifestyle	Families & Parents
+593	Self-Help, Relationships & Lifestyle	Health - Diseases & Disorders
+595	Self-Help, Relationships & Lifestyle	Love & Romance
+596	Self-Help, Relationships & Lifestyle	Marriage
+598	Self-Help, Relationships & Lifestyle	Men's Health & Lifestyle
+719	Self-Help, Relationships & Lifestyle	Others
+599	Self-Help, Relationships & Lifestyle	Personal Growth & Inspiration
+600	Self-Help, Relationships & Lifestyle	Pregnancy & Childcare
+601	Self-Help, Relationships & Lifestyle	Psychological Self-Help
+604	Self-Help, Relationships & Lifestyle	Relationships
+606	Self-Help, Relationships & Lifestyle	Sexuality
+529	Self-Help, Relationships & Lifestyle	The Art of Communication
+607	Self-Help, Relationships & Lifestyle	Weddings
+608	Self-Help, Relationships & Lifestyle	Women's Health & Lifestyle
+36	Society, Politics & Philosophy	
+609	Society, Politics & Philosophy	Ancient & Medieval Philosophy
+95	Society, Politics & Philosophy	Anthropology
+610	Society, Politics & Philosophy	Asian Philosophy
+611	Society, Politics & Philosophy	Cultural
+936	Society, Politics & Philosophy	Ethics
+612	Society, Politics & Philosophy	Ethnography
+613	Society, Politics & Philosophy	European & American Philosophy
+614	Society, Politics & Philosophy	General & Miscellaneous Philosophy
+935	Society, Politics & Philosophy	Geopolitics
+615	Society, Politics & Philosophy	Government & Politics
+620	Society, Politics & Philosophy	International Relations
+616	Society, Politics & Philosophy	Journalism, Media
+617	Society, Politics & Philosophy	Major Branches of Philosophical Study
+720	Society, Politics & Philosophy	Others
+764	Society, Politics & Philosophy	Philosophical Positions & Movements
+937	Society, Politics & Philosophy	Philosophy of Science
+619	Society, Politics & Philosophy	Politics
+621	Society, Politics & Philosophy	Renaissance & Modern Philosophy
+622	Society, Politics & Philosophy	Social Sciences
+623	Society, Politics & Philosophy	Sociology
+624	Society, Politics & Philosophy	Warfare & Defence
+625	Society, Politics & Philosophy	Women's Studies
+37	Sports, Hobbies & Games	
+626	Sports, Hobbies & Games	Air Sports
+627	Sports, Hobbies & Games	Athletics & Gymnastics
+628	Sports, Hobbies & Games	Ball Games
+632	Sports, Hobbies & Games	Bike
+629	Sports, Hobbies & Games	Boating & Sailing
+630	Sports, Hobbies & Games	Bodybuilding
+314	Sports, Hobbies & Games	Chess
+631	Sports, Hobbies & Games	Climbing & Mountaineering
+633	Sports, Hobbies & Games	Fencing
+634	Sports, Hobbies & Games	Football & Rugby
+938	Sports, Hobbies & Games	Games With Bat and Ball
+635	Sports, Hobbies & Games	Golf
+636	Sports, Hobbies & Games	Hockey
+637	Sports, Hobbies & Games	Hunting & Fishing
+638	Sports, Hobbies & Games	Martial Arts
+639	Sports, Hobbies & Games	Motor Sports
+640	Sports, Hobbies & Games	Olympics & Olympic Sports
+641	Sports, Hobbies & Games	Other Sports
+642	Sports, Hobbies & Games	Outdoor & Adventure Sports
+643	Sports, Hobbies & Games	Survival
+644	Sports, Hobbies & Games	Training & Coaching
+645	Sports, Hobbies & Games	Water Sports
+646	Sports, Hobbies & Games	Winter Sports
+38	Technique	
+647	Technique	Aerospace Equipment
+648	Technique	Automation
+649	Technique	Communication
+650	Technique	Construction
+651	Technique	Construction: Cement Industry
+652	Technique	Construction: Renovation and interior design
+653	Technique	Construction: Ventilation and Air Conditioning
+654	Technique	Electronics
+655	Technique	Electronics: Fiber Optics
+656	Technique	Electronics: Hardware
+657	Technique	Electronics: Home Electronics
+658	Technique	Electronics: Microprocessor Technology
+659	Technique	Electronics: Radio
+660	Technique	Electronics: Robotics
+661	Technique	Electronics: Signal Processing
+662	Technique	Electronics: Telecommunications
+663	Technique	Electronics: TV. Video
+664	Technique	Electronics: VLSI
+665	Technique	Energy
+666	Technique	Energy: Renewable Energy
+671	Technique	Experiments, Instruments & Measurements
+667	Technique	Food Manufacturing
+668	Technique	Fuel Technology
+669	Technique	Heat
+670	Technique	Industrial Equipment and Technology
+672	Technique	Light Industry
+726	Technique	Marine & Nautical
+673	Technique	Materials
+674	Technique	Metallurgy
+675	Technique	Metrology
+676	Technique	Military equipment
+678	Technique	Military equipment: Missiles
+677	Technique	Military equipment: Weapon
+679	Technique	Nanotechnology
+680	Technique	Oil and Gas Technologies
+727	Technique	Others
+681	Technique	Patent Business. Ingenuity. Innovation
+682	Technique	Publishing
+683	Technique	Refrigeration
+684	Technique	Regulatory Literature
+685	Technique	Safety and Security
+686	Technique	Transport
+687	Technique	Transportation: Aviation
+688	Technique	Transportation: Cars, Motorcycles
+689	Technique	Transportation: Rail
+690	Technique	Transportation: Ships
+691	Technique	Water Treatment
+39	Travel	
+692	Travel	Africa - Travel
+693	Travel	Asia - Travel
+694	Travel	Atlases & Maps
+695	Travel	Australia & Oceania - Travel
+696	Travel	Canadian & North American Travel
+697	Travel	Europe - Travel
+698	Travel	Food, Lodging & Transportation
+699	Travel	Latin American & Caribbean Travel
+700	Travel	Middle East - Travel
+701	Travel	Pictorial
+702	Travel	Reference
+703	Travel	Specialty Travel
+704	Travel	Travel - Cities of the World
+705	Travel	Travel - General & Miscellaneous
+706	Travel	Travel - Interests, Activities & Accommodations
+707	Travel	Travel - Natural & Man-made Wonders of the World
+708	Travel	Travel Essays & Descriptions
+709	Travel	Travel Photography
+710	Travel	Travel Writing
+711	Travel	United States of America - Travel

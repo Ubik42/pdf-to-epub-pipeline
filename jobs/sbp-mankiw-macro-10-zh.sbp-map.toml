@@ -10,6 +10,11 @@ publisher = "北京大学出版社"
 identifier = "urn:isbn:9787301361221"
 source = "北京大学出版社 2025 年 9 月第 1 版扫描件，本工程 OCR 重排校对稿（自制 EPUB，未完成全文逐字校勘）；正文边码为英文原书页码，作为 pagebreak 保留，供索引查询"
 privacy = "personal"
+edition = "第10版"
+category = "Business & Economics / Economics"
+subjects = ["宏观经济学", "经济学教材"]
+description = "曼昆《经济学原理》第 10 版的宏观经济学分册中译本，讲解国民收入、生产与增长、储蓄投资与金融体系、失业、货币与通货膨胀、开放经济和短期经济波动。"
+cover = "cover.jpg"
 
 [[replace]]
 pattern = '(?<=[”)%])\s*\?\s*(?=[一-鿿])'

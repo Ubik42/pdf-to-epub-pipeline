@@ -11,6 +11,14 @@ extensions = { "x-rig-tnote" = "译校者加注（“译校注：”开头，指
 
 # ---- 制作控件 ----
 # ---- 图片说明：助手看图后写的 alt（原 alt 是书眉或制作占位文字）----
+date = "2026"
+edition = "第3版"
+original_date = "2024"
+category = "Computers / Computer Graphics & Design"
+subjects = ["Maya", "角色绑定", "三维动画"]
+description = "Tina O’Hailey 的 Maya 动画绑定入门书，用简单角色讲解层级、关节、约束、控制器、变形器和蒙皮，配套练习步骤。个人学习中译精修稿。"
+cover = "cover.jpg"
+
 [[rule]]
 id = "p0005-b000"
 set_alt = "CRC Press 标志（Taylor & Francis Group，Boca Raton、London、New York）"

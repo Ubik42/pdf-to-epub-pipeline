@@ -3,6 +3,12 @@
 
 [book]
 privacy = "personal"
+edition = "第5版"
+series = "21世纪经济管理新形态教材·管理科学与工程系列"
+category = "Mathematics / Optimization. Operations Research"
+subjects = ["运筹学", "线性规划", "管理科学"]
+description = "清华大学出版社的运筹学教材，讲解线性规划与对偶理论、运输问题、整数规划、目标规划、动态规划、图与网络、排队论、存储论和决策论。"
+cover = "cover.jpg"
 
 [[rule]]
 tag = "div"

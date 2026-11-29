@@ -12,6 +12,10 @@ date = "1923"
 source = "Project Gutenberg #27166（Han Huei Haung 制作），经 SBP 流水线重排；正文对照维基文库修正转码乱字与缺字，逐条记录在 SBP 映射表 nahan-lu-xun.sbp-map.toml 的 [[replace]] 中"
 identifier = "urn:sbp:nahan-lu-xun:2026"
 privacy = "public-domain"
+category = "Fiction / Classics"
+subjects = ["中國現代小說", "短篇小說集"]
+description = "魯迅第一部短篇小說集，1923 年初版，收〈狂人日記〉〈孔乙己〉〈藥〉〈故鄉〉〈阿Q正傳〉等十四篇小說及〈自序〉。"
+cover = "cover.png"
 
 [reflow]
 line_tags = ["p", "h4", "h5"]

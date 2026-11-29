@@ -14,6 +14,11 @@ privacy = "public-domain"
 identifier = "urn:sbp:frankenstein-shelley:2026"
 
 # ---- 书名页：降为 h2，与各章同级，再由 [[doc]] 定为 titlepage ----
+category = "Fiction / Classics"
+subjects = ["Science fiction", "Gothic fiction", "Horror tales"]
+description = "Mary Shelley's novel in its revised 1831 text: Victor Frankenstein creates a living being and is pursued by the consequences. Restructured from the Project Gutenberg photo-reprint edition."
+cover = "cover.png"
+
 [[rule]]
 tag = "h1"
 text = "^FRANKENSTEIN:$"

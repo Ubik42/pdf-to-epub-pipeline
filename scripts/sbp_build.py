@@ -125,13 +125,22 @@ def serialize_html(el):
     return re.sub(r'\s+xmlns(:\w+)?="[^"]*"', '', s)
 
 
+def cover_name(book):
+    """Published name of the cover: cover.<ext> beside the documents, so it never collides with figures."""
+    return 'cover' + Path(book['cover']).suffix.lower()
+
+
 def default_front(book, docs):
     creators = '、'.join(f"{c['name']}（{ROLE_NAME.get(c.get('role'), c.get('role', ''))}）" for c in book.get('creators', []))
     rows = [f'<p class="meta">{html.escape(creators)}</p>'] if creators else []
-    for k, lab in (('date', '年份'), ('publisher', '出版'), ('source', '来源')):
+    for k, lab in (('edition', '版次'), ('date', '出版时间'), ('original_date', '原书出版'), ('publisher', '出版'), ('series', '丛书'), ('source', '来源')):
         if book.get(k):
             rows.append(f'<p class="meta">{lab}：{html.escape(str(book[k]))}</p>')
-    return ('<section class="home-intro"><h1>' + html.escape(book['title']) + '</h1>' + ''.join(rows) +
+    if book.get('description'):
+        rows.append(f'<p class="home-description">{html.escape(book["description"])}</p>')
+    cover = (f'<p class="home-cover"><img src="{cover_name(book)}" alt="{html.escape(book["title"])} 封面"/></p>'
+             if book.get('cover') else '')
+    return ('<section class="home-intro">' + cover + '<h1>' + html.escape(book['title']) + '</h1>' + ''.join(rows) +
             '<p><a class="start" href="{{first}}">开始阅读</a></p></section>'
             '<section class="home-toc"><h2>目录</h2>{{toc}}</section>')
 
@@ -143,6 +152,8 @@ def build_html(src, meta, book, docs, out, front):
     (out / 'assets').mkdir()
     if (src / 'images').exists():
         shutil.copytree(src / 'images', out / 'images')
+    if book.get('cover'):
+        shutil.copy2(src / book['cover'], out / cover_name(book))
     for f in ('reader.css', 'reader.js'):
         shutil.copy2(SHELL_ASSETS / f, out / 'assets' / f)
     (out / 'assets' / 'sbp.css').write_text((THEME / 'sbp.css').read_text(encoding='utf-8') + theme_ext(book),
@@ -259,8 +270,31 @@ def opf(book, docs, images, ident, has_pages):
     extra = ''.join(f'<dc:{k}>{html.escape(str(book[k]))}</dc:{k}>\n' for k in ('publisher', 'date') if book.get(k))
     if book.get('source'):
         extra += f'<dc:source>{html.escape(book["source"])}</dc:source>\n'
+    if book.get('description'):
+        extra += f'<dc:description>{html.escape(book["description"])}</dc:description>\n'
+    for subj in ([book['category']] if book.get('category') else []) + list(book.get('subjects', [])):
+        extra += f'<dc:subject>{html.escape(subj)}</dc:subject>\n'
+    if book.get('original_title'):
+        extra += f'<meta property="dcterms:alternative">{html.escape(book["original_title"])}</meta>\n'
+    if book.get('edition'):
+        extra += f'<meta property="schema:bookEdition">{html.escape(str(book["edition"]))}</meta>\n'
+    if book.get('series'):
+        idx = str(book.get('series_index', ''))
+        extra += (f'<meta property="belongs-to-collection" id="series">{html.escape(book["series"])}</meta>\n'
+                  '<meta refines="#series" property="collection-type">series</meta>\n')
+        if idx:
+            extra += f'<meta refines="#series" property="group-position">{html.escape(idx)}</meta>\n'
+        # EPUB 2 style series meta: Calibre and most library sites read this form
+        extra += f'<meta name="calibre:series" content="{html.escape(book["series"])}"/>\n'
+        if idx:
+            extra += f'<meta name="calibre:series_index" content="{html.escape(idx)}"/>\n'
+    if book.get('cover'):
+        extra += '<meta name="cover" content="cover"/>\n'
     manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
                 '<item id="css" href="css/book.css" media-type="text/css"/>']
+    if book.get('cover'):
+        manifest.append(f'<item id="cover" href="{cover_name(book)}" '
+                        f'media-type="{mimetypes.guess_type(book["cover"])[0]}" properties="cover-image"/>')
     for i, d in enumerate(docs, 1):
         props = ' properties="mathml"' if d['math'] else ''
         manifest.append(f'<item id="d{i}" href="{d["file"]}" media-type="application/xhtml+xml"{props}/>')
@@ -326,6 +360,8 @@ def build_epub(src, meta, book, docs, out_file):
             z.writestr(f'OEBPS/{d["file"]}', d['xml'], compress_type=zipfile.ZIP_DEFLATED)
         for img in images:
             z.write(src / 'images' / img, f'OEBPS/images/{img}', compress_type=zipfile.ZIP_DEFLATED)
+        if book.get('cover'):
+            z.write(src / book['cover'], f'OEBPS/{cover_name(book)}', compress_type=zipfile.ZIP_STORED)
     return out_file, spaces
 
 

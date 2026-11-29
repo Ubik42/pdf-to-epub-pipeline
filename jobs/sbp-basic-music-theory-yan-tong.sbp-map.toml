@@ -5,6 +5,12 @@
 [book]
 privacy = "personal"
 extensions = { "x-bmt-definition" = "自制版标出的概念定义段（原书正文排印，无额外标记）", "x-bmt-mnemonic" = "原书的记忆口诀（独立成行、居中）" }
+edition = "第二版修订本"
+series = "音乐自学丛书·作曲卷"
+category = "Arts / Music"
+subjects = ["乐理", "音乐教材"]
+description = "晏成佺、童忠良编著的基本乐理教材，讲解乐音体系、记谱法、节奏节拍、音程、和弦、调式与调性、转调和移调，各章附习题。"
+cover = "cover.jpg"
 
 [options]
 split_br = true
