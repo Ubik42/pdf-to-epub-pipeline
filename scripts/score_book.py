@@ -161,6 +161,21 @@ def indented(staves, k, book_margin):
     return s['x0'] > local + 2.5 * s['space']
 
 
+def nearer_prev(el, prv, nxt):
+    """A mark between two staves belongs to the one it is nearer to (dynamics under a staff are printed
+    close below it; tempo and origin close above the next)."""
+    if prv is None:
+        return False
+    st = prv[2][1]
+    below = el['y0'] - st['y1']
+    if below > st['space'] * 5:
+        return False
+    if nxt is None:
+        return True
+    above = nxt[2][1]['y0'] - el['y1']
+    return below < above
+
+
 def number_plan(cfg, pages, recs, margin):
     """Decide which margin marks start an exercise and which number each gets.
 
@@ -337,7 +352,19 @@ def main():
                     break
         # running heads and folios (top 7.5 % / bottom 4 % of the page) are page furniture; the page number
         # survives as the pagebreak marker
-        lines = [ln for ln in lines if not (ln['y1'] < h * 0.075 or ln['y0'] > h * 0.96)]
+        folio_like = lambda ln: re.fullmatch(r'\s*[0-9IlOo]{1,3}[a-z]?\s*', ''.join(b['text'] for b in ln['boxes'])) is not None
+        lines = [ln for ln in lines if not ((ln['y1'] < h * 0.075 or (ln['y0'] < h * 0.075 and folio_like(ln)))
+                                            or ln['y0'] > h * 0.96)]
+        # a heading and an origin printed on one line ("二、五个升降号 … 湖南民歌"): split the origin off
+        split = []
+        for ln in lines:
+            right = [b for b in ln['boxes'] if b['x0'] > w * 0.6]
+            left = [b for b in ln['boxes'] if b not in right]
+            if right and left and any(heading_like(''.join(b['text'] for b in left), hd['title']) for hd in headings):
+                split += text_lines(left) + text_lines(right)
+            else:
+                split.append(ln)
+        lines = sorted(split, key=lambda ln: ln['y0'])
         gblocks = [g for g in gblocks if not (g['y0'] < h * 0.075 or g['y0'] > h * 0.96)]
         elements = [('line', ln['y0'], ln) for ln in lines] + [('staff', s['top'], (k, s)) for k, s in enumerate(rec['staves'])] \
             + [('graphic', g['y0'], g) for g in gblocks]
@@ -352,6 +379,10 @@ def main():
             if kind == 'graphic' and (on_exercise_page or small or below):  # symbols above or below a staff belong to it
                 nxt = next((e for e in elements[i + 1:] if e[0] == 'staff'), None)
                 prv = next((e for e in reversed(keep) if e[0] == 'staff'), None)
+                if nearer_prev(el, prv, nxt):
+                    st = prv[2][1]
+                    st['attach_bottom'] = max(st.get('attach_bottom', st['bottom']), el['y1'] + 6)
+                    continue
                 if nxt and el['y1'] >= nxt[2][1]['y0'] - nxt[2][1]['space'] * 8 and                         not any(e[0] == 'line' and e[1] > el['y1'] and e[1] < nxt[2][1]['y0'] - nxt[2][1]['space'] * 8
                                 for e in elements[i + 1:]):
                     st = nxt[2][1]
@@ -374,6 +405,10 @@ def main():
                     prv = next((e for e in reversed(keep) if e[0] == 'staff'), None)
                     if prv and any(e[0] in ('line', 'graphic') and e[1] > prv[1] for e in keep if e is not prv and keep.index(e) > keep.index(prv)):
                         prv = None  # something else sits between that staff and this line
+                    if nearer_prev(el, prv, nxt):
+                        st = prv[2][1]  # dynamics under the staff, nearer to it than to the next one
+                        st['attach_bottom'] = max(st.get('attach_bottom', st['bottom']), el['y1'] + 6)
+                        continue
                     if nxt and nxt[0] == 'staff' and el['y1'] >= nxt[2][1]['y0'] - nxt[2][1]['space'] * 8:
                         st = nxt[2][1]  # tempo, composer, origin above the staff
                         st['attach_top'] = min(st.get('attach_top', st['top']), el['y0'] - 6)
@@ -552,11 +587,15 @@ def clean_origin(t):
                r'|(?<![A-Za-z])(dim|rit|cresc|riten|rall)\.?(?![A-Za-z])', '', t, flags=re.I)
     t = re.sub(r'^[\s(（]*[Vv][)）]?(?=[\u4e00-\u9fff〔【\[{])', '', t)
     t = re.sub(r'^[\s\-—=－]*\d+\s*', '', t)
-    t = re.sub(r'[【\[{〔]\s*([\u4e00-\u9fff]{1,4})\s*[】\]}〕]', r'〔\1〕', t)
-    t = re.sub(r'^([\u4e00-\u9fff]{1,4})[】\]}]', r'〔\1〕', t)
+    t = re.sub(r'[【\[{〔]\s*([\u4e00-\u9fff]{1,4})\s*[】\]}〕]', r'【\1】', t)
+    t = re.sub(r'^([\u4e00-\u9fff]{1,4})[】\]}]', r'【\1】', t)
     t = re.sub(r'《[^》]*$', '', t)  # an opening title mark never closed
     t = re.sub(r'(?<=[\u4e00-\u9fff])一(?=[\u4e00-\u9fff]{2,}夫|[\u4e00-\u9fff]{2,}科)', '-', t)
     t = re.sub(r'^[A-Za-z][A-Za-z .,=♩\d\-]*(?=[\u4e00-\u9fff〔])', '', t)  # a tempo word in front
+    for wrong, right in (('染可夫斯基', '柴可夫斯基'), ('戚尔第', '威尔第'), ('啥恰图良', '哈恰图良'),
+                         ('洗星海', '冼星海'), ('劫拉姆斯', '勃拉姆斯')):
+        t = t.replace(wrong, right)  # OCR confusions seen repeatedly in this kind of book
+    t = re.sub(r'(?<=[圣])一(?=桑)', '-', t)
     t = t.strip(' ·.,，、-')
     half = len(t) // 2
     if len(t) % 2 == 0 and t[:half] == t[half:]:
@@ -576,14 +615,14 @@ def page_profile(n):
 
 
 def blank_cut(prof, a, b):
-    """Row at the middle of the widest nearly blank band between rows a and b (a ≤ b)."""
+    """Cut row between rows a and b (a ≤ b): the middle of the widest truly blank band; when no row is
+    blank (marks fill the gap), the row with the least ink, so a line of text is never cut through."""
     a, b = int(a), int(b)
     if b <= a:
         return a
     seg = prof[a:b]
-    thr = max(2, int(np.percentile(seg, 10)))
     best, start = (0, None), None
-    for k, v in enumerate(seg <= thr):
+    for k, v in enumerate(seg <= 2):
         if v:
             start = k if start is None else start
             if k - start + 1 > best[0]:
@@ -591,7 +630,7 @@ def blank_cut(prof, a, b):
         else:
             start = None
     if best[1] is None:
-        return (a + b) // 2
+        return a + int(np.argmin(seg))
     return a + best[1] + best[0] // 2
 
 
@@ -618,7 +657,7 @@ def render_figure(ex, crop):
                 y1 = min(y1, last['cut_next'] - 2)
             if top is not None:
                 y0 = min(y0, top - 8)  # the example label ("a.") above the staff
-            x0 = min(s['x0'] for s in sts) - int(sp * 0.6)
+            x0 = min(s['x0'] for s in sts) - int(sp * (8 if nbox else 0.6))  # room for a four-digit number
             if mbox:
                 x0 = min(x0, mbox[0] - 4)  # an example's margin label ("例1.") stays in the picture
             # whiten the printed number only where it really is in the margin, left of every staff line
@@ -626,7 +665,9 @@ def render_figure(ex, crop):
                 if nbox and nbox[2] < min(s['x0'] for s in sts) else None
             if nbox:
                 x0 = min(x0, nbox[0])
-            name, (gw, gh) = crop(n, y0, y1, x0, 10 ** 6, f'e{y0}', erase=erase)
+            pw = P.load_page(_WORK[0], n)[1].shape[1]
+            x0 = max(x0, int(pw * 0.02))  # scan edge specks stay out
+            name, (gw, gh) = crop(n, y0, y1, x0, int(pw * 0.98), f'e{y0}', erase=erase)
             parts.append(f'<img src="images/{name}" alt="" width="{gw}" height="{gh}"/>')
             it.append(name)
     cap = ''
