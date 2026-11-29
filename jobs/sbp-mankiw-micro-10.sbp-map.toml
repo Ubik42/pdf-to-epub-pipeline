@@ -8,6 +8,13 @@ privacy = "personal"
 split_br = true
 bullets_to_list = true
 
+# ---------- 习题的小题 ----------
+[[rule]]
+tag = "p"
+text = '^\s*[a-h]\s*[.．]\s*\S'
+list_level = 2
+note = "习题下的小题 a. b. c.：自制版写成独立段落，紧跟在本题的 ol 之后；嵌套到该题之下，标号由列表生成（SBP 6.1）"
+
 [[rule]]
 tag = "p"
 text = "^返回注号$"

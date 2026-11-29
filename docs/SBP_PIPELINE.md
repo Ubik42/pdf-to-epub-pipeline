@@ -29,7 +29,7 @@
 | 检查 | `python scripts/sbp_lint.py work/<id>/source [--json out.json]`；`--list-rules` 输出规则表 |
 | 构建 | `python scripts/sbp_build.py work/<id>/source --format html\|epub\|both [--front front.html] --check` |
 
-`sbp_from_epub.py` 先把原件复制到 `work/<id>/sources/` 并写 sha256。已有任务目录的书用新 id（例如 `sbp-<原 id>`），不覆盖原任务的 `sources/manifest.json`。`--check` 调用 `tools/` 中的 epubcheck 5.4；EPUB 必须 0 fatal、0 error、0 warning。
+`sbp_from_epub.py` 先把原件复制到 `work/<id>/sources/` 并写 sha256；归档中已有同名而内容不同的文件时停止（SBP 9.5）。重新转换时从归档读取原件，不从成品目录读取。已有任务目录的书用新 id（例如 `sbp-<原 id>`），不覆盖原任务的 `sources/manifest.json`。`--check` 调用 `tools/` 中的 epubcheck 5.4；EPUB 必须 0 fatal、0 error、0 warning。
 
 ## 映射表格式
 
@@ -73,11 +73,20 @@ set_type = "sidebar"
 set_class = "x-mix-audio"
 note = "音频示例框"
 
+[[insert]]               # 补回原件缺失的元素（OCR 丢失的标题）；必须写 basis，自动记为结构修正
+file = "EPUB/text/front.xhtml"
+after = "pdf-0007"        # 或 before：源文件中的元素 id
+tag = "h1"
+text = "中文版序"
+basis = "原书 PDF 第 7 页页首标题图"
+
 [[doc]]                  # 文档规则：拆章之后执行
 heading = '^第[一二三]部分'
 type = "part"
 keep_empty = true
 ```
+
+元素规则默认只执行第一条匹配的规则。规则写 `continue = true` 时，后面匹配的规则继续执行（例如先改类名、再并入列表）。`merge_into_previous` 把续段并入上一段后，上一段会再匹配一次规则（例如并回释义后再 `split_term`）。
 
 元素规则的匹配字段与动作：
 
@@ -102,6 +111,8 @@ keep_empty = true
 | `caption_for_next` | 图前的标签段（“例1-1”）：并为后面 `figure` 的 `figcaption`；后面是只含图片的段落时先包成 `figure`。值是允许的后随元素名；`caption_skip` 列出中间可以跳过的元素（`tag.原class`，例如光盘标记） |
 | `split_at`、`split_rest` | 一个源元素含两个元素的内容：在正则第一次匹配处切开，后半段按 `split_rest` 生成（`tag`、`class`、`type`、`wrap`、`wrap_type`；`place = "after_parent"` 放到外层容器之后；`take_next = N` 把后随的 N 个元素收进新容器） |
 | `wrap`、`wrap_type`、`wrap_class`、`wrap_next` | 把本元素和后随的 `wrap_next` 个元素包进新容器（例如没有外层的题词与出处 → `blockquote[epigraph]`） |
+| `list_level`、`list`、`list_marker` | 平铺的条目段落：按层级（1、2……）组成嵌套列表，`list` 为 `ol`（默认）或 `ul`。`ol` 的标号规则、连续时由列表生成（`type`、`start`、`li@value`），并从文字中删去；不规则时保留在 `span.sbp-num` 中，列表加 `sbp-labeled`。`list_marker` 是自定义标号正则。紧跟在一个列表之后的第 2 级条目嵌套到该列表的最后一项 |
+| `list_continue` | 条目下的续行：并入前一个条目 |
 | `index_level` | 平铺的索引段落：1 为主条目，2 为子条目……；连续的条目段落组成嵌套的 `ul[index-entry-list] > li[index-entry]` |
 | `set_alt` | 图片说明：助手看图后写的 `alt`（作用于本元素或其中的图片） |
 | `figure_from_previous` | 作为图注，收入前面的 `figure`，或与前面的图片段落合成 `figure` |
@@ -123,9 +134,9 @@ keep_empty = true
 - 注释：推断丢失的 `noteref`，删除注释里的回链，把注释 id 上移到注释容器；全书的 `aside[endnote]` 集中成一个 `endnotes` 文档（`ol > li`）。
 - 页码：`pagebreak` 统一为带 `title` 的空 `span`，`title` 取印刷页码（`aria-label` 中“原书 N”也算）；PDF 页序降为普通锚点，保留链接目标。
 - 段落：合并在原书换页处切断的段落（句中结束 + 页码锚点 + 下一段）。
-- 图片与图注：删除 `alt` 中的制作信息（“PDF第32页”）；图注、表题开头的标签（“例2—1”“图 1.1”）包成 `span.sbp-label`。
-- 记录：被删除的 class 种类和未复核的种类写入 `book.toml` 的 `[conversion]`；`[[replace]]` 与 `sub` 规则写入 `corrections.toml`，随源分发。
-- 中文：标点按 GB/T 15834 改为全角（修正、删空格、再修正），成对括号保持同一宽度；`code` 内不改；删除中西文之间与中文标点两侧的空格。
+- 图片与图注：删除 `alt` 中的制作信息（“PDF第32页”）；有图注的图，占位 `alt`（“原书插图”）改为空；图注、表题开头的标签（“例2—1”“图 1.1”）包成 `span.sbp-label`。
+- 记录：被删除的 class 种类、未复核的种类、原件文件名与 sha256 写入 `book.toml` 的 `[conversion]`；`[[replace]]` 与 `sub` 规则写为文字修正，`[[insert]]`、`split_at`、`set_alt` 写为结构修正，都在 `corrections.toml` 中随源分发。
+- 中文：标点按 GB/T 15834 改为全角（修正、删空格、再修正），成对括号保持同一宽度（包括被行内元素隔开的括号）；`code` 内不改；删除中西文之间与中文标点两侧的空格。`copyright-page` 文档和 `sbp-verbatim` 元素是原样保留区，不做这些规范化。
 - 链接与图片：按输出文档重写内部链接；目标被删除时去掉链接、保留文字；图片收集到 `images/` 并统一命名。
 
 ## 复核
@@ -133,5 +144,5 @@ keep_empty = true
 转换后助手检查三件事，并写入任务记录：
 
 1. lint：error 为 0；warning 逐类判断（例如英寸符号 `6"` 属合理例外；外文片段用 `lang` 标出）。SBP-SRC-001 列出的每一种被删除的 class 都要判断：只控制外观的列入 `[review] drop_ok`，有语义的写映射规则。SBP-SRC-004 列出的推断位置逐个对照原书。
-2. 文字覆盖：源文件的每个文字块都出现在输出中，缺少的只能是映射表有意删除的内容。
+2. 文字覆盖：源文件的每个文字块都出现在输出中，缺少的只能是映射表有意删除的内容。`sbp_coverage.py --changes` 另外列出只改了标点或空格的文字块，逐类确认是规范化而不是改坏（例如代码中的分号被改成全角）。
 3. 渲染：用 `sbp_build.py` 构建后，按 [VISUAL_QA](VISUAL_QA.md) 查看章首、专栏、图注、注释、诗与表格。

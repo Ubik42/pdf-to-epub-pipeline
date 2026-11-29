@@ -37,6 +37,13 @@ bullets_to_list = true
 
 # ---------- 制作控件与非原书文档 ----------
 # ---- 图片说明：助手看图后写的 alt（原 alt 是书眉或制作占位文字）----
+# ---------- 习题的小题 ----------
+[[rule]]
+tag = "p"
+text = '^\s*[a-h]\s*[.．]\s*\S'
+list_level = 2
+note = "习题下的小题 a. b. c.：自制版写成独立段落，紧跟在本题的 ol 之后；嵌套到该题之下，标号由列表生成（SBP 6.1）"
+
 [[rule]]
 id = "p0195-b006"
 set_alt = "表31-1 通货膨胀如何增加了储蓄的税收负担：比较物价稳定的经济A与通货膨胀率8%的经济B，25%的利息税使经济A的税后真实利率从4%降到3%，使经济B的降到1%"
@@ -193,6 +200,73 @@ sub = ['\s*\$\s*', ' ']
 rename = "p"
 note = "OCR 把行间公式写成带 $ 的 LaTeX 并识别为标题：去掉 $，改为段落"
 
+# ---------- 书前各篇标题：OCR 丢失了标题图，对照原书 PDF 补回（SBP 9.2 结构修正）----------
+[[insert]]
+file = "EPUB/text/front.xhtml"
+after = "pdf-0003"
+tag = "h1"
+text = "版权页"
+basis = "原书 PDF 第 3 页：版权页（原书无标题，补标题以便拆成 copyright-page 文档）"
+
+[[insert]]
+file = "EPUB/text/front.xhtml"
+after = "pdf-0005"
+tag = "h1"
+text = "献词"
+basis = "原书 PDF 第 5 页：献词页（原书无标题）"
+
+[[insert]]
+file = "EPUB/text/front.xhtml"
+after = "pdf-0006"
+tag = "h1"
+text = "作者介绍"
+basis = "原书 PDF 第 6 页页首标题图“作者介绍”"
+
+[[insert]]
+file = "EPUB/text/front.xhtml"
+after = "pdf-0007"
+tag = "h1"
+text = "中文版序"
+basis = "原书 PDF 第 7 页页首标题图“中文版序”"
+
+[[insert]]
+file = "EPUB/text/front.xhtml"
+after = "pdf-0008"
+tag = "h1"
+text = "前言：致学生"
+basis = "原书 PDF 第 8 页页首标题图“前言：致学生”"
+
+[[insert]]
+file = "EPUB/text/front.xhtml"
+after = "pdf-0009"
+tag = "h1"
+text = "前言：致教师"
+basis = "原书 PDF 第 9 页页首标题图“前言：致教师”"
+
+[[rule]]
+tag = "h1"
+id = "chapter-title"
+sub = ['^书前资料$', '书名页']
+note = "自制版把书前各篇合成一篇“书前资料”；对照 PDF 1–2，第一篇是半书名页与书名页"
+
+[[rule]]
+tag = "h3"
+id = "sec-p0004-b000"
+rename = "h1"
+note = "PDF 4 在线资源使用说明：独立一篇"
+
+[[rule]]
+tag = "h3"
+id = "sec-p0016-b000"
+rename = "h1"
+note = "PDF 16 学习指南图：独立一篇"
+
+[[rule]]
+tag = "h3"
+id = "sec-p0014-b016"
+drop = true
+note = "PDF 14 页脚书眉“6 经济学原理（第10版）:宏观经济学分册”被 OCR 成标题"
+
 # ---------- 原页对照的书前与目录 ----------
 [[rule]]
 tag = "h3"
@@ -320,9 +394,36 @@ skip = true
 note = "自制版“版本与制作说明”：书目信息写入 book.toml，质量说明指向已删除的原页对照"
 
 [[doc]]
-heading = '^书前资料$'
+heading = '^书名页$'
+type = "titlepage"
+note = "PDF 1–2：半书名页与书名页"
+
+[[doc]]
+heading = '^版权页$'
+type = "copyright-page"
+note = "PDF 3：版权页与 CIP 数据（原样保留区）"
+
+[[doc]]
+heading = '^在线资源使用说明$'
 type = "preface"
-note = "半标题、版权页、在线资源、献词、作者简介、中文版序、致学生、前言合为一篇：OCR 丢失各篇标题图，无法拆分"
+note = "PDF 4：出版社的在线资源说明；EPUB 词表没有专用类型"
+
+[[doc]]
+heading = '^献词$'
+type = "dedication"
+
+[[doc]]
+heading = '^作者介绍$'
+type = "contributors"
+
+[[doc]]
+heading = '^(中文版序|前言：致学生|前言：致教师)$'
+type = "preface"
+
+[[doc]]
+heading = '^学习指南图$'
+type = "preface"
+note = "PDF 16–17：全书篇章关系图（图片）"
 
 [[doc]]
 heading = '^第\d+篇'

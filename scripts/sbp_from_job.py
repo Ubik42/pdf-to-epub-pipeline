@@ -76,7 +76,20 @@ def main():
         'source': '原件：' + JOB['source'].get('kind', '') + '；译写：' + proc.get('translator', ''),
         'privacy': JOB.get('privacy', ''),
     }
-    C.write_source(units, out, book, conf=conf, report_path=WORK / 'review' / 'sbp' / 'convert-report.json',
+    conversion = {}
+    man = WORK / 'sources' / 'manifest.json'
+    if man.exists():  # the archived original the translation was made from (SBP 9.5)
+        import json as _json
+        m = _json.loads(man.read_text(encoding='utf-8'))
+        m = (m.get('files') or [m])[0] if isinstance(m, dict) else m[0]
+        f = m.get('archived_path') or m.get('file')
+        sha = m.get('sha256')
+        if not sha and f and (WORK / 'sources' / Path(f).name).exists():
+            import hashlib
+            sha = hashlib.sha256((WORK / 'sources' / Path(f).name).read_bytes()).hexdigest()
+        if sha:
+            conversion = {'input': Path(f).name if f else '', 'input_sha256': sha}
+    C.write_source(units, out, book, conf=conf, conversion=conversion, report_path=WORK / 'review' / 'sbp' / 'convert-report.json',
                    extra_report={'missing_units_by_file': missing, 'map': str(map_path)})
     print(C.summary())
     print(len(units), 'documents ->', out)

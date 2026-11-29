@@ -1,6 +1,6 @@
 """Text coverage check: every text block of the input EPUB must appear in the SBP source.
 
-Usage: python scripts/sbp_coverage.py <input.epub> <sbp_source_dir> [--skip GLOB ...] [--strip REGEX] [--show 15]
+Usage: python scripts/sbp_coverage.py <input.epub> <sbp_source_dir> [--skip GLOB ...] [--strip REGEX] [--changes] [--show 15]
 
 Compares normalised text (whitespace removed, half-width CJK-context punctuation folded to full width,
 "..." folded to "……", kana note markers kept) of each block element (p, h1–h6, li, dt, dd, td, th,
@@ -24,7 +24,16 @@ FOLD = str.maketrans({',': '，', ';': '；', ':': '：', '?': '？', '!': '！'
                       '　': '', ' ': ''})
 
 
+HALF_MARKS = set(',;:?!().' + chr(34) + chr(39) + chr(0x2026))
 STRIP = None
+
+
+def raw(t):
+    """Whitespace removed only: no punctuation folding (used by --changes)."""
+    t = html.unescape(re.sub(r'<[^>]+>', '', t))
+    if STRIP:
+        t = STRIP.sub('', t)
+    return re.sub(r'\s+', '', t)
 
 
 def norm(t):
@@ -57,11 +66,15 @@ def main():
     ap.add_argument('--show', type=int, default=15)
     ap.add_argument('--json', type=Path)
     ap.add_argument('--strip', help='regex of characters the map removes on purpose (e.g. decorative bars)')
+    ap.add_argument('--changes', action='store_true',
+                    help='also list blocks whose text survives only after folding punctuation (punctuation or spacing changed)')
     a = ap.parse_args()
     global STRIP
     STRIP = re.compile(a.strip) if a.strip else None
-    out = norm(''.join(p.read_text(encoding='utf-8') for p in sorted(a.source.glob('*.xhtml'))))
-    total, missing, skipped = 0, [], 0
+    whole = ''.join(p.read_text(encoding='utf-8') for p in sorted(a.source.glob('*.xhtml')))
+    out = norm(whole)
+    out_raw = raw(whole) if a.changes else ''
+    total, missing, skipped, changed = 0, [], 0, []
     with zipfile.ZipFile(a.epub) as z:
         names = set(z.namelist())
         for doc in spine(z):
@@ -79,11 +92,19 @@ def main():
                 total += 1
                 if t not in out:
                     missing.append({'doc': doc, 'text': t[:80]})
-    print(f'blocks {total}, missing {len(missing)}, skipped {skipped}')
+                elif a.changes and raw(inner) not in out_raw:
+                    marks = ''.join(sorted(set(c for c in raw(inner) if c in HALF_MARKS)))
+                    changed.append({'doc': doc, 'marks': marks, 'text': raw(inner)[:80]})
+    print(f'blocks {total}, missing {len(missing)}, skipped {skipped}' + (f', punctuation changed {len(changed)}' if a.changes else ''))
     for m in missing[:a.show]:
         print(f"  {m['doc']}: {m['text']}")
+    if a.changes:
+        from collections import Counter
+        print('  changed blocks by source marks:', dict(Counter(c['marks'] for c in changed).most_common(12)))
+        for c in changed[:a.show]:
+            print(f"  ~ {c['doc']} [{c['marks']}]: {c['text']}")
     if a.json:
-        a.json.write_text(json.dumps({'blocks': total, 'skipped': skipped, 'missing': missing},
+        a.json.write_text(json.dumps({'blocks': total, 'skipped': skipped, 'missing': missing, 'changed': changed},
                                      ensure_ascii=False, indent=1), encoding='utf-8')
     return 1 if missing else 0
 

@@ -1,4 +1,4 @@
-# 严格语义书籍规范（SBP）v0.5
+# 严格语义书籍规范（SBP）v0.6
 
 > 状态：工作草案，本工程内容层的现行规则。设计理由见 [SEMANTIC_BOOK_PROFILE_OUTLINE](drafts/SEMANTIC_BOOK_PROFILE_OUTLINE.md)；转换、检查与构建工具见 [SBP_PIPELINE](SBP_PIPELINE.md)。检查工具 `scripts/sbp_lint.py` 的 `--list-rules` 输出与第 10 节一致。
 >
@@ -13,7 +13,7 @@
 ```
 source/
   book.toml        书目元数据、阅读顺序、一致性等级、转换复核
-  corrections.toml 文字修正记录（有修正时必须提供）
+  corrections.toml 文字修正与结构修正记录（有修正时必须提供）
   *.xhtml          内容文档，每个文档一个顶层 section
   images/          图片原文件
 ```
@@ -27,7 +27,7 @@ source/
 
 ```toml
 [sbp]
-version = "0.3"
+version = "0.6"
 level = 1                      # 声明达到的一致性等级：0–3
 
 [book]
@@ -50,7 +50,7 @@ file = "ch3.xhtml"
 reason = "原书正文讨论“返回正文”按钮"
 ```
 
-`[conversion]` 由转换器写入（`dropped_class_kinds`、`unreviewed`），含义见 9.1。
+`[conversion]` 由转换器写入（`dropped_class_kinds`、`unreviewed`、`input`、`input_sha256`），含义见 9.1 和 9.5。
 
 ## 3. 内容文档
 
@@ -70,6 +70,8 @@ reason = "原书正文讨论“返回正文”按钮"
 
 - `div` 和 `span` 必须带 SBP 类名、`epub:type`、`id` 或 `lang` 之一，无属性的包装元素不允许。
 - `br` 只能出现在 `span.sbp-line` 之间、`address` 内和表格单元格内。
+- 内容模型按 HTML：`p`、`h1`–`h4`、`dt`、`caption` 只能包含行内元素，不得嵌套块元素（例如 `p` 内的 `p`、`ul`、`table`）。
+- `class` 属性不得为空。
 
 ### 3.2 属性白名单
 
@@ -115,6 +117,8 @@ reason = "原书正文讨论“返回正文”按钮"
 | `sbp-terms` | 页边术语框：`aside.sbp-terms` 内用 `dl` 列出术语与释义 |
 | `sbp-signature` | 信件、序言末尾的落款 |
 | `sbp-inferred` | 位置或结构由转换器推断、原书没有直接证据（见 9.3） |
+| `sbp-verbatim` | 原样保留区：按原书字符保留，不做第 8 节的规范化（见 8.1） |
+| `sbp-labeled` | `ul`/`ol` 的条目标号是原书文字（不规则标号），写在每个 `li` 开头的 `span.sbp-num` 中，主题不再生成列表符号（见 6.1） |
 
 - `code` 可以使用 HTML 通行的 `language-<语言>` 类名（例 `language-python`），表示代码语言。
 
@@ -132,11 +136,23 @@ reason = "原书正文讨论“返回正文”按钮"
 
 ## 6. 图、表、公式、代码
 
-- `img` 必须有 `alt` 属性。有可靠图注时 `alt` 可以重复图注要点；纯装饰图用空 `alt`。`alt` 和 `title` 中不得写制作信息（“原书第 32 页”“PDF 第 71 页”）。
+- `img` 必须有 `alt` 属性。`alt` 必须说明图的内容，或者为空：
+  - 图在 `figure` 内且 `figcaption` 已说明图的内容时，`alt` 可以为空，也可以补充图注没有说的内容。
+  - 纯装饰图用空 `alt`。
+  - 不得使用占位文字（“原书插图”“图片”“谱例、公式或记号”“image”）、书眉、页码或附近正文的 OCR 文字（SBP-FIG-005）。没有图注的内容图，由人或 AI 看图后写说明，并记入结构修正（9.2）。
+  - `alt` 和 `title` 中不得写制作信息（“原书第 32 页”“PDF 第 71 页”）。
 - `figure` 最多一个 `figcaption`，且必须是第一个或最后一个子元素。
 - `table` 的 `caption` 必须是第一个子元素；表头单元格用 `th`。
 - 公式用 MathML；行间公式必须写 `display="block"`，不得靠外层类名显示成独立一行。转换失败时在 `code` 中保留 LaTeX 原文。
-- 代码块用 `pre` > `code`，保留原样字符。
+- 代码块用 `pre` > `code`，保留原样字符。正文中夹写的代码（命令、函数调用、坐标）用行内 `code`，第 8 节的标点规则不作用于 `code`。
+
+### 6.1 列表
+
+- 原书标号规则、连续（`1. 2. 3.`、`a. b. c.`、`i. ii.`、`（1）（2）`）时，必须用 `ol` 表示，标号由列表生成：`type` 取 `1`、`a`、`A`、`i`、`I`，不从 1 开始时写 `start`，中途跳号时写 `li` 的 `value`。`li` 的文字中不得再写标号（SBP-LIST-001）。
+- 原书标号不规则或带文字（“第一，”“甲、”“步骤 A：”），或标号是内容的一部分时，用 `ul.sbp-labeled` 或 `ol.sbp-labeled`，标号写在每个 `li` 开头的 `span.sbp-num` 中。
+- 无标号的条目（`·`、`•`、`-`）用 `ul`，不保留符号字符。
+- 分级条目用嵌套列表：子列表放在上一级 `li` 内。
+- 连续三个以上以顺序标号开头的段落，应当写成列表（SBP-LIST-002）；原书确实是带编号的正文段落（例如编号定理、逐条论述）时，写入 `[[lint.allow]]` 并说明。
 
 ## 7. 注释与页码
 
@@ -150,7 +166,7 @@ reason = "原书正文讨论“返回正文”按钮"
 
 ## 8. 中文排版层（L2）
 
-只对 `lang` 为 `zh*` 的文本检查；`code`、`pre`、`kbd`、`samp`、`a[href]` 的网址文字除外。中文段落中的外文片段（例如歌名 *Hey Ya!*、品牌名 `Yahoo!`）用带 `lang` 的 `span` 或 `cite` 标出，按其语言的规则处理，不必列入例外。
+只对 `lang` 为 `zh*` 的文本检查，原样保留区（8.1）除外；`code`、`pre`、`kbd`、`samp`、`a[href]` 的网址文字除外。中文段落中的外文片段（例如歌名 *Hey Ya!*、品牌名 `Yahoo!`）用带 `lang` 的 `span` 或 `cite` 标出，按其语言的规则处理，不必列入例外。
 
 - 中文与西文、数字之间不写空格；中文标点前后不写空格。间距由构建器按目标生成。
 - 中文语境中使用全角标点：`，；：？！（）`。
@@ -159,6 +175,17 @@ reason = "原书正文讨论“返回正文”按钮"
 - 不把斜体作为中文的唯一强调手段；`em`/`i` 的中文显示方式由主题决定（着重号、换字体或加粗）。
 - 文字中间不得有孤立的全角空格；全角空格常常是转码缺字或注号残留的痕迹（ZH-005）。
 - 索引中页码之间的分隔是内容，写成全角逗号 `，`；条目与第一个页码之间的间距由主题生成。
+- 成对的括号、引号必须使用同一宽度（不得出现 `（0,6,0)`，SBP-ZH-006）。
+- 中文语境中，`code` 之外的代码片段（`cgTkDynChain；`、`acos（dot）`）应当改为行内 `code` 并恢复半角标点。代码与行文中的名称无法由程序可靠区分，由转换映射表标出（`code_pattern`），lint 不检查。
+
+### 8.1 原样保留区
+
+下列内容是书目数据或原书的特意写法，按原书字符保留，转换器不做标点、空格、省略号的规范化，lint 不做第 8 节的检查：
+
+- `copyright-page` 文档全文（含 CIP 数据、版次印次、“版权所有 翻版必究”等行内间隔）；
+- 带 `sbp-verbatim` 类名的元素及其内容（例如其他文档中引用的 CIP 数据、原书题字、手写体复制件的转写）。
+
+原样保留区仍然适用第 1–7 节和第 9 节：文字修正同样记录，制作控件同样禁止。
 
 ## 9. 来源遗留与转换复核
 
@@ -181,12 +208,31 @@ kind = "regex"                                   # text | regex（可选）
 - 修正记录随 SBP 源一起分发，读者不需要转换工具也能知道哪些字被改过。
 - 删除非公版内容（例如编者注释）、删除注号残留也是修正，同样记录。
 
+结构修正：原件结构有误、需要补回或改写结构时（OCR 丢失的标题、并在一起的两个元素、看图后重写的图片说明），写成 `kind = "structure"` 的记录：
+
+```toml
+[[correction]]
+kind = "structure"
+action = "insert"                 # insert | split | wrap | alt | merge | type
+target = "002-part.xhtml#p0012"    # 输出文档与锚点（转换器写入）
+corrected = "第一篇　导言"           # 补回或改写后的内容
+basis = "原书 PDF 第 12 页篇名页"   # 对照来源
+```
+
+- 结构修正必须写 `basis`：对照的原书页，或看图判断（`alt`）。
+- 映射表中的 `[[insert]]`、`split_at`、`set_alt` 由转换器自动写成结构修正记录。
+
 9.3 推断
 - 原书证据不足、由转换器推断的位置或结构（例如 OCR 丢失注号后，注号放在前一段末尾），必须加 `sbp-inferred`，lint 以 SBP-SRC-004 列出供复核。复核确认后可以去掉该类名。
 
 9.4 来源遗留
 - 正文中不得有 OCR 或程序的原始数据（`{'bbox': …, 'content': …}` 等，SBP-SRC-002）。
 - 在原书换页处被切断的段落必须合并（SBP-SRC-003）：判断依据是段落在句中结束、后面紧跟页码锚点和下一段。
+
+9.5 原件不可变
+- 转换的输入必须是归档在任务目录 `sources/` 中的原件，并记录 sha256（`[conversion] input`、`input_sha256`）。
+- 交付目录（成品 EPUB、阅读版链接目录）中的文件不得作为输入：成品由 SBP 源构建，用成品重新转换会丢失原件中的信息，并可能覆盖归档。
+- 归档中已有同名而内容不同的文件时，转换器必须停止，不得覆盖。
 
 ## 10. 一致性等级与规则表
 
@@ -223,6 +269,8 @@ kind = "regex"                                   # text | regex（可选）
 | SBP-ELM-008 | 1 | error | br 出现在允许位置之外 |
 | SBP-ELM-009 | 1 | error | epub:type 值不在词表中或用在错误的元素上 |
 | SBP-ELM-010 | 1 | error | 源文件中出现构建器专用类名 sbp-autospace |
+| SBP-ELM-011 | 1 | error | 只能包含行内内容的元素（p、h1–h4、dt、caption）中嵌套了块元素 |
+| SBP-ELM-012 | 1 | error | class 属性为空 |
 | SBP-STR-001 | 1 | error | section 的第一个元素不是标题 |
 | SBP-STR-002 | 1 | error | 标题级别与 section 嵌套深度不一致 |
 | SBP-STR-003 | 1 | error | 一个 section 有多个自己的标题 |
@@ -234,6 +282,9 @@ kind = "regex"                                   # text | regex（可选）
 | SBP-FIG-002 | 1 | error | figcaption 多于一个或位置错误 |
 | SBP-FIG-003 | 1 | error | caption 不是 table 的第一个子元素 |
 | SBP-FIG-004 | 1 | warning | figure 中没有图片、表格、公式或代码 |
+| SBP-FIG-005 | 1 | warning | alt 是占位文字、书眉或页码，没有说明图的内容 |
+| SBP-LIST-001 | 1 | warning | ol 的条目文字开头又写了标号（编号重复） |
+| SBP-LIST-002 | 1 | warning | 连续三个以上段落以顺序标号开头，疑似未写成列表 |
 | SBP-NOTE-001 | 1 | error | 注号不是 a，或指向的不是注释 |
 | SBP-NOTE-002 | 1 | error | 注释没有被任何注号引用 |
 | SBP-NOTE-003 | 1 | error | 注释中有指回正文的链接 |
@@ -247,11 +298,13 @@ kind = "regex"                                   # text | regex（可选）
 | SBP-SRC-002 | 1 | error | 正文中有 OCR 或程序的原始数据（如 {'bbox': …}） |
 | SBP-SRC-003 | 1 | warning | 段落疑似在原书换页处被切断 |
 | SBP-SRC-004 | 1 | warning | 位置由转换器推断（sbp-inferred），需要人工复核 |
+| SBP-SRC-005 | 1 | warning | [conversion] 没有记录原件的 input_sha256 |
 | SBP-ZH-001 | 2 | error | 中文与西文、数字之间或中文标点两侧有空格 |
 | SBP-ZH-002 | 2 | warning | 中文语境中使用半角标点 |
 | SBP-ZH-003 | 2 | warning | 中文语境中使用直引号 |
 | SBP-ZH-004 | 2 | warning | 省略号、破折号写法不规范 |
 | SBP-ZH-005 | 2 | warning | 文字中间有孤立的全角空格（可能是转码缺字或注号残留） |
+| SBP-ZH-006 | 2 | warning | 成对括号宽度不一致（一半全角、一半半角） |
 
 ## 11. 构建器生成的内容
 
@@ -266,9 +319,11 @@ kind = "regex"                                   # text | regex（可选）
 | 中西文间距 | HTML：CSS `text-autospace`；EPUB：在边界插入 `span.sbp-autospace`（内含 U+2005），并关闭 `text-autospace` 以免重复 |
 | 无障碍元数据 | `accessMode`、`accessibilityFeature`（结构导航、目录、阅读顺序、有页码时加页码导航）、`accessibilityHazard`、`accessibilitySummary` |
 | 样式表链接、图片懒加载等 | 主题与输出格式 |
+| 有序列表的标号 | `ol` 的 `type`、`start`、`li@value` |
 
 ## 12. 修订记录
 
+- v0.6（2026-11-29）：根据 Selfmade 14 本书的转换结果修订。新增原样保留区（8.1，`sbp-verbatim`，`copyright-page` 全文）；新增列表规则（6.1，`sbp-labeled`）；`alt` 不得用占位文字和书眉，有图注时可以为空；新增结构修正记录（9.2 `kind = "structure"`）和原件不可变规则（9.5）；成对括号同宽，`code` 外的代码片段改为 `code`；内容模型与空 `class` 检查；新增 7 条规则（共 58 条）。
 - v0.5（2026-11-28）：根据 8 本书的试用结果修订。新增第 9 节（转换复核、修正记录、推断、来源遗留）；尾注改为 `endnotes` 文档内的 `ol > li`；`pagebreak` 只写印刷页码；`alt`/`title` 不得含制作信息；行间公式写 `display="block"`；词表增加 `practice`、`practices`、`learning-objectives`、`summary`、`sbp-keypoint`、`sbp-terms`、`sbp-signature`、`sbp-inferred` 与 `code` 的 `language-*`；中文规则跳过标了外文 `lang` 的片段；新增 10 条规则（共 51 条）。
 - v0.4（2026-11-28）：增加 `sbp-indent-1`～`3`；book.toml 增加 `date`、`original_title`、`privacy`、`extensions`；新增第 10 节；“↩”计入制作控件（SBP-CTL-001）。
 - v0.3（2026-11-28）：首个编号规则版本，41 条规则。

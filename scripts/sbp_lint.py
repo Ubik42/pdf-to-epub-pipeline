@@ -46,6 +46,8 @@ RULES = {
     'SBP-ELM-008': (1, 'error', 'br 出现在允许位置之外'),
     'SBP-ELM-009': (1, 'error', 'epub:type 值不在词表中或用在错误的元素上'),
     'SBP-ELM-010': (1, 'error', '源文件中出现构建器专用类名 sbp-autospace'),
+    'SBP-ELM-011': (1, 'error', '只能包含行内内容的元素（p、h1–h4、dt、caption）中嵌套了块元素'),
+    'SBP-ELM-012': (1, 'error', 'class 属性为空'),
     'SBP-STR-001': (1, 'error', 'section 的第一个元素不是标题'),
     'SBP-STR-002': (1, 'error', '标题级别与 section 嵌套深度不一致'),
     'SBP-STR-003': (1, 'error', '一个 section 有多个自己的标题'),
@@ -57,6 +59,9 @@ RULES = {
     'SBP-FIG-002': (1, 'error', 'figcaption 多于一个或位置错误'),
     'SBP-FIG-003': (1, 'error', 'caption 不是 table 的第一个子元素'),
     'SBP-FIG-004': (1, 'warning', 'figure 中没有图片、表格、公式或代码'),
+    'SBP-FIG-005': (1, 'warning', 'alt 是占位文字、书眉或页码，没有说明图的内容'),
+    'SBP-LIST-001': (1, 'warning', 'ol 的条目文字开头又写了标号（编号重复）'),
+    'SBP-LIST-002': (1, 'warning', '连续三个以上段落以顺序标号开头，疑似未写成列表'),
     'SBP-NOTE-001': (1, 'error', '注号不是 a，或指向的不是注释'),
     'SBP-NOTE-002': (1, 'error', '注释没有被任何注号引用'),
     'SBP-NOTE-003': (1, 'error', '注释中有指回正文的链接'),
@@ -70,11 +75,13 @@ RULES = {
     'SBP-SRC-002': (1, 'error', '正文中有 OCR 或程序的原始数据（如 {\'bbox\': …}）'),
     'SBP-SRC-003': (1, 'warning', '段落疑似在原书换页处被切断'),
     'SBP-SRC-004': (1, 'warning', '位置由转换器推断（sbp-inferred），需要人工复核'),
+    'SBP-SRC-005': (1, 'warning', '[conversion] 没有记录原件的 input_sha256'),
     'SBP-ZH-001': (2, 'error', '中文与西文、数字之间或中文标点两侧有空格'),
     'SBP-ZH-002': (2, 'warning', '中文语境中使用半角标点'),
     'SBP-ZH-003': (2, 'warning', '中文语境中使用直引号'),
     'SBP-ZH-004': (2, 'warning', '省略号、破折号写法不规范'),
     'SBP-ZH-005': (2, 'warning', '文字中间有孤立的全角空格（可能是转码缺字或注号残留）'),
+    'SBP-ZH-006': (2, 'warning', '成对括号宽度不一致（一半全角、一半半角）'),
 }
 
 STRUCT = {'section', 'header', 'h1', 'h2', 'h3', 'h4', 'aside'}
@@ -92,7 +99,8 @@ ELEMENT_ATTRS = {
 }
 SBP_CLASSES = {'sbp-num', 'sbp-label', 'sbp-byline', 'sbp-affiliation', 'sbp-verse', 'sbp-line', 'sbp-drama',
                'sbp-speech', 'sbp-speaker', 'sbp-direction', 'sbp-original',
-               'sbp-indent-1', 'sbp-indent-2', 'sbp-indent-3', 'sbp-keypoint', 'sbp-terms', 'sbp-signature', 'sbp-inferred'}
+               'sbp-indent-1', 'sbp-indent-2', 'sbp-indent-3', 'sbp-keypoint', 'sbp-terms', 'sbp-signature', 'sbp-inferred',
+               'sbp-verbatim', 'sbp-labeled'}
 CODE_LANG = re.compile(r'^language-[a-z0-9+#-]+$')
 DOC_TYPES = {'titlepage', 'halftitlepage', 'copyright-page', 'dedication', 'epigraph', 'foreword', 'preface',
              'introduction', 'prologue', 'acknowledgments', 'contributors', 'part', 'chapter', 'conclusion',
@@ -122,6 +130,12 @@ ZH002 = re.compile(rf'(?<=[{HAN}])[,;:?!()]|[,;:?!(](?=[{HAN}])')
 ZH003 = re.compile(rf'(?<=[{HAN}])["\']|["\'](?=[{HAN}])')
 ZH004 = re.compile(r'\.\.\.|。。。|(?<!-)--(?!-)')
 TEXT_EXCLUDE = {'code', 'kbd', 'samp', 'pre'}
+INLINE_ONLY = {'p', 'h1', 'h2', 'h3', 'h4', 'dt', 'caption'}
+ALT_PLACEHOLDER = re.compile(r'^\s*(?:原书|本书)?(?:插图|图片|图像|配图|示意图|谱例|公式|记号|图|或|、|\s)+\s*$'
+                             r'|^\s*(?:image|img|figure|picture|illustration|photo)\s*\d*\s*$', re.I)
+ALT_FOLIO = re.compile(r'^\s*\d{1,4}\s+\S|\S\s+\d{1,4}\s*$')
+LIST_LABEL = re.compile(r'^\s*(?:[（(]\s*(\d+|[a-zA-Z])\s*[）)]|(\d+|[a-zA-Z]|[ivxIVX]+)\s*[.．、)）](?!\d))')
+ZH006 = re.compile(r'（[^（）()]*\)|\([^（）()]*）')  # a bracket pair with mixed widths
 TEXT_BLOCKS = {'p', 'li', 'dt', 'dd', 'h1', 'h2', 'h3', 'h4', 'figcaption', 'caption', 'td', 'th', 'address'}
 
 
@@ -196,12 +210,16 @@ class Linter:
             try:
                 items = tomllib.loads(corr.read_text(encoding='utf-8')).get('correction', [])
                 for k, c in enumerate(items, 1):
-                    if not all(c.get(f) is not None for f in ('original', 'corrected', 'basis')):
+                    need = ('action', 'target', 'basis') if c.get('kind') == 'structure' else ('original', 'corrected', 'basis')
+                    if not all(c.get(f) is not None for f in need):
                         self.add('SBP-PKG-007', 'corrections.toml', detail=f'第 {k} 条缺少字段')
             except tomllib.TOMLDecodeError as e:
                 self.add('SBP-PKG-007', 'corrections.toml', detail=str(e))
         for k in meta.get('conversion', {}).get('unreviewed', []):
             self.add('SBP-SRC-001', 'book.toml', detail=k)
+        if 'conversion' in meta and not meta['conversion'].get('input_sha256'):
+            self.add('SBP-SRC-005', 'book.toml')
+        self.book_title = book.get('title', '')
         self.docs = docs
         self.ids = {n: {el.get('id') for el in t.iter() if isinstance(el.tag, str) and el.get('id')}
                     for n, t in docs.items()}
@@ -276,6 +294,7 @@ class Linter:
                 self.add('SBP-STR-004', name, detail=i)
         for sec in body.iter(f'{{{XH}}}section'):
             self.check_section(name, sec)
+        self.check_label_runs(name, body)
         for h in body.iter(*(f'{{{XH}}}{t}' for t in HEADINGS)):
             owner = next((a for a in h.iterancestors() if local(a) in
                           ('section', 'aside', 'figure', 'blockquote', 'table', 'li', 'dd')), None)
@@ -296,6 +315,17 @@ class Linter:
                 self.add('SBP-ELM-006', name, el, detail=attr)
             elif attr not in allowed:
                 self.add('SBP-ELM-003', name, el, detail=f'{tag}@{etree.QName(attr).localname}')
+        if 'class' in el.attrib and not el.get('class').strip():
+            self.add('SBP-ELM-012', name, el)
+        if tag in INLINE_ONLY:
+            for d in el.iterdescendants():
+                if isinstance(d.tag, str) and ns(d) == XH and local(d) in (BLOCK | STRUCT):
+                    self.add('SBP-ELM-011', name, el, detail=f'{tag} > {local(d)}')
+                    break
+        if tag == 'li' and el.getparent() is not None and local(el.getparent()) == 'ol' \
+                and 'sbp-labeled' not in (el.getparent().get('class') or '').split() \
+                and 'endnotes' != self.doc_type.get(name) and LIST_LABEL.match(el.text or ''):
+            self.add('SBP-LIST-001', name, el, detail=(el.text or '')[:30])
         for c in (el.get('class') or '').split():
             if c == 'sbp-autospace':
                 self.add('SBP-ELM-010', name, el)
@@ -326,8 +356,12 @@ class Linter:
         if tag == 'aside' and not types(el):
             self.add('SBP-STR-006', name, el)
         if tag == 'img':
-            if el.get('alt') is None:
+            alt = el.get('alt')
+            if alt is None:
                 self.add('SBP-FIG-001', name, el, detail=el.get('src') or '')
+            elif alt.strip() and (ALT_PLACEHOLDER.match(alt) or (self.book_title and self.book_title[:6] in alt
+                                                                 and ALT_FOLIO.search(alt))):
+                self.add('SBP-FIG-005', name, el, detail=f'{alt}（{el.get("src") or ""}）')
             src = el.get('src')
             if src:
                 p = (self.src / name).parent.joinpath(src).resolve()
@@ -437,12 +471,43 @@ class Linter:
                     self.check_split(name, el, text)
             if self.level < 2 or text is None or not self.lang(el).startswith('zh'):
                 continue
-            for rule, rx in (('SBP-ZH-001', ZH001), ('SBP-ZH-002', ZH002),
-                             ('SBP-ZH-003', ZH003), ('SBP-ZH-004', ZH004), ('SBP-ZH-005', IDEO_SPACE)):
+            if self.doc_type.get(name) == 'copyright-page' or any(
+                    'sbp-verbatim' in (a.get('class') or '').split() for a in [el, *el.iterancestors()]):
+                continue  # 8.1 verbatim zone
+            for rule, rx in (('SBP-ZH-001', ZH001), ('SBP-ZH-002', ZH002), ('SBP-ZH-003', ZH003),
+                             ('SBP-ZH-004', ZH004), ('SBP-ZH-005', IDEO_SPACE), ('SBP-ZH-006', ZH006)):
                 m = rx.search(text)
                 if m:
                     s = max(0, m.start() - 12)
                     self.add(rule, name, el, detail=f'{len(rx.findall(text))} 处：…{text[s:m.end() + 12]}…')
+
+    @staticmethod
+    def label_value(text):
+        m = LIST_LABEL.match(text or '')
+        if not m:
+            return None
+        v = m.group(1) or m.group(2)
+        if v.isdigit():
+            return ('n', int(v))
+        if len(v) == 1 and v.isalpha():
+            return ('a', ord(v.lower()) - 96)
+        return None
+
+    def check_label_runs(self, name, body):
+        """Three or more sibling paragraphs that start 1. 2. 3. (or a. b. c.) are probably a list."""
+        for parent in body.iter():
+            if not isinstance(parent.tag, str):
+                continue
+            run, prev = [], None
+            for c in list(parent) + [None]:
+                v = self.label_value(c.text) if c is not None and isinstance(c.tag, str) and local(c) == 'p' else None
+                if v and prev and v[0] == prev[0] and v[1] == prev[1] + 1:
+                    run.append(c)
+                else:
+                    if len(run) >= 3:
+                        self.add('SBP-LIST-002', name, run[0], detail=f'{len(run)} 段：' + (run[0].text or '')[:24])
+                    run = [c] if v and v[1] == 1 else []
+                prev = v if run else None
 
     def check_split(self, name, el, text):
         """A paragraph that stops mid-sentence right before a page marker and a following paragraph."""

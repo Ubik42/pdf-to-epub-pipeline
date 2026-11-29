@@ -6,7 +6,7 @@
 [book]
 privacy = "personal"
 title = "配器法教程（第三版·上下册）"
-extensions = { "x-adler-example-caption" = "谱例标题（“例2—1 ……:”），原书印在谱例图片之前", "x-adler-media" = "原书光盘音轨标记（CD-ROM、CD-n/TR.n），本书未附光盘", "x-adler-item-1" = "原书分级条目第一级（标号 1.、2. 保留在文字中）", "x-adler-item-2" = "原书分级条目第二级（a.、b.）", "x-adler-item-3" = "原书分级条目第三级（·）", "x-adler-item-cont" = "分级条目下的续行或子项", "x-adler-reading" = "各节末尾的“补充学习材料”作品清单", "x-adler-names" = "乐器或技法标题下的多语种名称行", "x-adler-roster" = "乐队编制清单中的一行", "x-adler-score-order" = "总谱中乐器的排列顺序清单", "x-adler-term-card" = "附录1 一件乐器的多语种名称卡", "x-adler-term-category" = "附录1 乐器组的多语种名称卡", "x-adler-annotation" = "参考书目条目后的作者评注", "x-adler-toc" = "原书印刷目录（页码为原书页码）", "x-adler-toc-1" = "原书目录中的部分或分册标题", "x-adler-toc-2" = "原书目录中的章标题", "x-adler-h5" = "原书第五级标题（SBP 标题最深为 h4），例如第十二章的单件打击乐器" }
+extensions = { "x-adler-example-caption" = "谱例标题（“例2—1 ……:”），原书印在谱例图片之前", "x-adler-media" = "原书光盘音轨标记（CD-ROM、CD-n/TR.n），本书未附光盘", "x-adler-reading" = "各节末尾的“补充学习材料”作品清单", "x-adler-names" = "乐器或技法标题下的多语种名称行", "x-adler-roster" = "乐队编制清单中的一行", "x-adler-score-order" = "总谱中乐器的排列顺序清单", "x-adler-term-card" = "附录1 一件乐器的多语种名称卡", "x-adler-term-category" = "附录1 乐器组的多语种名称卡", "x-adler-annotation" = "参考书目条目后的作者评注", "x-adler-toc" = "原书印刷目录（页码为原书页码）", "x-adler-toc-1" = "原书目录中的部分或分册标题", "x-adler-toc-2" = "原书目录中的章标题", "x-adler-h5" = "原书第五级标题（SBP 标题最深为 h4），例如第十二章的单件打击乐器" }
 
 # ---- 文字修正 ----
 [[replace]]
@@ -121,33 +121,41 @@ note = "原书分例标号“a.”的图片（与后面的“b.”条目对应�
 # ---- 条目与清单 ----
 [[rule]]
 tag = "p"
+class = "list-item list-level-2"
+text = '^\s*[a-z]\.\s*$'
+caption_for_next = "figure"
+note = "只有分例标号“a.”“b.”的条目（3 处，第十章、第十六章）：标号属于后面的谱例，作为它的图注"
+
+[[rule]]
+tag = "p"
 class = "list-item list-level-1"
-set_class = "x-adler-item-1"
-note = "分级条目第一级，标号 1.、2. 在 span.list-label 中，去掉 span 后留在文字开头"
+list_level = 1
+note = "分级条目第一级：连续条目组成 ol，原书标号 1.、2. 由列表生成（SBP 6.1）"
 
 [[rule]]
 tag = "p"
 class = "list-item"
-set_class = "x-adler-item-1"
+list_level = 1
 note = "同上（自制版漏写层级类名的一处）"
 
 [[rule]]
 tag = "p"
 class = "list-item list-level-2"
-set_class = "x-adler-item-2"
-note = "分级条目第二级（a.、b.）"
+list_level = 2
+note = "分级条目第二级（a.、b.）：嵌套在上一级条目内"
 
 [[rule]]
 tag = "p"
 class = "list-item list-level-3"
-set_class = "x-adler-item-3"
-note = "分级条目第三级（·、•）"
+list_level = 3
+list = "ul"
+note = "分级条目第三级（·、•）：无序子列表，不保留符号字符"
 
 [[rule]]
 tag = "div"
 class = "list-continuation"
-set_class = "x-adler-item-cont"
-note = "条目下的续行或子项（例：古典管弦乐队编制下的“2 支长笛”）"
+list_continue = true
+note = "条目下的续行或子项（例：古典管弦乐队编制下的“2 支长笛”）：并入上一个条目"
 
 [[rule]]
 tag = "div"

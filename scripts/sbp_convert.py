@@ -74,7 +74,8 @@ def new_stats():
             'zh_spaces_removed': 0, 'zh_punct_fixed': 0, 'pagebreaks': 0, 'noterefs_inferred': 0, 'links_rewritten': 0,
             'links_unresolved': [], 'skipped_documents': [], 'merged_continuations': [],
             'pagebreaks_demoted': Counter(), 'alt_cleaned': 0, 'split_merged': 0, 'endnotes_collected': 0,
-            'notes_from_markers': 0, 'notes_unmatched': [], 'index_entries': 0}
+            'notes_from_markers': 0, 'notes_unmatched': [], 'index_entries': 0, 'list_items': 0,
+            'lists_numbered': 0, 'lists_labeled': 0, 'inserted': Counter(), 'alt_placeholder_cleared': 0}
 
 
 STATS = new_stats()
@@ -225,7 +226,15 @@ def matches(rule, el, name, orig):
 
 def apply_map(body, rules, name):
     orig = {el: el.get('class') for el in body.iter() if isinstance(el.tag, str)}  # match on source classes
-    for el in list(body.iter()):
+    redo = []
+    _apply_rules(list(body.iter()), rules, name, orig, redo)
+    if redo:  # a paragraph that received a merged continuation is matched again (e.g. merge, then split_term)
+        _apply_rules(redo, [r if not r.get('merge_into_previous') else {**r, 'tag': '\0'} for r in rules],
+                     name, orig, [])
+
+
+def _apply_rules(elements, rules, name, orig, redo):
+    for el in elements:
         if not isinstance(el.tag, str) or el.getparent() is None:
             continue
         for i, r in enumerate(rules):
@@ -302,6 +311,8 @@ def apply_map(body, rules, name):
                         prev.append(c)
                     drop(el)
                     STATS['rules'][f'{i}:merged'] += 1
+                    if prev not in redo:
+                        redo.append(prev)
                 break
             if r.get('figure_from_previous'):
                 label = re.compile(r.get('label_pattern', r'^\(?[a-z0-9]\)?$'))
@@ -377,6 +388,12 @@ def apply_map(body, rules, name):
                 wrap_code(el, re.compile(r['wrap_code']))
             if r.get('index_level'):
                 el.set('data-sbp-index-level', str(int(r['index_level'])))  # nested by build_index_lists()
+            if r.get('list_level'):  # flat numbered or bulleted paragraphs → nested ol/ul (build_lists)
+                el.set('data-sbp-list', f"{r.get('list', 'ol')}|{int(r['list_level'])}")
+                if r.get('list_marker'):
+                    el.set('data-sbp-list-marker', r['list_marker'])
+            if r.get('list_continue'):  # a continuation line: goes into the previous list item
+                el.set('data-sbp-list', 'cont|0')
             if r.get('split_at'):
                 # one source element holds two (e.g. a credit line merged with the next epigraph):
                 # cut its plain text at the first match; the rest becomes a sibling described by split_rest
@@ -532,7 +549,8 @@ def apply_map(body, rules, name):
                 drop(el)
             elif r.get('unwrap'):
                 unwrap(el)
-            break
+            if not r.get('continue'):  # continue = true: later matching rules also apply
+                break
 
 
 # ---------- generic normalization ----------
@@ -620,6 +638,8 @@ def normalize(body, top, doc_type):
             continue
         allowed = L.GLOBAL_ATTRS | L.ELEMENT_ATTRS.get(tag, set())
         for attr in list(el.attrib):
+            if attr.startswith('data-sbp-'):
+                continue  # converter-internal markers, consumed later
             if attr not in allowed or attr == 'style':
                 STATS['dropped_attr'][f'{tag}@{etree.QName(attr).localname}'] += 1
                 del el.attrib[attr]
@@ -821,10 +841,36 @@ ZH_HALF_PAIR_RX = re.compile(r'（([^（）()]*)\)|\(([^（）()]*)）')  # a pa
 ZH_ELLIPSIS_RX = re.compile(rf'(?<=[{L.HAN}，。！？”])(?:\.{{3,}}|。{{3,}}|…(?!…))')
 
 
+def verbatim(el):
+    return any('sbp-verbatim' in (a.get('class') or '').split() for a in [el, *el.iterancestors()])
+
+
+def fix_pairs_across(el, segs):
+    """A bracket pair split by inline elements (math, links) keeps one width: '（' … ')' → '（' … '）'."""
+    stack = []
+    for s in segs:
+        if s is None:
+            continue
+        v = getattr(s[0], s[1]) or ''
+        for k, ch in enumerate(v):
+            if ch in '(（':
+                stack.append((s, k, ch))
+            elif ch in ')）' and stack:
+                s0, k0, ch0 = stack.pop()
+                if (ch0 == '（') != (ch == '）'):
+                    if ch == ')':
+                        cur = getattr(s[0], s[1])
+                        setattr(s[0], s[1], cur[:k] + '）' + cur[k + 1:])
+                    else:
+                        cur = getattr(s0[0], s0[1])
+                        setattr(s0[0], s0[1], cur[:k0] + '（' + cur[k0 + 1:])
+                    STATS['zh_punct_fixed'] += 1
+
+
 def fix_zh_punct(body):
     """GB/T 15834: full-width punctuation next to Chinese characters; …… for ellipses (SBP-ZH-002/004)."""
     for el in body.iter(*(q(t) for t in L.TEXT_BLOCKS)):
-        if not L.Linter.lang(el).startswith('zh'):
+        if not L.Linter.lang(el).startswith('zh') or verbatim(el):
             continue
         segs = []
         text_segments(el, segs)
@@ -841,6 +887,7 @@ def fix_zh_punct(body):
             if n or k:
                 setattr(s[0], s[1], new)
                 STATS['zh_punct_fixed'] += n + k
+        fix_pairs_across(el, segs)
 
 
 def split_br_blocks(body):
@@ -916,6 +963,16 @@ HEADING_NUM = re.compile(r'^\s*(第[0-9一二三四五六七八九十百零〇]+
 
 CAPTION_LABEL = re.compile(r'^\s*((?:谱例|例|图|表|Figure|Fig\.|Table|Example)\s*[0-9A-Z]+(?:\s*[-—–.．·]\s*[0-9]+)*[a-z]?)(?=\s|[^0-9A-Za-z.．—–-])')
 CAPTION_LABEL_ONLY = re.compile(r'^\s*((?:谱例|例|图|表|Figure|Fig\.|Table|Example)\s*[0-9A-Z]+(?:\s*[-—–.．·]\s*[0-9]+)*[a-z]?)\s*$')
+
+
+def clear_placeholder_alt(top):
+    """alt="原书插图" next to a real figcaption says nothing; an empty alt lets the caption speak (SBP 6)."""
+    for im in top.iter(q('img')):
+        alt = im.get('alt') or ''
+        fig = next((a for a in im.iterancestors() if local(a) == 'figure'), None)
+        if alt.strip() and L.ALT_PLACEHOLDER.match(alt) and fig is not None and fig.find(q('figcaption')) is not None:
+            im.set('alt', '')
+            STATS['alt_placeholder_cleared'] += 1
 
 
 def label_captions(top):
@@ -1153,6 +1210,170 @@ def wrap_code(el, rx):
             STATS['rules']['wrap_code'] += len(parts)
 
 
+LIST_MARK = re.compile(r'^\s*(?:[（(]\s*([0-9]+|[A-Za-z]|[ivxlcdmIVXLCDM]+)\s*[）)]|([0-9]+|[A-Za-z]|[ivxlcdmIVXLCDM]+)\s*[.．、)）](?![0-9]))\s*')
+BULLET_MARK = re.compile(r'^\s*[·•●○◦▪■□\-–—*]\s*')
+ROMAN = {'i': 1, 'v': 5, 'x': 10, 'l': 50, 'c': 100, 'd': 500, 'm': 1000}
+
+
+def roman_value(t):
+    t = t.lower()
+    if not t or any(c not in ROMAN for c in t):
+        return None
+    total = 0
+    for k, c in enumerate(t):
+        v = ROMAN[c]
+        total += -v if k + 1 < len(t) and ROMAN[t[k + 1]] > v else v
+    return total
+
+
+def list_numbering(tokens):
+    """(type, values) when the markers form one regular sequence, else None."""
+    if all(t.isdigit() for t in tokens):
+        return '1', [int(t) for t in tokens]
+    romans = [roman_value(t) for t in tokens]
+    letters = [ord(t.lower()) - 96 if len(t) == 1 and t.isalpha() else None for t in tokens]
+    for kind, vals in (('a', letters), ('i', romans)):
+        if None in vals or any(b <= a for a, b in zip(vals, vals[1:])):
+            continue
+        if kind == 'i' and len(tokens) > 1 and all(len(t) == 1 for t in tokens) and vals != list(range(vals[0], vals[0] + len(vals))):
+            continue  # "c. d. e." are letters, not roman numerals
+        if kind == 'a' and any(len(t) > 1 for t in tokens):
+            continue
+        upper = all(t.isupper() for t in tokens)
+        return (kind.upper() if upper else kind), vals
+    return None
+
+
+def number_list(lst, marker_rx):
+    """Turn literal markers into ol numbering (type/start/value); irregular markers stay as span.sbp-num."""
+    items = [li for li in lst if isinstance(li.tag, str) and local(li) == 'li']
+    if not items:
+        return
+    if local(lst) == 'ul':
+        for li in items:
+            if li.text:
+                li.text = BULLET_MARK.sub('', li.text, count=1)
+        return
+    found = [marker_rx.match(li.text or '') for li in items]
+    tokens = [(m.group(1) or m.group(2)) if m and m.lastindex else None for m in found]
+    seq = list_numbering(tokens) if all(tokens) else None
+    if seq:
+        kind, vals = seq
+        if kind != '1':
+            lst.set('type', kind)
+        if vals[0] != 1:
+            lst.set('start', str(vals[0]))
+        for k, (li, m) in enumerate(zip(items, found)):
+            li.text = li.text[m.end():]
+            if k and vals[k] != vals[k - 1] + 1:
+                li.set('value', str(vals[k]))
+        STATS['lists_numbered'] += 1
+        return
+    lst.set('class', ((lst.get('class') or '') + ' sbp-labeled').strip())
+    for li, m in zip(items, found):
+        m = m or re.match(r'^\s*(\S{1,8}?[，、：:.．）)])\s*', li.text or '')
+        if not m:
+            continue
+        num = etree.Element(q('span'))
+        num.set('class', 'sbp-num')
+        num.text = m.group(0).strip()
+        num.tail = li.text[m.end():]
+        li.text = None
+        li.insert(0, num)
+    STATS['lists_labeled'] += 1
+
+
+def build_lists(body):
+    """Runs of paragraphs marked by list_level (1 = top) become nested lists; list_continue lines join the last item."""
+    LV, MK = 'data-sbp-list', 'data-sbp-list-marker'
+    for first in list(body.iter()):
+        if not isinstance(first.tag, str) or first.get(LV) is None or first.getparent() is None \
+                or first.get(LV).startswith('cont'):
+            continue
+        prev = first.getprevious()
+        while prev is not None and (not isinstance(prev.tag, str) or 'pagebreak' in L.types(prev)):
+            prev = prev.getprevious()
+        if prev is not None and prev.get(LV) is not None:
+            continue  # not the start of a run
+        run, el = [], first
+        while el is not None and (not isinstance(el.tag, str) or el.get(LV) is not None
+                                  or 'pagebreak' in L.types(el)):
+            if isinstance(el.tag, str):
+                run.append(el)
+            el = el.getnext()
+        while run and run[-1].get(LV) is None:
+            run.pop()  # trailing page markers stay outside
+        kind0, lv0 = first.get(LV).split('|')
+        host = prev if prev is not None and local(prev) in ('ol', 'ul') and len(prev) and int(lv0) > 1 else None
+        if host is not None:  # sub-items right after a list: nest them under its last item
+            root = host
+            root.tail = (root.tail or '') + (run[-1].tail or '')
+            run[-1].tail = None
+        else:
+            root = etree.Element(q(kind0))
+            first.addprevious(root)
+            root.tail, run[-1].tail = run[-1].tail, None
+        stack = [(1, root)]
+        lists = [root] if host is None else []
+        markers = {id(root): first.get(MK)}
+        for e in run:
+            spec = e.attrib.pop(LV, None)
+            mk = e.attrib.pop(MK, None)
+            if spec is None or spec.startswith('cont'):  # page marker or continuation: into the last item
+                target = stack[-1][1][-1] if len(stack[-1][1]) else None
+                if target is None:
+                    stack[-1][1].append(e)
+                    continue
+                e.tail = None
+                target.append(e)
+                if local(e) == 'div' and not e.attrib:
+                    unwrap(e)  # the continuation wrapper itself carries no meaning
+                continue
+            kind, lv = spec.split('|')
+            lv = max(1, int(lv))
+            while len(stack) > 1 and stack[-1][0] > lv:
+                stack.pop()
+            while stack[-1][0] < lv and len(stack[-1][1]):
+                sub = etree.SubElement(stack[-1][1][-1], q(kind))
+                stack.append((stack[-1][0] + 1, sub))
+                lists.append(sub)
+                markers[id(sub)] = mk
+            e.tag = q('li')
+            for k in ('class', EP_TYPE):
+                if k in e.attrib and not (k == 'class' and e.get('class', '').startswith('x-')):
+                    del e.attrib[k]
+            e.tail = None
+            stack[-1][1].append(e)
+            STATS['list_items'] += 1
+        for lst in lists:
+            number_list(lst, re.compile(markers.get(id(lst))) if markers.get(id(lst)) else LIST_MARK)
+
+
+def apply_inserts(body, inserts, name):
+    """[[insert]]: add an element the original lost (an OCR-dropped heading). Needs basis; recorded as a structure correction."""
+    for k, ins in enumerate(inserts):
+        if 'file' in ins and not fnmatch.fnmatch(name, ins['file']):
+            continue
+        ref_id = ins.get('before') or ins.get('after')
+        ref = next((e for e in body.iter() if isinstance(e.tag, str) and e.get('id') == ref_id), None)
+        if ref is None:
+            continue
+        new = etree.Element(q(ins.get('tag', 'p')))
+        new.text = ins.get('text', '')
+        if ins.get('type'):
+            new.set(EP_TYPE, ins['type'])
+        if ins.get('class'):
+            new.set('class', ins['class'])
+        new.set('id', ins.get('id', f'{ref_id}-ins{k}'))
+        if ins.get('before'):
+            ref.addprevious(new)
+            new.tail = ref.getparent().text if False else None
+        else:
+            new.tail, ref.tail = ref.tail, None
+            ref.addnext(new)
+        STATS['inserted'][f'{k}'] += 1
+
+
 def build_index_lists(body):
     """Flat index paragraphs marked by index_level (1 = main entry, 2 = sub-entry …) become nested
     ul[index-entry-list] > li[index-entry] lists, as the SBP index profile requires."""
@@ -1223,7 +1444,7 @@ def drop_empty_blocks(body):
 
 def fix_zh_spaces(body):
     for el in body.iter(*(q(t) for t in L.TEXT_BLOCKS)):
-        if not L.Linter.lang(el).startswith('zh'):
+        if not L.Linter.lang(el).startswith('zh') or verbatim(el):
             continue
         segs = []
         text_segments(el, segs)
@@ -1273,6 +1494,7 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
     apply_replacements(body, conf.get('replace', []))
     apply_map(body, rules, orig)
     build_index_lists(body)
+    apply_inserts(body, conf.get('insert', []), orig)
     opts = conf.get('options', {})
     if opts.get('code_pattern'):  # inline code written as plain text: protect it from Chinese punctuation fixes
         rx = re.compile(opts['code_pattern'])
@@ -1298,10 +1520,12 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
         doc_type = next((d['type'] for d in conf.get('doc', []) if d.get('type') and d.get('file')
                          and fnmatch.fnmatch(orig, d['file'])), None)
     normalize(body, top, doc_type)
+    build_lists(body)  # after normalize: bare wrapper divs between the items are gone
     if conf.get('options', {}).get('merge_split_paragraphs', True):
         merge_split_paragraphs(body)
     number_headings(top)
     label_captions(top)
+    clear_placeholder_alt(top)
     strip_layout_whitespace(body)
     drop_empty_blocks(body)
     infer_notes(body)
@@ -1518,7 +1742,7 @@ def serialize_unit(u):
     body.text = '\n'
     body.append(u['top'])
     u['top'].tail = '\n'
-    if lang.startswith('zh') and not original:
+    if lang.startswith('zh') and not original and u.get('type') != 'copyright-page':  # 8.1 verbatim zone
         fix_punct = u.get('fix_punct', True)
         if fix_punct:
             fix_zh_punct(body)  # before spacing: '，' then drops the space that followed ','
@@ -1555,30 +1779,45 @@ def corrections_from(conf):
         items.append({'original': r['pattern'], 'corrected': r.get('with', ''), 'basis': r.get('note', ''),
                       'count': n, 'kind': 'regex'})
     for i, r in enumerate(conf.get('rule', [])):
+        where = r.get('id') or r.get('text') or r.get('class') or r.get('tag', '')
+        target = f"{r.get('file', '*')}#{where}"
+        n = sum(v for k, v in STATS['rules'].items() if k.startswith(f'{i}:') and k.endswith(('set_alt', 'split_at')))
+        if 'set_alt' in r:
+            items.append({'kind': 'structure', 'action': 'alt', 'target': target, 'corrected': r['set_alt'],
+                          'basis': r.get('note', '看图判断'), 'count': n})
+        if r.get('split_at'):
+            items.append({'kind': 'structure', 'action': 'split', 'target': target, 'corrected': r['split_at'],
+                          'basis': r.get('note', ''), 'count': n})
         if r.get('sub') or r.get('sub_prefix'):
             n = sum(v for k, v in STATS['rules'].items() if k.startswith(f'{i}:'))
             items.append({'original': r.get('sub', [r.get('sub_prefix')])[0], 'corrected': r.get('sub', ['', ''])[1],
                           'basis': r.get('note', ''), 'count': n, 'kind': 'regex'})
+    for k, ins in enumerate(conf.get('insert', [])):
+        items.append({'kind': 'structure', 'action': 'insert',
+                      'target': f"{ins.get('file', '*')}#{ins.get('before') or ins.get('after')}",
+                      'corrected': ins.get('text', ''), 'basis': ins.get('basis', ins.get('note', '')),
+                      'count': STATS['inserted'].get(f'{k}', 0)})
     return items
 
 
-def write_source(units, out, book, level=2, report_path=None, extra_report=None, conf=None):
+def write_source(units, out, book, level=2, report_path=None, extra_report=None, conf=None, conversion=None):
     conf = conf or {}
     for u in units:
         (out / u['name']).write_bytes(serialize_unit(u))
     book = dict(book)
     book['spine'] = [u['name'] for u in units]
-    lines = ['[sbp]', 'version = "0.5"', f'level = {level}', '', '[book]']
+    lines = ['[sbp]', 'version = "0.6"', f'level = {level}', '', '[book]']
     lines += [f'{k} = {toml_value(v)}' for k, v in book.items() if v not in (None, '', [])]
     unrev = unreviewed_drops(conf)
     lines += ['', '[conversion]', f'dropped_class_kinds = {len(STATS["dropped_class"])}',
               f'unreviewed = {toml_value(unrev)}']
+    lines += [f'{k} = {toml_value(v)}' for k, v in (conversion or {}).items()]
     for al in conf.get('lint_allow', []):  # reviewed exceptions recorded in the map
         lines += ['', '[[lint.allow]]'] + [f'{k} = {toml_value(v)}' for k, v in al.items()]
     (out / 'book.toml').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     corr = corrections_from(conf)
     if corr:
-        body = ['# 文字修正记录：由转换器根据映射表生成。original 是匹配用的正则，count 是实际修正次数。', '']
+        body = ['# 修正记录：由转换器根据映射表生成。文字修正的 original 是匹配用的正则；kind = "structure" 是结构修正；count 是实际次数。', '']
         for c in corr:
             body += ['[[correction]]'] + [f'{k} = {toml_value(v)}' for k, v in c.items()] + ['']
         (out / 'corrections.toml').write_text('\n'.join(body), encoding='utf-8')
