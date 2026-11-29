@@ -1,6 +1,6 @@
 # EPUB 输出标准
 
-> EPUB 是次要输出格式：用户明确要求 EPUB，或成品需要进 Koodo 书库、电子阅读器时才制作。默认输出为 HTML 阅读版，见 [HTML_READING](HTML_READING.md)。
+> EPUB 与 HTML 阅读版（[HTML_READING](HTML_READING.md)）是两种默认成品，从同一份 SBP 源构建，由 `sbp_deliver.py` 一起交付。
 
 EPUB 从 SBP 源构建，内容结构只在 SBP 源中修改：
 

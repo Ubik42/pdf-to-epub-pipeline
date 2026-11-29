@@ -1,12 +1,12 @@
 # 工程入口与制作路线
 
-本工程把用户提供的本地文档（PDF、EPUB 等）制作成可读、可追溯的阅读版。**默认输出 HTML 阅读版**；EPUB 是次要选项，只在用户明确要求或目标阅读器只能读 EPUB 时制作。每本书共用原件、提取内容和修订依据，各输出格式使用各自的展示方式。
+本工程把用户提供的本地文档（PDF、EPUB 等）制作成可读、可追溯的阅读版。**默认同时输出 HTML 阅读版和 EPUB**，两者从同一份 SBP 语义源构建；用户明确只要一种时才只出一种。每本书共用原件、提取内容和修订依据，各输出格式使用各自的外壳和打包方式。
 
 ## 一条制作链
 
 ```
 原件归档 → 提取 → 阅读与原页核对 → （英文书）直接译写 → 内容修订
-        → SBP 语义源（转换 + lint） → HTML 阅读版（默认） / EPUB（次要）
+        → SBP 语义源（转换 + lint + 文字覆盖） → HTML 阅读版 + EPUB（sbp_deliver.py）
         → 阅读验收 → 本地交付 → （用户指定时）发布
 ```
 
@@ -18,8 +18,8 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 
 | 格式 | 地位 | 何时使用 | 标准 |
 | --- | --- | --- | --- |
-| HTML 阅读版 | 默认 | 所有新书，除非用户另有要求 | HTML_READING.md |
-| EPUB 3 | 次要 | 用户明确要求 EPUB，或需要进 Koodo 书库、电子阅读器 | EPUB_STYLE_STANDARD.md |
+| HTML 阅读版 | 默认 | 所有书 | HTML_READING.md |
+| EPUB 3 | 默认 | 所有书；与 HTML 同一份 SBP 源 | EPUB_STYLE_STANDARD.md |
 | 原始 PDF 对照 | 补充 | 版面本身就是内容（图解手册、乐谱）且重排会损失信息 | HTML_READING.md 的格式选择一节 |
 
 ## 按任务读哪份规则
@@ -33,8 +33,9 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 | 整理语义结构、转换为 SBP 源、lint | SBP_SPEC.md、SBP_PIPELINE.md |
 | 视觉方案、编辑约定（两种输出共用） | PRESENTATION.md |
 | 英文译写 | TRANSLATION_WORKFLOW.md；中文书跳过 |
-| HTML 展示（默认） | HTML_READING.md |
-| EPUB 打包与验收（次要） | EPUB_STYLE_STANDARD.md |
+| HTML 外壳与验收 | HTML_READING.md |
+| EPUB 打包与验收 | EPUB_STYLE_STANDARD.md |
+| 本地交付（HTML + EPUB） | DELIVERY.md；`sbp_deliver.py` |
 | 成品检查 | VISUAL_QA.md；只检查当前格式和范围 |
 | 本地交付、GitHub 私有仓库、知乎草稿 | DELIVERY.md |
 | 历史经验 | CASE_STUDIES.md（只作参考，不替代现行规则） |
@@ -56,7 +57,9 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 | HTML 单页切章 | `adler_html_front.py` + `templates/html-reader/` | 谱例书的单页切章变体 |
 | HTML 静态检查 | `html_qa.py` | 链接、残留英文、图注 |
 | SBP 转换 | `sbp_from_epub.py`（任意 EPUB）、`sbp_from_job.py`（本工程译稿）；库 `sbp_convert.py` | 映射表 `jobs/<id>.sbp-map.toml`，共用规则 `jobs/shared/`；见 SBP_PIPELINE |
-| SBP 检查与构建 | `sbp_lint.py`、`sbp_build.py`（HTML/EPUB，`--check` 跑 epubcheck） | 主题 `templates/sbp-theme/`，外壳 `html_shell.py` |
+| SBP 检查与构建 | `sbp_lint.py`、`sbp_coverage.py`（文字覆盖）、`sbp_build.py`（HTML/EPUB，`--check` 跑 epubcheck） | 主题 `templates/sbp-theme/`，外壳 `html_shell.py` |
+| SBP 交付 | `sbp_deliver.py --job jobs/<id>.toml --apply` | 读 `[sbp] source`；备份旧成品，构建 HTML 与 EPUB，epubcheck 通过才替换 BookInbox 成品 |
+| SBP 回归 | `bash scripts/sbp_all.sh [build]` | 全部 SBP 书重转、lint（可选构建与 epubcheck） |
 | EPUB 构建（旧链） | `build_epub.py` 与各书适配器 | 新书用 `sbp_build.py --format epub` |
 | 任务目录整理 | `tidy_task_root.py` | 把任务根目录未被引用的零散文件归档 |
 | 本地书库链接 | `sync_selfmade.py` | HTML 建指向 index.html 的 `.lnk` 快捷方式，EPUB 建文件符号链接 |

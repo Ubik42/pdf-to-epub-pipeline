@@ -8,9 +8,10 @@
 
 | 格式 | 成品位置 | Selfmade | 书库 |
 | --- | --- | --- | --- |
-| HTML（默认） | `work/<id>/exports/html-front/`（入口 `index.html`） | Windows 快捷方式 `<书名>（HTML）.lnk` → `html-front/index.html` | 不进 Koodo；如有原书书目，在 Obsidian 书目里加阅读链接 |
-| EPUB（次要） | `D:\text\BookInbox\<文件>.epub`（唯一当前成品） | 文件符号链接 → BookInbox 成品 | 按 obsidian-book-library 流程用 `ingest_book.py` 进 Koodo/Obsidian（只做本地导入） |
+| HTML | `work/<id>/exports/html-front/`（入口 `index.html`） | Windows 快捷方式 `<书名>（HTML）.lnk` → `html-front/index.html` | 不进 Koodo；如有原书书目，在 Obsidian 书目里加阅读链接 |
+| EPUB | `D:\text\BookInbox\<文件>.epub`（唯一当前成品） | 文件符号链接 → BookInbox 成品 | 按 obsidian-book-library 流程用 `ingest_book.py` 进 Koodo/Obsidian（只做本地导入） |
 
+- 两种成品默认一起交付：`scripts/sbp_deliver.py --job jobs/<id>.toml --apply`（任务配置写 `[sbp] source`）。脚本要求 lint 0 error，把当前 html-front 和 BookInbox 中的 EPUB 备份到 `work/<id>/archive/pre-sbp-<日期>/`，再构建；EPUB 通过 epubcheck（0 fatal、0 error）才替换 BookInbox 成品。交付记录写在 `work/<id>/review/sbp/delivery.json`。
 - `D:\text\Selfmade` 是自制阅读版的统一入口，不另存副本：HTML 用 `.lnk` 快捷方式直接打开 `index.html`（符号链接会让浏览器按 Selfmade 解析相对路径，图片和样式失效），EPUB 用文件符号链接。HTML 成品留在工程内，不复制到工程外。
 - 在 `jobs/<id>.toml` 的 `[paths]` 登记：HTML 用 `html`（指向 `index.html`）和可选 `selfmade_html_name`；EPUB 用 `publish_epub` 和可选 `selfmade_name`。
 - 链接维护统一用同一个脚本；同名冲突、坏链、成品缺失只报告，不覆盖、不静默删除；Windows 不允许建符号链接时报告权限问题，不退化为复制或 `.lnk`。

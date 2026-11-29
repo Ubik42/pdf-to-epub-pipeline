@@ -1,6 +1,6 @@
-# HTML 阅读版（默认输出）
+# HTML 阅读版
 
-HTML 阅读版是本工程的默认成品：静态网页，双击 `index.html` 即可阅读，无服务器、无框架、无联网依赖。EPUB 只在用户明确要求时制作（见 EPUB_STYLE_STANDARD）。
+HTML 阅读版是本工程的两种默认成品之一（另一种是 EPUB，见 EPUB_STYLE_STANDARD）：静态网页，双击 `index.html` 即可阅读，无服务器、无框架、无联网依赖。
 
 HTML 使用已核对的内容，不重新推断原文。新书的内容先整理为 SBP 源（[SBP_SPEC](SBP_SPEC.md)、[SBP_PIPELINE](SBP_PIPELINE.md)），再用 `scripts/sbp_build.py work/<id>/source --format html` 构建；内容样式来自 `templates/sbp-theme/sbp.css`，视觉方案见 [PRESENTATION](PRESENTATION.md)。助手在输出记录中注明来源指纹、实际章节、资源数量和已检查范围。前部样章不标成整书完成。
 
@@ -11,7 +11,7 @@ HTML 使用已核对的内容，不重新推断原文。新书的内容先整理
 | 正文为主的书（技术书、教材、小说、译稿） | HTML 多页版：`templates/html-book/`，每章一页 |
 | 谱例、宽表、密集图解为主 | 先做样章比较：多页版，或单页切章版 `templates/html-reader/`（Adler 案例）；必要时附原页图 |
 | 版面即内容（乐谱、图解手册） | HTML 中嵌原页图并配可检索文字，或保留原始 PDF 对照 |
-| 用户要求 EPUB / 需要进 Koodo | 另按 EPUB_STYLE_STANDARD 制作，与 HTML 各自独立 |
+| EPUB | 默认同时构建，与 HTML 用同一份 SBP 源（EPUB_STYLE_STANDARD） |
 
 ## 默认模板 html-book
 
