@@ -30,6 +30,8 @@ def main() -> int:
     parser.add_argument("--expected-sha256", default="")
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--combined-output", type=Path)
+    parser.add_argument("--format", default="markdown", choices=["markdown", "middle_json"],
+                        help="middle_json: layout blocks with normalised bbox (pages-NNNN-MMMM.middle.json), no combined file")
     args = parser.parse_args()
 
     args.work_dir.mkdir(parents=True, exist_ok=True)
@@ -42,7 +44,7 @@ def main() -> int:
     for first in range(1, args.pages + 1, args.chunk_size):
         last = min(first + args.chunk_size - 1, args.pages)
         name = f"pages-{first:04d}-{last:04d}"
-        md = args.work_dir / f"{name}.md"
+        md = args.work_dir / (f"{name}.middle.json" if args.format == "middle_json" else f"{name}.md")
         info = args.work_dir / f"{name}.json"
         log = args.work_dir / f"{name}.log"
         segments.append(md)
@@ -55,7 +57,7 @@ def main() -> int:
 
         command = [
             str(mineru), "parse", str(args.pdf), "--output", str(md),
-            "--pages", f"{first}-{last}", "--tier", args.tier,
+            "--pages", f"{first}-{last}", "--tier", args.tier, "--format", args.format,
             "--ocr-mode", "ocr", "--verbose",
         ]
         for attempt in range(1, args.retries + 2):
@@ -81,6 +83,8 @@ def main() -> int:
             print(f"STOP: {name} failed after retries", flush=True)
             return 1
 
+    if args.format == "middle_json":
+        return 0
     combined = args.combined_output or args.work_dir.parent / f"{args.pdf.stem}.md"
     combined.parent.mkdir(parents=True, exist_ok=True)
     combined.write_text(
