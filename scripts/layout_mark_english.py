@@ -12,7 +12,7 @@ from pathlib import Path
 
 from lxml import etree
 
-PHRASE = re.compile(r"(?<![A-Za-z'’])([A-Za-z][A-Za-z0-9 ,.'’\-]*[!?])")
+PHRASE = re.compile(r"(?<![A-Za-z0-9'’_])((?=[0-9 _]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 ,.'’_\-]*[!?])")
 
 
 def has_lang(el):

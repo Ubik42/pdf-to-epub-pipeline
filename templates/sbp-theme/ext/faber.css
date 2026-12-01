@@ -1,6 +1,8 @@
 /* Faber 成人钢琴教程：原书并排的小图（div.x-fpa-row）、“探索”“创意”等小栏目（aside[epub:type=tip]） */
 .x-fpa-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1rem 1.4rem;margin:1.6em 0}
-.x-fpa-row>figure{margin:0;flex:0 1 auto}
+.x-fpa-row>figure{margin:0;flex:0 1 auto;min-width:0}
+.x-fpa-row>figure img{max-width:100%;height:auto}
+.x-fpa-row:has(>figure:nth-child(2):last-child){flex-wrap:nowrap}
 aside[epub\:type~="tip"]{margin:1.6em 0;padding:.8em 1.1em;background:var(--box);border:1px dashed var(--box-edge);border-radius:6px;font-size:.95rem}
 aside[epub\:type~="tip"]>p:first-child b{color:var(--accent);letter-spacing:.1em}
 aside[epub\:type~="tip"] figure{margin:1em 0 .4em}
