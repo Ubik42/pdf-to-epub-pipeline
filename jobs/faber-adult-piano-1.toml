@@ -1,0 +1,30 @@
+id = "faber-adult-piano-1"
+title = "成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）"  # 暂定；正式书名待用户确认
+original_title = "Adult Piano Adventures All-in-One Piano Course Book 1"
+author = "Nancy Faber, Randall Faber"
+publisher = "Faber Piano Adventures / Hal Leonard"
+original_isbn = "9781616773021"  # Book Only；Book & Disc Set 9781616773014（版权页，PDF 第 2 页）
+original_date = "2001"            # Copyright © 2001, 2009, 2016 Dovetree Productions
+language = "zh-CN"
+privacy = "personal_study_only"
+
+[source]
+pdf = 'work/faber-adult-piano-1/sources/Adult Piano Adventures All-in-One Piano Course Book 1 Book with Media Online (Nancy Faber, Randall Faber) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+original_pdf = 'D:\Downloads\Adult Piano Adventures All-in-One Piano Course Book 1 Book with Media Online (Nancy Faber, Randall Faber) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+sha256 = "7f783d1d3fa7320c68470ab4dd8d7d239ce12945cd18a5a5b70c6c5b385da297"
+bytes = 47906339
+kind = "scan_only"        # 185 页，每页一张 3072x4096 彩色扫描，无文字层（ABBYY FineReader 12）
+text_layer = false
+pages = 185
+
+[processing]
+extractor = "mineru-kit parse --format middle_json --tier standard --ocr-mode ocr（带坐标的版面块）"
+translator = "Claude 直接读译：主会话译样章，其余单元由同模型子代理并行；不使用外部机翻、API 或本地小模型"
+remote_upload = false
+
+[paths]
+work = 'work/faber-adult-piano-1'
+html = 'work/faber-adult-piano-1/exports/html-front/index.html'
+
+[sbp]
+source = 'work/faber-adult-piano-1/source'
