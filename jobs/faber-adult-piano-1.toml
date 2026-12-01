@@ -25,6 +25,9 @@ remote_upload = false
 [paths]
 work = 'work/faber-adult-piano-1'
 html = 'work/faber-adult-piano-1/exports/html-front/index.html'
+publish_epub = 'D:/text/BookInbox/成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub'
+selfmade_html_name = '成人钢琴启蒙全能教程 第 1 册（HTML）'
+selfmade_name = '成人钢琴启蒙全能教程 第 1 册.epub'
 
 [sbp]
 source = 'work/faber-adult-piano-1/source'

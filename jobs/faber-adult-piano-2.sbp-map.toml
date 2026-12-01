@@ -1,0 +1,35 @@
+# Faber《Adult Piano Adventures All-in-One Book 2》扫描 PDF → MinerU 版面块（layout_pages.py）
+# → 逐页中文片段 editing/pages/pNNN.xhtml → layout_assemble.py → 中间 XHTML → SBP（sbp_from_xhtml.py）。
+# 约定与第 1 册相同（work/faber-adult-piano-1/editing/glossary.md、TRANSLATOR_BRIEF.md）。
+
+[book]
+privacy = "personal_study_only"
+theme_ext = ["faber"]
+extensions = { "x-fpa-row" = "原书左右并排的一组小图（照片、键盘图），宽屏时并排显示" }
+title = "成人钢琴启蒙全能教程 第 2 册（个人学习中译稿）"
+creators = [{ name = "Nancy Faber", role = "aut" }, { name = "Randall Faber", role = "aut" }, { name = "Claude（个人学习中译）", role = "trl" }]
+publisher = "Faber Piano Adventures / Hal Leonard"
+identifier = "urn:isbn:9781616773342"
+date = "2016"
+original_date = "2002"
+category = "Arts / Music"
+subjects = ["钢琴", "钢琴教程", "成人音乐教育"]
+series = "成人钢琴启蒙全能教程"
+series_index = 2
+description = "Nancy 与 Randall Faber 编写的成人钢琴教程第 2 册中译稿：16 个单元，复习第 1 册后学习加线、F 大调、大小三和弦及转位、附点四分音符、小调与和声小调、七度音程、D 小调、3/8 与 6/8 拍、E 小调、D 大调、琶音和十六分音符，每单元附三分钟技巧和乐理应用，书末附音阶表、和弦表和音乐术语词典。谱例、照片和图表保留原图。"
+
+[[doc]]
+heading = '^版权页$'
+type = "copyright-page"
+
+[[doc]]
+heading = '^欢迎$'
+type = "preface"
+
+[[doc]]
+heading = '^(音阶表|和弦表)'
+type = "appendix"
+
+[[doc]]
+heading = '^音乐术语词典'
+type = "glossary"

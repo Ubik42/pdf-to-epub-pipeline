@@ -31,5 +31,9 @@ heading = '^钢琴$'
 type = "introduction"
 
 [[doc]]
+heading = '^大调五指音阶'
+type = "appendix"
+
+[[doc]]
 heading = '^音乐术语词典'
 type = "glossary"
