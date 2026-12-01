@@ -150,15 +150,12 @@ def main():
             anchor.set("title", frag.get("printed"))
             # put the anchor inside the first block so it never stands alone between sections
             first = next((e for c in children if isinstance(c.tag, str) for e in c.iter()
-                          if e.tag in ("h1", "h2", "h3", "h4", "p", "li", "figcaption", "dt", "dd")), None)
+                          if e.tag in ("h1", "h2", "h3", "h4", "p", "li", "figcaption", "dt", "dd", "th", "td")), None)
             if first is not None:
                 anchor.tail = first.text
                 first.text = None
                 first.insert(0, anchor)
-            else:
-                p = etree.Element("p")
-                children.insert(0, p)
-                p.append(anchor)
+            # a page with no text element (only uncaptioned figures) gets no anchor: an empty p is not allowed
         for c in children:
             if not isinstance(c.tag, str):
                 continue
