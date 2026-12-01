@@ -40,10 +40,12 @@ def load_job(path):
 def middle_pages(work):
     pages = {}
     for f in sorted((work / "extraction" / "mineru").glob("pages-*.middle.json")):
-        first = int(re.match(r"pages-(\d+)-", f.name).group(1))
+        first, last = (int(v) for v in re.match(r"pages-(\d+)-(\d+)", f.name).groups())
         d = json.loads(f.read_text(encoding="utf-8"))
         for p in d["pages"]:
-            pages[first + p["page_idx"]] = p["blocks"]
+            pno = p["page_idx"] + 1             # page_idx is 0-based in the whole document
+            assert first <= pno <= last, (f.name, p["page_idx"])
+            pages[pno] = p["blocks"]
     return pages
 
 
