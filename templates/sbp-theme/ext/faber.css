@@ -6,3 +6,8 @@
 aside[epub\:type~="tip"]{margin:1.6em 0;padding:.8em 1.1em;background:var(--box);border:1px dashed var(--box-edge);border-radius:6px;font-size:.95rem}
 aside[epub\:type~="tip"]>p:first-child b{color:var(--accent);letter-spacing:.1em}
 aside[epub\:type~="tip"] figure{margin:1em 0 .4em}
+/* 音乐术语词典：每页一张表，固定列宽使跨页三列对齐 */
+section[epub\:type~="glossary"] table{width:100%;table-layout:fixed}
+section[epub\:type~="glossary"] table :is(th,td):nth-child(1){width:7.5rem}
+section[epub\:type~="glossary"] table :is(th,td):nth-child(2){width:11rem}
+section[epub\:type~="glossary"] table td:nth-child(1) img{max-width:100%;height:auto}
