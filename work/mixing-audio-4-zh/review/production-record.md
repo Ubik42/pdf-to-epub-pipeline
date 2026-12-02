@@ -67,3 +67,5 @@ full_word_by_word_source_proofread = false
 - Selfmade：unchanged、unchanged
 - Koodo：修订失败，需处理后运行 `node scripts/koodo_revise_book.mjs --job jobs/mixing-audio-4-zh.toml --apply`
 - 旧成品备份：`work/mixing-audio-4-zh/archive/pre-sbp-2026-12-02`
+
+- 补记：上条交付的 Koodo 修订因自动化启动偶发错误失败，随即重跑 `koodo_revise_book.mjs --apply` 成功（书号 1790702004707）。
