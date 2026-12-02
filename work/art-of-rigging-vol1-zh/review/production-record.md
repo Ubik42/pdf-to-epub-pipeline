@@ -1,6 +1,21 @@
-# 《The Art of Rigging》第一卷中译制作
+# 制作记录：绑定的艺术：第一卷（个人学习中译稿）
 
-## 当前进度（2026-10-02）
+本文件是本书唯一的状态与过程记录（docs/TASK_LAYOUT.md）。任务配置 `jobs/art-of-rigging-vol1-zh.toml`，路线 `sbp-reconvert`（docs/JOB_CONFIG.md）。
+
+## 当前交付
+
+- 日期：2026-11-29
+- SBP 源：`work/sbp-art-of-rigging-vol1-zh/source`
+- lint：合计：0 error，6 warning
+- epubcheck：{'fatal': 0, 'error': 0, 'warning': 0}
+- EPUB：`D:\text\BookInbox\绑定的艺术：第一卷--Kiaran Ritchie 等--中译校对稿.epub`
+- HTML：`D:/Text/_tools/ebook-workbench/work/art-of-rigging-vol1-zh/exports/html-front`
+
+## 历史状态记录（原 jobs/art-of-rigging-vol1-zh.status.md，2026-12-02 迁入）
+
+## 《The Art of Rigging》第一卷中译制作
+
+### 当前进度（2026-10-02）
 
 最终交付完成：用户确认退出后再次验证无普通Koodo进程，以正常ingest_book.py导入正式书库，书号1790994661362；标题/三位作者/出版社已按源版整理。Obsidian书目 `D:\Obsidian\Text\书库\绑定的艺术：第一卷（个人学习中译稿）.md`、本地原版封面、理工科分类、local布尔true与阅读链接齐全，状态/评分/评价保持空。正文注明AI个人学习译稿、源ISBN及出版年记录分歧；不把源ISBN填作中文出版ISBN。仅同步此新书，重复预览created/updated/covers_copied均0。
 
@@ -36,7 +51,7 @@ PDF116至129已目视，116、120至128纯代码另外完整读取。新增跨�
 
 已目视PDF1、2、4至115；PDF3目录尚未逐项视觉/导航映射。PDF13至20、22至30、37至45及64、67至72、76至107、114/115的纯代码另行完整读取，结合页图核对。未在Maya运行，也未进行Koodo实机验收。
 
-## 内部样章
+### 内部样章
 
 work/art-of-rigging-vol1-zh/layout-preview.epub包含PDF1至114已覆盖文字，7个连续阅读文档、377个图像资源、164个临时导航标题。PDF115后段未覆盖，不纳入预览；跨页续句的已译尾部会随前段显示。明确标注未完成，不用未译英文补全；未导入Koodo、BookInbox或Selfmade。
 
@@ -44,7 +59,7 @@ work/art-of-rigging-vol1-zh/layout-preview.epub包含PDF1至114已覆盖文字�
 
 PDF1至114样章EPUBCheck 5.4.0：0 fatal/error/warning。本轮420px膝部加载网格/节点及操作步骤、1100pxPSD介绍和图6.5/6.6模拟双页已目视。第6章开篇直接使用完整原嵌入插画，避免PDF章标题覆盖；图6.5/6.7共用图注源块拆开并分别配图。代码与解释分开，长说明自然分段，图注在图下，不给Part或源页强制分页。历史证据保留；浏览器模拟不是Koodo实测，正式目录层级、全图覆盖、内容完整性和阅读器验收仍未完成。
 
-## 译校与版式
+### 译校与版式
 
 完整源文和直接译稿分别保存，校注不替换作者示例。前章的镜像轴、权重、变形器次序、步骤跳号、关节名称、数组索引、解析器变量拼写等差异见BOOK_AND_LAYOUT及具体译稿。
 
@@ -52,7 +67,7 @@ PDF1至114样章EPUBCheck 5.4.0：0 fatal/error/warning。本轮420px膝部加�
 
 PDF89的循环示例、PDF91的切线数据尾部与说明拆开呈现；新增跨栏续句在显示层组合，保留所有原文ID。PDF78和102混合标题/正文拆为语义h2及正文，导航与展示共享编号。清洗不改原代码字符，代码框仅去掉提取专用空行。
 
-## 续跑
+### 续跑
 
 先读本状态、BOOK_AND_LAYOUT及工程规范，从agent_batches/source-070.json继续（p0115-b019）。source-001至069对应范围已覆盖，另有recovery及join-fix提交，以agent_translation.py check为准。PDF115已目视和代码核对，但后段正文未读译；PDF116及以后未目视。不要重新prepare覆盖旧批次。
 
@@ -61,3 +76,14 @@ PDF89的循环示例、PDF91的切线数据尾部与说明拆开呈现；新增�
 新增译校：appendToArray返回值未接收、listMyFiles子目录结果与最终返回数组不一致；原批处理会强制打开并覆盖保存场景，未执行，试用需备份。第6章保留历史版本/能力判断；Pre Infinity与末关键点之后的说明不一致；多轴表达式的acos解释、if($dotProduct)将非零都当零角、扭转零范围除法及输出范围假设分别校注。代码原样，不宣称未测试示例可直接运行。
 
 仅个人学习，未自动云同步、公开上传或Git推送。
+
+## 任务配置中的历史检查结果（原 [quality]，2026-12-02 迁入）
+
+```toml
+[quality]
+status = "personal_study_epub_delivered_and_library_verified"
+require_all_logical_units_edited = true
+require_epubcheck = true
+require_reader_smoke_test = true
+publication_grade_human_review = false
+```

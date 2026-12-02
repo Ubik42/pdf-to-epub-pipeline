@@ -22,14 +22,6 @@ existing_key = "1791928868543"
 existing_title = "基本乐理教程（第二版修订本）"
 reuse_original_pdf_catalogue = true
 
-[quality]
-status = "delivered"
-source_pdf_pages = 309
-chapters = 16
-appendices = 3
-full_word_by_word_source_proofread = true
-reader_verified = true
-
 [sbp]
 source = 'work/sbp-basic-music-theory-yan-tong/source'
 input = 'work/sbp-basic-music-theory-yan-tong/sources/基本乐理教程（第二版修订本）--晏成佺、童忠良.epub'

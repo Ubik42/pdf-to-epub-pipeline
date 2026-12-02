@@ -41,22 +41,6 @@ draft_epub = 'work\rig-it-right-3-zh\direct-revision-complete.epub'
 publish_epub = 'D:\text\BookInbox\Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub'
 selfmade_name = 'Rig It Right!：Maya 动画绑定概念（第3版）.epub'
 
-[quality]
-status = "direct_translation_complete_local_delivered_reader_smoke_pending"
-text_units_edited = 2977
-source_page_anchors = 413
-reader_sections = 29
-toc_entries = 230
-part_title_shares_first_chapter = true
-heading_color = "#AF1E23"
-numbered_section_headings = true
-publication_grade_human_review = false
-require_all_logical_units_edited = true
-require_all_blocks_translated = true
-require_epubcheck = true
-require_manual_sample_pages = true
-require_reader_smoke_test = true
-
 [sbp]
 source = 'work/sbp-rig-it-right-3-zh/source'
 input = 'work/sbp-rig-it-right-3-zh/sources/Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub'

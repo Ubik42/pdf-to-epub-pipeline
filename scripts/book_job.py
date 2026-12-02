@@ -117,7 +117,7 @@ def validate(path):
     if raw.get("privacy") in {o for (_, o) in VALUE_ALIASES}:
         W.append(f"old privacy value {raw['privacy']!r}: run migrate")
     if "quality" in raw:
-        W.append("[quality] is kept for older tasks; new results go to review/production-record.md")
+        W.append("[quality] belongs in review/production-record.md, not in the job")
 
     work = job["paths"]["work"]
     if "\\" in str(raw.get("paths", {}).get("work", "")) or Path(work).is_absolute():

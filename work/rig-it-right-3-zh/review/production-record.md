@@ -1,6 +1,21 @@
-# Rig It Right! 第3版中译 EPUB 状态
+# 制作记录：Rig It Right!：Maya 动画绑定概念（第3版）
 
-## 当前交付：全书直接读译完成（2026-09-30）
+本文件是本书唯一的状态与过程记录（docs/TASK_LAYOUT.md）。任务配置 `jobs/rig-it-right-3-zh.toml`，路线 `sbp-reconvert`（docs/JOB_CONFIG.md）。
+
+## 当前交付
+
+- 日期：2026-11-29
+- SBP 源：`work/sbp-rig-it-right-3-zh/source`
+- lint：合计：0 error，4 warning
+- epubcheck：{'fatal': 0, 'error': 0, 'warning': 0}
+- EPUB：`D:\text\BookInbox\Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub`
+- HTML：`D:/Text/_tools/ebook-workbench/work/rig-it-right-3-zh/exports/html-front`
+
+## 历史状态记录（原 jobs/rig-it-right-3-zh.status.md，2026-12-02 迁入）
+
+## Rig It Right! 第3版中译 EPUB 状态
+
+### 当前交付：全书直接读译完成（2026-09-30）
 
 - 当前助手完整读译书前部分、第1至20章、后记与索引；source-001至057全部提交，2,977/2,977单元覆盖，余0。版权、出版信息保留原文，代码和图像保持原件。最终版不再以历史机译补未译章节。
 - 使用原PDF原生文本、字体和坐标，不做OCR；中文按Humanizer-zh润色。原书技术矛盾以明确译校注区分，未冒充Maya实测修正。历史Qwen初稿/模型校订记录独立保留，不能追溯性地标成助手直接翻译。
@@ -10,17 +25,17 @@
 - 本轮目视抽查第17章模拟双页、第18章窄屏及索引，并与原PDF第350页对照；不声称逐屏验收全部重排页面。未执行Maya操作、未完成Koodo GUI实机验收。Koodo原阅读标签需关闭重开，若仍为旧内容则重启阅读器。
 - 这是个人学习用AI直接译写校对版，非正式中文出版物、非出版审定。下面记录为已被本次交付取代的历史版本。
 
-## 历史版本记录
+### 历史版本记录
 
-## DOI阅读清理
+### DOI阅读清理
 
 已从阅读正文省略引言及20章开头的21行独立DOI，只保留版权页整书DOI；原始文本、译文记录、元数据和学习资料链接不变。重新构建、链接检查和EPUBCheck通过，并已替换BookInbox及两个Koodo本地副本。新版25,174,090字节，MD5 `a60af271957081d7d03aaba530dde1ba`；上一版备份 `work/rig-it-right-3-zh/local-backup-20260930-114558`，未触发云同步。
 
-## 标题与Part版面更新
+### 标题与Part版面更新
 
 三个Part与对应首章共用阅读文档，不再独立占一页；总共29个章节/书前部分。采用源PDF深红色 `#AF1E23`，恢复60个原先未进入书签的小标题（包括与正文共块的Hierarchy），按章内层级加入如6.4和6.4.1的编号，正文/目录/书签共用标题，目录230项。RULES COVERED、脚注标题、Part不加小节编号。窄屏与双栏渲染检查完成，EPUBCheck无错误警告，本地链接无断链；保留413个原页入口、244处插图和3处脚注。已再次替换既有BookInbox及两个Koodo文件，上一版单独备份，云端不同步。下方32节/170目录及旧校验值为上一版记录。
 
-## 2026-09-30 修订交付（取代下方旧记录）
+### 2026-09-30 修订交付（取代下方旧记录）
 
 旧逐页稿已退回并重新整理。仅修改本书，混音指南未动。
 
@@ -32,7 +47,7 @@
 
 这是全书AI对照精修和疑点校勘后的个人学习版，不等于逐字人工出版审定。原始数据、旧译稿及旧版保留，不公开上传。
 
-## 旧交付历史（已被以上修订取代）
+### 旧交付历史（已被以上修订取代）
 
 - 源书：Tina O'Hailey，*Rig It Right! Maya Animation Rigging Concepts*，CRC Press，2024，第3版；PDF 413 页、26,064,229 字节，SHA-256 `6e4299993f2b4c9f39531b6117f38295144becfab8c5f4a69023ad54188723d9`。
 - 路线：原生文本层逐页提取；本机离线模型逐块中译；保留原文、译文、人工校改和源页坐标。图片保持原书，Maya 界面与代码名称保持英文。
@@ -43,3 +58,23 @@
 - 本机校对稿：`D:\text\BookInbox\Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub`。仅供个人阅读，不公开分发。
 
 仍需完成：全书逐段术语和语义校订、所有代码/菜单/图中英文的针对性核对，以及 Koodo 实机打开、字号与跳转抽查。当前文件是可阅读的中译校对稿，不是宣称全文已经人工审定的最终版。Koodo 云端同步不由此工程自动触发。
+
+## 任务配置中的历史检查结果（原 [quality]，2026-12-02 迁入）
+
+```toml
+[quality]
+status = "direct_translation_complete_local_delivered_reader_smoke_pending"
+text_units_edited = 2977
+source_page_anchors = 413
+reader_sections = 29
+toc_entries = 230
+part_title_shares_first_chapter = true
+heading_color = "#AF1E23"
+numbered_section_headings = true
+publication_grade_human_review = false
+require_all_logical_units_edited = true
+require_all_blocks_translated = true
+require_epubcheck = true
+require_manual_sample_pages = true
+require_reader_smoke_test = true
+```

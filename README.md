@@ -31,10 +31,10 @@
 | 书名 | 作者／出版社 | ISBN | 格式与状态 | 公开 |
 | --- | --- | --- | --- | --- |
 | 电影与游戏制作管线基础（个人学习中译稿） | Renee Dunlop 主编／Focal Press | 9781317936220（原版 EPUB） | HTML；出版社 EPUB 提取，4,276 单元全书直译；26 页、80 图；内部链接零失效 | 不公开（私有仓库） |
-| [运筹学（第5版）](jobs/operations-research-5.status.md) | 《运筹学》教材编写组／清华大学出版社 | 9787302590811 | EPUB；526 页扫描版；EPUBCheck 0 错误 0 警告；内容仍待复核 | 不公开 |
-| [混音指南（第4版）](jobs/mixing-audio-4-zh.status.md) | 罗伊·伊扎吉／人民邮电出版社 | 9787115651051 | EPUB；AI 全书布局排查与原页重点对照；38 文档、709 目录、71 脚注 | 不公开 |
-| [Rig It Right!：Maya 动画绑定概念（第3版）](jobs/rig-it-right-3-zh.status.md) | Tina O'Hailey／CRC Press | 9781003431121（原版） | EPUB；全书直接读译 2,977 单元；已本地交付 | 不公开 |
-| [The Art of Rigging 第一卷](jobs/art-of-rigging-vol1-zh.status.md) | Kiaran Ritchie 等／CG Toolkit | 9780976800309（原版） | EPUB；全书直接读译 2,806 单元；已本地交付 | 不公开 |
+| [运筹学（第5版）](work/operations-research-5/review/production-record.md) | 《运筹学》教材编写组／清华大学出版社 | 9787302590811 | EPUB；526 页扫描版；EPUBCheck 0 错误 0 警告；内容仍待复核 | 不公开 |
+| [混音指南（第4版）](work/mixing-audio-4-zh/review/production-record.md) | 罗伊·伊扎吉／人民邮电出版社 | 9787115651051 | EPUB；AI 全书布局排查与原页重点对照；38 文档、709 目录、71 脚注 | 不公开 |
+| [Rig It Right!：Maya 动画绑定概念（第3版）](work/rig-it-right-3-zh/review/production-record.md) | Tina O'Hailey／CRC Press | 9781003431121（原版） | EPUB；全书直接读译 2,977 单元；已本地交付 | 不公开 |
+| [The Art of Rigging 第一卷](work/art-of-rigging-vol1-zh/review/production-record.md) | Kiaran Ritchie 等／CG Toolkit | 9780976800309（原版） | EPUB；全书直接读译 2,806 单元；已本地交付 | 不公开 |
 
 本仓库公开转换程序、排版规则和处理记录。源文件、整书正文、书中图片和成品不纳入 Git；项目代码公开不代表原书获得开放许可。
 

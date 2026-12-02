@@ -37,13 +37,6 @@ draft_epub = 'work\art-of-rigging-vol1-zh\candidate.epub'
 publish_epub = 'D:\text\BookInbox\绑定的艺术：第一卷--Kiaran Ritchie 等--中译校对稿.epub'
 selfmade_name = '绑定的艺术：第一卷（The Art of Rigging）.epub'
 
-[quality]
-status = "personal_study_epub_delivered_and_library_verified"
-require_all_logical_units_edited = true
-require_epubcheck = true
-require_reader_smoke_test = true
-publication_grade_human_review = false
-
 [sbp]
 source = 'work/sbp-art-of-rigging-vol1-zh/source'
 input = 'work/sbp-art-of-rigging-vol1-zh/sources/绑定的艺术：第一卷--Kiaran Ritchie 等--中译校对稿.epub'

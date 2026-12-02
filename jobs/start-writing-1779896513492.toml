@@ -28,13 +28,6 @@ selfmade_name = "开始写吧！科幻、奇幻、惊悚小说创作（自制EPU
 obsidian_note = 'D:/Obsidian/Text/书库/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.md'
 koodo_key = "1791098688439"
 original_koodo_key = "1779896513492"
-[quality]
-status = "complete"
-full_word_by_word_source_proofread = false
-full_extracted_text_read = true
-source_visual_checks = true
-reader_verified = true
-
 [sbp]
 source = 'work/sbp-start-writing/source'
 input = 'work/sbp-start-writing/sources/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub'

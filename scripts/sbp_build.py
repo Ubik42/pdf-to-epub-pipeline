@@ -6,7 +6,8 @@ Usage:
 HTML: templates/html-book shell (html_shell.py) + templates/sbp-theme/sbp.css; one page per document.
 EPUB 3: OPF and nav generated from book.toml and headings; DPUB-ARIA roles from epub:type; CJK/Latin
 boundaries get span.sbp-autospace (most EPUB engines lack text-autospace). --check runs epubcheck.
-Default output: <source>/../exports/sbp-html and <source>/../exports/<id>.epub.
+Default output (trial builds): <source>/../temp/sbp-html and <source>/../temp/<id>.epub. Delivered outputs are built by
+sbp_deliver.py into exports/ (TASK_LAYOUT).
 """
 import argparse
 import datetime
@@ -387,8 +388,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('source', type=Path)
     ap.add_argument('--format', choices=('html', 'epub', 'both'), default='both')
-    ap.add_argument('--out', type=Path, help='HTML output directory (default <work>/exports/sbp-html)')
-    ap.add_argument('--epub', type=Path, help='EPUB output file (default <work>/exports/<id>.epub)')
+    ap.add_argument('--out', type=Path, help='HTML output directory (default <work>/temp/sbp-html)')
+    ap.add_argument('--epub', type=Path, help='EPUB output file (default <work>/temp/<id>.epub)')
     ap.add_argument('--front', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
@@ -396,10 +397,10 @@ def main():
     meta, book, docs = load(src)
     work = src.parent
     if a.format in ('html', 'both'):
-        out = build_html(src, meta, book, docs, a.out or work / 'exports' / 'sbp-html', a.front)
+        out = build_html(src, meta, book, docs, a.out or work / 'temp' / 'sbp-html', a.front)
         print('html ->', out)
     if a.format in ('epub', 'both'):
-        epub, spaces = build_epub(src, meta, book, docs, a.epub or work / 'exports' / f'{work.name}.epub')
+        epub, spaces = build_epub(src, meta, book, docs, a.epub or work / 'temp' / f'{work.name}.epub')
         print('epub ->', epub, f'（autospace {spaces}）')
         if a.check:
             res = epubcheck(epub)

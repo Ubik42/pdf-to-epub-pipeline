@@ -29,11 +29,6 @@ selfmade_html_name = '经济学原理（第10版）宏观经济学分册（HTML�
 work = 'work/mankiw-macro-10-zh'
 publish_epub = 'D:/text/BookInbox/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'
 selfmade_name = "经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub"
-[quality]
-status = "validated_proofreading_edition"
-full_source_proofread = false
-reader_verified = true
-
 [sbp]
 source = 'work/sbp-mankiw-macro-10-zh/source'
 input = 'work/sbp-mankiw-macro-10-zh/sources/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'

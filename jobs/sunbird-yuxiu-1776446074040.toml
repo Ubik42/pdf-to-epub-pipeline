@@ -30,11 +30,6 @@ publish_epub = 'D:/text/BookInbox/太阳鸟--郁秀--2000年版.epub'
 selfmade_name = "太阳鸟--郁秀.epub"
 obsidian_note = 'D:/Obsidian/Text/书库/太阳鸟.md'
 koodo_key = "1776446074040"
-[quality]
-status = "complete"
-full_word_by_word_source_proofread = false
-reader_verified = true
-
 [sbp]
 source = 'work/sbp-sunbird/source'
 input = 'work/sbp-sunbird/sources/太阳鸟--郁秀.epub'

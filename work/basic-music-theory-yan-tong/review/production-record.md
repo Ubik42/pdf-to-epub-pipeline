@@ -1,0 +1,26 @@
+# 制作记录：基本乐理教程（第二版修订本）
+
+本文件是本书唯一的状态与过程记录（docs/TASK_LAYOUT.md）。任务配置 `jobs/basic-music-theory-yan-tong.toml`，路线 `sbp-reconvert`（docs/JOB_CONFIG.md）。
+
+评估与制作说明见本任务的 `README.md`。
+
+## 当前交付
+
+- 日期：2026-11-29
+- SBP 源：`work/sbp-basic-music-theory-yan-tong/source`
+- lint：合计：0 error，859 warning
+- epubcheck：{'fatal': 0, 'error': 0, 'warning': 0}
+- EPUB：`D:\text\BookInbox\基本乐理教程（第二版修订本）--晏成佺、童忠良.epub`
+- HTML：`D:/Text/_tools/ebook-workbench/work/basic-music-theory-yan-tong/exports/html-front`
+
+## 任务配置中的历史检查结果（原 [quality]，2026-12-02 迁入）
+
+```toml
+[quality]
+status = "delivered"
+source_pdf_pages = 309
+chapters = 16
+appendices = 3
+full_word_by_word_source_proofread = true
+reader_verified = true
+```

@@ -73,7 +73,7 @@ front = "work/<id>/editing/front.html"         # 可选：HTML 首页附加内�
 - **一处来源**：书名、作者、出版社、日期、ISBN、隐私只写在任务配置。`layout`、`score`、`epub-translation` 路线由转换器从任务配置写进成品，映射表 `[book]` 不重复这些键（校验会提示）。`epub`、`sbp-reconvert` 路线以原 EPUB 的 OPF 为准，映射表 `[book]` 只写需要覆盖或补充的项。
 - **路径**：工程内路径一律相对工程根目录、正斜杠；只有工程外的位置（BookInbox、用户给的原件）写绝对路径。
 - **原件**：`[source]` 指向 `work/<id>/sources/` 中的归档副本，不指向下载目录或书库。
-- **状态与结果**：不写进任务配置。制作过程、检查结果、交付记录写 `work/<id>/review/production-record.md`（TASK_LAYOUT）。旧任务的 `[quality]` 保留原样，不再扩充。
+- **状态与结果**：不写进任务配置。制作过程、检查结果、交付记录写 `work/<id>/review/production-record.md`（TASK_LAYOUT）。旧任务的 `[quality]` 已在 2026-12-02 迁入各书的制作记录，校验器对新出现的 `[quality]` 给出警告。
 - **其他键**：旧任务里的 `[bibliography]`、`[library]` 与 `[paths]` 中的历史路径（`units`、`translations` 等）保留原样，校验只作提示。
 
 ## 旧键名

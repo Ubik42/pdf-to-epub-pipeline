@@ -1,4 +1,19 @@
-# 经济学原理（第10版）：微观经济学分册 — 制作任务
+# 制作记录：经济学原理（第10版）：微观经济学分册
+
+本文件是本书唯一的状态与过程记录（docs/TASK_LAYOUT.md）。任务配置 `jobs/mankiw-micro-10-zh.toml`，路线 `sbp-reconvert`（docs/JOB_CONFIG.md）。
+
+## 当前交付
+
+- 日期：2026-11-29
+- SBP 源：`work/sbp-mankiw-micro-10/source`
+- lint：合计：0 error，256 warning
+- epubcheck：{'fatal': 0, 'error': 0, 'warning': 0}
+- EPUB：`D:\text\BookInbox\经济学原理（第10版）微观经济学分册（校对稿） -- 曼昆 -- 2025 -- 9787301361238.epub`
+- HTML：`D:/Text/_tools/ebook-workbench/work/mankiw-micro-10-zh/exports/html-front`
+
+## 历史状态记录（原 jobs/mankiw-micro-10-zh.status.md，2026-12-02 迁入）
+
+## 经济学原理（第10版）：微观经济学分册 — 制作任务
 
 目标：完成 566 页中文正式译本的可重排 EPUB，保留 23 章、图表、公式、侧栏术语、章末复习题与索引。主源 74dc0100d1d84782f5bb5dd1548369e9；辅助 b1f99d358ec466d5a8f4627fd9668c8a 仅用于目录和对照，不混写源记录。
 
@@ -10,7 +25,7 @@
 
 任务未完成时继续实质工作，遇到真正阻断才明确说明；交付可标本机校对稿，不能将未经逐字复核的 OCR 稿称出版级校订本。不自动云同步和公开上传。
 
-# 交付状态（2026-10-04）
+## 交付状态（2026-10-04）
 
 已完成全部 9 批、566 个源页面的本地解析和全书构建。结构检查通过，EPUBCheck 为 0 fatal / 0 error / 0 warning；已完成代表页原图、窄屏及双栏阅读核对。成品为校对稿，未逐字审定全文。
 

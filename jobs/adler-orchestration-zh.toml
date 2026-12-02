@@ -25,15 +25,6 @@ existing_key = "1781346553329"
 existing_title = "配器法教程"
 reuse_original_pdf_catalogue = true
 
-[quality]
-status = "delivered_proofreading_edition"
-source_pdf_pages = 812
-chapters = 19
-printed_sections = 120
-appendices = 2
-full_word_by_word_source_proofread = false
-reader_verified = true
-
 [sbp]
 source = 'work/sbp-adler-orchestration-zh/source'
 input = 'work/sbp-adler-orchestration-zh/sources/配器法教程（第三版·上下册）--塞缪尔·阿德勒--自制校对稿.epub'

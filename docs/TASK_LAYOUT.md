@@ -4,15 +4,30 @@
 
 | 目录 | 保存内容 | 保留方式 |
 | --- | --- | --- |
-| sources | 主原件、补充原件、来源清单 | 长期保存；原始字节规则见 SOURCE_ARCHIVE |
-| extraction | 原始解析、原页图像、提取资源 | 保存内容依据；派生图可按实际需要重建 |
-| editing | 内容修订、章节结构、当前样式与素材 | 长期保存当前制作依据 |
-| review | 当前输出的检查报告、实际阅读记录与必要截图 | 每种格式保留一套当前结果；历史轮次进入 archive |
-| exports | 当前输出；HTML 阅读版固定为 `html-front/` | 每种格式只保留一份当前成品；发布用的仓库克隆等放 temp，用完删除 |
-| archive | 可恢复的旧成品、修订记录和必要书库备份 | 使用日期与用途命名，记录保留原因 |
-| temp | 浏览器配置、测试书库、展开包、日志与可再生成的试验 | 复用固定用途位置，结束后收尾 |
+| sources | 原件（主原件、补充原件）与来源清单 `manifest.json` | 长期保存；原始字节规则见 SOURCE_ARCHIVE |
+| extraction | 原始解析（MinerU 版面块、EPUB 解包）、页包、拼装出的中间 XHTML | 保存内容依据；派生图可按实际需要重建 |
+| editing | 页片段或译稿、术语表、译写须知、批次笔记、翻译来源记录 | 长期保存当前制作依据 |
+| source | SBP 语义源（`book.toml`、文档、图片、`corrections.toml`）：两种输出的唯一内容来源 | 由转换器生成，不手改；内容问题改映射表或 editing 后重新转换 |
+| review | `production-record.md`（制作记录）、lint 与转换报告（`review/sbp/`）、复核图（`render/`）、复核结果（`visual-qa-*.json`） | 每种检查保留当前一套；历史轮次进入 archive |
+| exports | 交付件：`html-front/`（HTML 阅读版）与交付时构建的 `<id>.sbp.epub` | 只放 `sbp_deliver.py` 的产物；试构建放 temp |
+| archive | 可恢复的旧成品（`pre-sbp-<日期>/`）、修订记录和必要书库备份 | 使用日期与用途命名，记录保留原因 |
+| temp | 试构建（`sbp_build.py` 默认输出 `temp/sbp-html/`、`temp/<id>.epub`）、浏览器配置、日志与可再生成的试验 | 复用固定用途位置，结束后收尾 |
 
-任务根目录只保存 README、任务状态和运行所需的小型清单。`scripts/tidy_task_root.py --apply` 把未被脚本引用的零散文件移到 `archive/<日期>-top-level/` 并写入 `archive/relocations.json`。任务目录名与 `jobs/<id>.toml` 的 id 一致。助手将规范更新与路径迁移分开记录。旧任务可以保留仍被脚本使用的目录；任务 README 必须列出用途和待迁移项。助手在相关脚本改用新位置后迁移数据，避免留下用于伪装目录整洁的大量兼容链接。
+`source/`（SBP 语义源）与 `sources/`（原件归档）只差一个字母，用途完全不同。`sbp-reconvert` 路线的书，SBP 转换在单独的 `work/sbp-<id>/` 中进行（它的 `sources/` 存放作为输入的已交付 EPUB），任务记录仍在 `work/<id>/review/`。
+
+## 制作记录
+
+每本书只有一份状态与过程记录：`work/<id>/review/production-record.md`。任务配置不写状态和检查结果；任务 README 只写评估、路线与资料入口，状态写一句并指向制作记录。新书的记录至少包括：
+
+- 原件与路线（引用任务配置）；
+- 样章范围与验收；
+- 阅读与译写的范围、分工（主会话或子代理）、批次与覆盖检查结果；
+- 复核方式、发现的问题数与修正数、未修的已知瑕疵；
+- 交付：日期、lint、epubcheck、HTML 与 EPUB 位置（`sbp_deliver.py` 另写 `review/sbp/delivery.json`）。
+
+每次重新交付在记录末尾追加一节，写明改了什么和原因。2026-12-02 以前分散在 `jobs/*.status.md` 与任务配置 `[quality]` 中的记录已迁入各书的制作记录。
+
+任务根目录只保存 README 和运行所需的小型清单。`scripts/tidy_task_root.py --apply` 把未被脚本引用的零散文件移到 `archive/<日期>-top-level/` 并写入 `archive/relocations.json`。任务目录名与 `jobs/<id>.toml` 的 id 一致。助手将规范更新与路径迁移分开记录。旧任务可以保留仍被脚本使用的目录；任务 README 必须列出用途和待迁移项。助手在相关脚本改用新位置后迁移数据，避免留下用于伪装目录整洁的大量兼容链接。
 
 ## 临时文件与历史记录
 

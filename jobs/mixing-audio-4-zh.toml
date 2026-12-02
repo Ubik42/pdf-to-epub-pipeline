@@ -14,18 +14,6 @@ selfmade_html_name = '混音指南（第4版）（HTML）'
 publish_epub = 'D:\text\BookInbox\混音指南（第4版）--罗伊·伊扎吉--雷伟译--9787115651051.epub'
 selfmade_name = '混音指南（第4版）.epub'
 
-[quality]
-status = "ai_visual_refined_personal_study"
-source_pdf_pages = 557
-body_source_pages = 555
-continuous_sections = 38
-toc_entries = 709
-footnotes = 71
-bar_emphasis = 86
-full_word_by_word_source_proofread = false
-# AI layout triage, source-backed repairs and full narrow-screen checks;
-# not a claim of complete word-by-word OCR proofreading or Koodo GUI testing.
-
 [sbp]
 source = 'work/sbp-mixing-audio-4/source'
 input = 'work/sbp-mixing-audio-4/sources/混音指南（第4版）.epub'
