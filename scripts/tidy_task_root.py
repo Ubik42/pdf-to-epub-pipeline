@@ -22,7 +22,7 @@ TEXT = {'.py', '.mjs', '.cjs', '.js', '.json', '.md', '.toml', '.txt', '.html', 
 def corpus():
     parts = []
     for folder in ('scripts', 'jobs'):
-        for p in (ROOT / folder).glob('*'):
+        for p in (ROOT / folder).rglob('*'):
             if p.is_file() and p.suffix in TEXT:
                 parts.append(p.read_text(encoding='utf-8', errors='ignore'))
     return '\n'.join(parts)

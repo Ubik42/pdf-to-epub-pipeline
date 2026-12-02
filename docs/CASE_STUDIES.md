@@ -34,10 +34,10 @@
 
 | 旧入口 | 已发现的冲突行为 | 后续使用要求 |
 | --- | --- | --- |
-| `scripts/basic_music_build.py` | 本页注、返回注号、逐页源页入口、返回正文 | 助手修订相应展示和验收目标后才能用于新候选 |
-| `scripts/mankiw_macro_build.py` | 本页注、返回注号、本章原页对照 | 助手移除制作入口，并按本书内容设计区分样式 |
-| `scripts/mankiw_build.py` | 返回注号 | 助手保留原注号，移除可见反向链接 |
-| `scripts/refine_native.py` | 返回正文 | 助手移除可见反向链接，重新检查注释显示 |
-| `scripts/art_rigging.py` | 返回正文 | 助手修订注释展示与相应检查 |
+| `scripts/legacy/basic_music_build.py` | 本页注、返回注号、逐页源页入口、返回正文 | 助手修订相应展示和验收目标后才能用于新候选 |
+| `scripts/legacy/mankiw_macro_build.py` | 本页注、返回注号、本章原页对照 | 助手移除制作入口，并按本书内容设计区分样式 |
+| `scripts/legacy/mankiw_build.py` | 返回注号 | 助手保留原注号，移除可见反向链接 |
+| `scripts/legacy/refine_native.py` | 返回正文 | 助手移除可见反向链接，重新检查注释显示 |
+| `scripts/legacy/art_rigging.py` | 返回正文 | 助手修订注释展示与相应检查 |
 
 本次规范更新保留旧脚本和旧书文件。后续助手必须先核对所用构建器与当前标准，再生成候选。助手不能仅因旧脚本运行成功或历史成品通过检查，就复用旧展示行为。

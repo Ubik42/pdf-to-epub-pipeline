@@ -26,7 +26,7 @@ remote_upload = false
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/operations-research-5/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/operations-research-5/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '运筹学（第5版）（HTML）'
 markdown = 'work\operations-research-5\full\运筹学（第5版）.md'
 cover = 'D:\Obsidian\Text\书库\运筹学（第5版）.jpg'

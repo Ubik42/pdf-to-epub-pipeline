@@ -12,7 +12,7 @@ source_sha256 = "424e5539f408413566de8837e995f07bcd1c330c945decf2ec1e69884dfb880
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/basic-music-theory-yan-tong/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/basic-music-theory-yan-tong/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '基本乐理教程（第二版修订本）（HTML）'
 publish_epub = 'D:\text\BookInbox\基本乐理教程（第二版修订本）--晏成佺、童忠良.epub'
 selfmade_name = '基本乐理教程（第二版修订本）.epub'

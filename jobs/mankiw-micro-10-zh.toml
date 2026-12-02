@@ -26,7 +26,7 @@ review = "source-linked OCR proofreading edition; not full character-by-characte
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/mankiw-micro-10-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/mankiw-micro-10-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '经济学原理（第10版）微观经济学分册（HTML）'
 work = 'work/mankiw-micro-10-zh'
 publish_epub = 'D:\text\BookInbox\经济学原理（第10版）微观经济学分册（校对稿） -- 曼昆 -- 2025 -- 9787301361238.epub'

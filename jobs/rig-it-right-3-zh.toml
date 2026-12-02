@@ -29,7 +29,7 @@ continuous_chapter_reflow = true
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/rig-it-right-3-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/rig-it-right-3-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = 'Rig It Right!：Maya 动画绑定概念（第3版）（HTML）'
 work = 'work/rig-it-right-3-zh'
 source_json = 'work\rig-it-right-3-zh\source.json'

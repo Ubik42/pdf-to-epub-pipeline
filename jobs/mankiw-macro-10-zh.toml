@@ -24,7 +24,7 @@ batch_pages = 128
 segment_pages = 32
 route = "sbp-reconvert"
 [paths]
-html = 'work/mankiw-macro-10-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/mankiw-macro-10-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '经济学原理（第10版）宏观经济学分册（HTML）'
 work = 'work/mankiw-macro-10-zh'
 publish_epub = 'D:/text/BookInbox/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'
