@@ -32,3 +32,7 @@ html_sha256 = "c3dbd38f762f44184e3a3333807d7507423206a4a94fd444cd56984588a07066"
 - EPUB：`D:\text\BookInbox\电影与游戏制作管线基础（个人学习中译稿）.epub`
 - Selfmade：unchanged、unchanged
 - 旧成品备份：`work/production-pipeline-fundamentals-zh/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 撤销私有仓库发布
+
+用户删除了 GitHub 私有仓库 `production-pipeline-fundamentals-zh`（已用 `gh repo view` 确认不存在）。任务配置去掉 `github_private`，旧发布记录 `review/github-private.json` 移至 `archive/2026-12-02-github-private-removed/`。本书只保留本地交付。
