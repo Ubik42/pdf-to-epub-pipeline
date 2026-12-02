@@ -41,7 +41,7 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 | 当前任务 | 规则来源 |
 | --- | --- |
 | 接收主文件或补充文件 | SOURCE_ARCHIVE.md |
-| 新建任务、写任务配置 | JOB_CONFIG.md |
+| 新建任务、写任务配置 | JOB_CONFIG.md；`scripts/new_job.py <原件> --id … --title … [--translate] --apply` 一步建目录、归档原件、写任务配置与制作记录 |
 | 任务目录、制作记录、收尾 | TASK_LAYOUT.md |
 | 提取、来源类型、版本和书目核对 | WORKFLOW.md |
 | 阅读、内容修订与原页核对 | CONTENT_READING.md |

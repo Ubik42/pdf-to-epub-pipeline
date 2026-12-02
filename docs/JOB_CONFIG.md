@@ -9,6 +9,10 @@ python scripts/book_job.py migrate [jobs/<id>.toml ...] --apply   # 把旧键名
 
 所有入口脚本经 `book_job.load()` 读取任务配置；读取时旧键名自动映射，所以旧文件不改也能用，但新建和修改的配置一律用现行键名。
 
+## 新建
+
+收到原件后运行 `python scripts/new_job.py <原件> --id <id> --title <成品书名> [--author … --original-title … --isbn … --publisher … --published …] [--translate]`，先看计划，再加 `--apply`。脚本建任务目录，用 `archive_sources.py` 归档原件，判断 PDF 有无文字层，按下表选路线，写出任务配置和制作记录，并运行校验。其余键（`short_title`、`original_date`、`selfmade_name` 等）按模板手补。
+
 ## 模板
 
 ```toml
