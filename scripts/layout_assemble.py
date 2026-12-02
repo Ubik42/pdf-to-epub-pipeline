@@ -17,6 +17,8 @@ Fragments: work/<id>/editing/pages/pNNN.xhtml, written by the assistant after re
   Text that is part of an image (labels, lyrics, notation read as text) goes to drop; say why in
   `why="t07: text inside i02"` when it is not obvious.
 - img src: a block id (its crop) or crop:x0,y0,x1,y1 (0-1 page coordinates; same white balance).
+- img data-mask="x0,y0,x1,y1;…": page areas painted with the surrounding paper colour before cropping
+  (text that sits beside a figure inside its rectangle: a heading, a credit line).
 - data-en="English as printed": source text read from the page by eye, when OCR missed or garbled
   the block; it replaces the block text in the translation record.
 - data-cont on the first block of a page joins it to the last element of the same kind on the previous
@@ -76,6 +78,29 @@ def check_page(frag, blocks):
     return problems
 
 
+def mask_areas(page_im, spec):
+    """Paint page areas (x0,y0,x1,y1;… in 0-1 page coordinates) with the paper colour just outside them:
+    removes text left in a figure crop (a heading or credit beside the notation) without cutting the figure."""
+    from PIL import ImageDraw
+    im = page_im.copy()
+    W, H = im.size
+    draw = ImageDraw.Draw(im)
+    for part in spec.split(";"):
+        x0, y0, x1, y1 = (float(v) for v in part.split(","))
+        box = (int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H))
+        # the paper colour: the light end (75th percentile) of a thin band just outside the area
+        band = []
+        for strip in ((box[0], max(0, box[1] - 8), box[2], box[1]), (box[0], box[3], box[2], min(H, box[3] + 8)),
+                      (max(0, box[0] - 8), box[1], box[0], box[3]), (box[2], box[1], min(W, box[2] + 8), box[3])):
+            if strip[2] > strip[0] and strip[3] > strip[1]:
+                band.extend(L.pixels(page_im.crop(strip)))
+        if not band:
+            band = [(255, 255, 255)]
+        colour = tuple(sorted(px[c] for px in band)[len(band) * 3 // 4] for c in range(3))
+        draw.rectangle(box, fill=colour)
+    return im
+
+
 def join_continuation(prev, c):
     """Join block c (continued from the previous page) into prev, an element of the same tag."""
     if c.tag in ("ul", "ol", "dl", "table", "tbody"):
@@ -131,11 +156,14 @@ def main():
         page_im = None
         for n, img in enumerate(frag.iter("img")):
             s = img.get("src")
-            if s.startswith("crop:"):
+            masks = img.attrib.pop("data-mask", None)
+            if s.startswith("crop:") or masks:
                 if page_im is None:
                     page_im = L.page_image(doc, pno)
-                bbox = [float(v) for v in s[5:].split(",")]
-                path = L.save_crop(L.crop(page_im, bbox, pad=0), out / "img" / f"p{pno:03d}-c{n + 1:02d}")
+                bbox = [float(v) for v in s[5:].split(",")] if s.startswith("crop:") else bmap[s]["bbox"]
+                im = mask_areas(page_im, masks) if masks else page_im
+                pad = 0 if s.startswith("crop:") else L.PAD
+                path = L.save_crop(L.crop(im, bbox, pad=pad), out / "img" / f"p{pno:03d}-c{n + 1:02d}")
             else:
                 bbox = bmap[s]["bbox"]
                 src = pdir / "crops" / bmap[s]["file"]

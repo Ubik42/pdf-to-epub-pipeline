@@ -30,7 +30,7 @@
 | 歌词 | alt 中抄录的歌词全部替换为“配有歌词”（两册共 81 处）；说明中增加禁止抄录歌词的规则 |
 | 块覆盖 | 185 页 0 问题；翻译来源记录 1646 条（`editing/translation-records.jsonl`） |
 | 目视复核 | `scripts/sbp_render_review.mjs` 生成 1100px 宽复核图（118 张）；两个复核子代理对照原页逐张检查（`review/visual-qa-001-011.json`、`visual-qa-012-022.json`）：共 96 处问题，修 83 处（多为裁切）；词典 129 条逐条核对无遗漏 |
-| 未修的已知小瑕疵 | 若干谱例右上角残留与速度词同高的署名字迹（arranged 等）；p017、p018 说明框被裁去一部分（文字已在图注）；p123 曲名与谱例重叠处圈码上沿被切 |
+| 已知小瑕疵 | 2026-12-02 用 `data-mask` 修正 p017、p018、p123 的裁切与 p052、p055 的署名残留；其余页的署名在图注中说明，未逐页复查 |
 | 成品 | lint 0/0；epubcheck 0/0/0；HTML `exports/html-front/`；EPUB `D:\text\BookInbox\成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`（46 MB，771 张图）；Selfmade 链接已建 |
 
 ## 2026-12-02 交付（sbp_deliver.py）
@@ -43,4 +43,17 @@
 - HTML：`work/faber-adult-piano-1/exports/html-front`
 - EPUB：`D:\text\BookInbox\成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`
 - Selfmade：unchanged、unchanged
+- 旧成品备份：`work/faber-adult-piano-1/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+谱例裁切修正：新增 data-mask 遮盖，修正说明框与圈码被切、署名残留、速度词缺失（页码见上表）。
+
+- SBP 源：`work/faber-adult-piano-1/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/faber-adult-piano-1/exports/html-front`
+- EPUB：`D:\text\BookInbox\成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
 - 旧成品备份：`work/faber-adult-piano-1/archive/pre-sbp-2026-12-02`
