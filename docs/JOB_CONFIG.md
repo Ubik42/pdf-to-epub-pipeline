@@ -42,6 +42,7 @@ route = "layout"                               # epub | epub-translation | layou
 translator = "Claude 直接读译：主会话译样章，其余由同模型子代理并行"   # 英文书；如实写
 remote_upload = false
 deliver = true                                 # false：测试样书，不交付、不建书库链接
+regress = true                                 # false：不进 SBP 回归（sbp_regress.py），须在制作记录写明原因
 
 [paths]
 work = "work/faber-adult-piano-1"

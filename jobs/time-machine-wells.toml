@@ -1,4 +1,4 @@
-# SBP 示范书：古腾堡公版 EPUB，英文不译。不交付、不建书库链接，只用于 SBP 回归。
+# 早期 SBP 试验留下的样本。不交付，不进回归：原件内容与书名不符，见制作记录。
 id = "time-machine-wells"
 title = "The Time Machine"
 language = "en"
@@ -14,6 +14,7 @@ kind = "epub"
 [processing]
 route = "epub"
 deliver = false
+regress = false   # 原件不是本书：正文为编码错乱的中文小说，标签为大写 HTML，见制作记录
 
 [paths]
 work = "work/time-machine-wells"

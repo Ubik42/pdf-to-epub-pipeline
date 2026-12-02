@@ -1839,8 +1839,84 @@ def book_from_job(job, conf=None, source_name=''):
     return {**book, **extra}
 
 
+PAGE_REF_RE = re.compile(r'第\s*(\d+)((?:\s*(?:–|—|-|~|、|，|,|和|与|及|至)\s*\d+)*)\s*页')
+PAGE_REF_SKIP = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'title'}
+
+
+def link_page_refs(units):
+    """Link printed-page references in the text ("见第 72 页", "第 6、11 页", "第 30–31 页") to the
+    page anchors (span#page-N, SBP_PIPELINE: 页码). A number links only when that anchor exists in the
+    book; a reference to another volume ("第1册第77页") stays text. Returns the number of links made."""
+    where = {}
+    for u in units:
+        for el in u['top'].iter(q('span')):
+            i = el.get('id') or ''
+            if i.startswith('page-') and 'pagebreak' in (el.get(EP_TYPE) or ''):
+                where.setdefault(i[5:], u['name'])
+    if not where:
+        return 0
+    made = 0
+
+    def pieces(text, doc):
+        out, pos = [], 0
+        for m in PAGE_REF_RE.finditer(text):
+            if re.search(r'第\s*\d+\s*[册卷]\s*$', text[:m.start()]) or text[m.end():m.end() + 1] in '码数':
+                continue
+            nums = list(re.finditer(r'\d+', m.group(0)))
+            for k, n in enumerate(nums):
+                rng = k + 1 < len(nums) and re.fullmatch(r'\s*[–—\-~至]\s*', m.group(0)[n.end():nums[k + 1].start()])
+                if k > 0 and re.fullmatch(r'\s*[–—\-~至]\s*', m.group(0)[nums[k - 1].end():n.start()]):
+                    continue  # end of a range: linked with its start
+                if n.group(0) not in where:
+                    continue
+                a0 = m.start() + n.start()
+                a1 = m.start() + (nums[k + 1].end() if rng else n.end())
+                out.append((text[pos:a0], text[a0:a1], where[n.group(0)], n.group(0)))
+                pos = a1
+        return out, text[pos:]
+
+    def link(target, page, label, doc):
+        a = etree.Element(q('a'))
+        a.set('href', ('' if target == doc else target) + f'#page-{page}')
+        a.text = label
+        return a
+
+    for u in units:
+        doc = u['name']
+        for el in list(u['top'].iter()):
+            if not isinstance(el.tag, str) or etree.QName(el).localname in PAGE_REF_SKIP:
+                continue
+            if any(etree.QName(x).localname == 'a' for x in el.iterancestors() if isinstance(x.tag, str)):
+                continue
+            if el.text:
+                segs, rest = pieces(el.text, doc)
+                if segs:
+                    el.text = segs[0][0]
+                    for i, (before, label, target, page) in enumerate(segs):
+                        a = link(target, page, label, doc)
+                        el.insert(i, a)
+                        a.tail = segs[i + 1][0] if i + 1 < len(segs) else rest
+                    made += len(segs)
+            for child in list(el):
+                if not child.tail:
+                    continue
+                segs, rest = pieces(child.tail, doc)
+                if not segs:
+                    continue
+                child.tail = segs[0][0]
+                at = el.index(child) + 1
+                for i, (before, label, target, page) in enumerate(segs):
+                    a = link(target, page, label, doc)
+                    el.insert(at + i, a)
+                    a.tail = segs[i + 1][0] if i + 1 < len(segs) else rest
+                made += len(segs)
+    return made
+
+
 def write_source(units, out, book, level=2, report_path=None, extra_report=None, conf=None, conversion=None):
     conf = conf or {}
+    if conf.get('options', {}).get('page_refs', True):
+        STATS['page_ref_links'] = link_page_refs(units)
     for u in units:
         (out / u['name']).write_bytes(serialize_unit(u))
     book = dict(book)
@@ -1878,4 +1954,4 @@ def clear_dir(out):
 def summary():
     return {k: STATS[k] for k in ('documents_split', 'sections_added', 'zh_spaces_removed', 'zh_punct_fixed', 'pagebreaks',
                                   'noterefs_inferred', 'links_rewritten')} | \
-        {'links_unresolved': len(STATS['links_unresolved']), 'dropped_class_kinds': len(STATS['dropped_class'])}
+        {'links_unresolved': len(STATS['links_unresolved']), 'page_ref_links': STATS.get('page_ref_links', 0), 'dropped_class_kinds': len(STATS['dropped_class'])}

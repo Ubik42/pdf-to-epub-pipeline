@@ -3,7 +3,8 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'/'legacy'))
 from refine_native import CSS, styled, heading_presentation, omit_reading_metadata, semantic_multiline, continuation_markup
 
 class RefinedLayoutTests(unittest.TestCase):

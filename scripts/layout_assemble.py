@@ -76,6 +76,20 @@ def check_page(frag, blocks):
     return problems
 
 
+def join_continuation(prev, c):
+    """Join block c (continued from the previous page) into prev, an element of the same tag."""
+    if c.tag in ("ul", "ol", "dl", "table", "tbody"):
+        for k in list(c):
+            prev.append(k)
+        return
+    if len(prev):
+        prev[-1].tail = (prev[-1].tail or "") + (c.text or "")
+    else:
+        prev.text = (prev.text or "") + (c.text or "")
+    for k in list(c):
+        prev.append(k)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--job", required=True)
@@ -165,17 +179,7 @@ def main():
             cont = c.attrib.pop("data-cont", None)
             if cont is not None and docs and docs[-1] and docs[-1][-1].tag == c.tag:
                 # the block goes on from the previous page: join it to the last element of the same kind
-                prev = docs[-1][-1]
-                if c.tag in ("ul", "ol", "dl", "table", "tbody"):
-                    for k in list(c):
-                        prev.append(k)
-                else:
-                    if len(prev):
-                        prev[-1].tail = (prev[-1].tail or "") + (c.text or "")
-                    else:
-                        prev.text = (prev.text or "") + (c.text or "")
-                    for k in list(c):
-                        prev.append(k)
+                join_continuation(docs[-1][-1], c)
                 continue
             if c.tag == "h1" or (c.tag == "header" and c.find("h1") is not None) or not docs:
                 docs.append([])

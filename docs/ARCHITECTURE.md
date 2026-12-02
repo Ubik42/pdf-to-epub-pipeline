@@ -75,7 +75,7 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 | SBP 检查 | `sbp_lint.py`、`sbp_coverage.py`（EPUB 输入的文字覆盖） | |
 | 目视复核图 | `node scripts/sbp_render_review.mjs work/<id>` | 桌面宽度逐屏渲染交付的 HTML，记录每张图覆盖的印刷页 |
 | 构建与交付 | `sbp_build.py`（单独构建）、`sbp_deliver.py --job ... --apply`（交付） | 交付含备份、HTML、EPUB、epubcheck、BookInbox、Selfmade 链接、交付记录 |
-| 回归 | `bash scripts/sbp_all.sh [build]`、`python -m pytest tests` | 回归从 jobs 自动收集全部 SBP 书 |
+| 回归 | `python scripts/sbp_regress.py [--build] [--only <id>…]`（`bash scripts/sbp_all.sh` 是它的包装）、`python -m unittest discover -s tests` | 回归从 jobs/*.toml 按路线收集全部 SBP 书（`regress = false` 的除外）；`tests/` 是现行链的小样例，旧链测试在 `tests/legacy/` |
 | 任务目录整理 | `tidy_task_root.py` | 把任务根目录未被引用的零散文件归档 |
 | 本地书库链接 | `sync_selfmade.py` | 由 `sbp_deliver.py` 调用；也可单独运行 |
 | 公开仓库同步 | `sbp_sync_public.py` | 把规范、工具与公版映射表同步到公开仓库 |

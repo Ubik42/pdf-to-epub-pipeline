@@ -55,7 +55,7 @@ split_br = true          # 含 br 的段落：≥3 个短行转列表，否则�
 bullets_to_list = true   # 以 · • - 开头的连续段落转 ul
 merge_split_paragraphs = true   # 默认开启：合并在原书换页处切断的段落
 code_pattern = '[A-Za-z_]\w*\([^()\s]*\)'   # 正文中以纯文字写出的代码：包成 code，标点保持半角
-page_refs = true         # 默认开启：正文“见第 N 页”“第 N、M 页”“第 N–M 页”链接到印刷页码锚点（书中有该锚点时）
+page_refs = true         # 默认开启：正文“见第 N 页”“第 N、M 页”“第 N–M 页”链接到印刷页码锚点 page-N（书中有该锚点时）；标题、链接内文字和属性不处理，“第1册第N页”这类指向别卷的不链接；链接数记入 convert-report 的 page_ref_links
 
 [review]                 # 复核清单：这些被删除的出版社 class 只控制外观（fnmatch 通配）
 drop_ok = ["p.paraindent1", "ul.disc", "h1.*"]

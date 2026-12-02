@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'/'legacy'))
 from agent_translation import source_hash,validate_record
 from sync_selfmade import ensure_link
 
