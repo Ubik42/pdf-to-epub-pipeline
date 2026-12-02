@@ -30,7 +30,8 @@ SECTIONS = {"source", "paths", "sbp", "processing",              # standard
             "quality", "bibliography", "library"}                # older tasks (kept, not extended)
 SOURCE_KEYS = {"pdf", "epub", "sha256", "bytes", "pages", "kind", "text_layer", "received_from", "bookmarks",
                "isbn", "edition", "publisher", "supplements"}
-PATH_KEYS = {"work", "html", "publish_epub", "selfmade_name", "selfmade_html_name"}
+PATH_KEYS = {"work", "html", "publish_epub", "selfmade_name", "selfmade_html_name",
+             "koodo_key", "original_koodo_key"}
 # identity keys that belong to the task config; the map's [book] repeats them only for EPUB input
 IDENTITY_IN_MAP = {"title", "creators", "publisher", "date", "identifier", "privacy", "original_date", "language"}
 

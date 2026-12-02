@@ -9,11 +9,12 @@
 | 格式 | 成品位置 | Selfmade | 书库 |
 | --- | --- | --- | --- |
 | HTML | `work/<id>/exports/html-front/`（入口 `index.html`） | Windows 快捷方式 `<书名>（HTML）.lnk` → `html-front/index.html` | 不进 Koodo；如有原书书目，在 Obsidian 书目里加阅读链接 |
-| EPUB | `D:\text\BookInbox\<文件>.epub`（唯一当前成品） | 文件符号链接 → BookInbox 成品 | 按 obsidian-book-library 流程用 `ingest_book.py` 进 Koodo/Obsidian（只做本地导入） |
+| EPUB | `D:\text\BookInbox\<文件>.epub`（唯一当前成品） | 文件符号链接 → BookInbox 成品 | 首次按 obsidian-book-library 流程用 `ingest_book.py` 进 Koodo/Obsidian（只做本地导入）；之后每次交付按 `koodo_key` 自动修订，不重新导入 |
 
 - 两种成品默认一起交付：`scripts/sbp_deliver.py --job jobs/<id>.toml --apply`（任务配置写 `[sbp] source`）。脚本要求 lint 0 error，把当前 html-front 和 BookInbox 中的 EPUB 备份到 `work/<id>/archive/pre-sbp-<日期>/`，再构建；EPUB 通过 epubcheck（0 fatal、0 error、0 warning，与 EPUB_STYLE_STANDARD 相同）才替换 BookInbox 成品，随后自动运行 `sync_selfmade.py --job <job> --apply` 建立或核对 Selfmade 链接。交付记录写在 `work/<id>/review/sbp/delivery.json`（含 lint、epubcheck 和链接状态），并在 `review/production-record.md` 末尾追加本次交付一节。
 - `D:\text\Selfmade` 是自制阅读版的统一入口，不另存副本：HTML 用 `.lnk` 快捷方式直接打开 `index.html`（符号链接会让浏览器按 Selfmade 解析相对路径，图片和样式失效），EPUB 用文件符号链接。HTML 成品留在工程内，不复制到工程外。
-- 在 `jobs/<id>.toml` 的 `[paths]` 登记：HTML 用 `html`（指向 `index.html`）和可选 `selfmade_html_name`；EPUB 用 `publish_epub` 和可选 `selfmade_name`。
+- 在 `jobs/<id>.toml` 的 `[paths]` 登记：HTML 用 `html`（指向 `index.html`）和可选 `selfmade_html_name`；EPUB 用 `publish_epub`、可选 `selfmade_name` 和 `koodo_key`（这本书在 Koodo 中的书号，首次入库后登记）。
+- Koodo 修订：交付写完 `delivery.json` 后，`sbp_deliver.py` 按 `koodo_key` 调用 `scripts/koodo_revise_book.mjs`，通过 Koodo 自身的编辑入口把该书号的文件换成本次 EPUB，书名、作者、出版社和简介保持不变，封面取自 EPUB。脚本先把数据库、原书文件和解析缓存备份到 `work/<id>/archive/library-before-<时间>/`，读回核对路径与 MD5，再移走旧解析缓存。Koodo Reader 正在运行时跳过这一步，记录补跑命令；没有 `koodo_key` 时只报告指向该 EPUB 的 Koodo 记录，不导入。结果写入 `delivery.json` 的 `koodo` 和制作记录。不得为重新交付再运行 `ingest_book.py`，否则会产生重复书号。
 - 链接维护统一用同一个脚本（交付时自动调用；修改链接登记后也可单独运行）；同名冲突、坏链、成品缺失只报告，不覆盖、不静默删除；Windows 不允许建符号链接时报告权限问题，不退化为复制或 `.lnk`。
 
 ```powershell
@@ -23,7 +24,7 @@
 .venv\Scripts\python.exe scripts\sync_selfmade.py --apply
 ```
 
-EPUB 额外顺序：候选通过全部要求（含 WORKFLOW 的书目元信息与封面核验）→ 备份并更新 BookInbox → 维护 Selfmade → 维护原始书目与阅读对应（同源成品不另建书目、不重复导入）→ 核对 EPUB/Koodo/Obsidian 的书名、作者、版本与封面 → 保存报告。Koodo 修订保持稳定书目键和注释，先备份数据库、EPUB 及解析缓存；阅读位置可能失效，不承诺无损恢复。
+EPUB 额外顺序：候选通过全部要求（含 WORKFLOW 的书目元信息与封面核验）→ 备份并更新 BookInbox → 维护 Selfmade → 按 `koodo_key` 修订 Koodo → 维护原始书目与阅读对应（同源成品不另建书目、不重复导入）→ 核对 EPUB/Koodo/Obsidian 的书名、作者、版本与封面 → 保存报告。Koodo 修订保持稳定书目键和注释，先备份数据库、EPUB 及解析缓存；阅读位置可能失效，不承诺无损恢复。
 
 ## 发布（只在用户明确指定时）
 

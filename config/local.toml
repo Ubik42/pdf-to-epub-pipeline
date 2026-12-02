@@ -4,6 +4,7 @@
 [paths]
 book_inbox = "D:/text/BookInbox"     # EPUB 成品
 selfmade = "D:/text/Selfmade"        # 本地书库：EPUB 符号链接与 HTML 快捷方式
+koodo_library = "D:/text/KoodoLib"   # Koodo 数据目录：交付后按 [paths] koodo_key 修订书库中的书
 
 [tools]
 epubcheck = "tools/epubcheck/epubcheck-5.4.0/epubcheck.jar"

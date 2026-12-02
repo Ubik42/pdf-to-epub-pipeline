@@ -1,7 +1,8 @@
 // Revise an existing Koodo book to the current delivered EPUB, keeping its key.
 // Uses Koodo's native edit handler (no SQL writes). Name, author, publisher and
 // description stay as in Koodo; the cover is taken from the delivered EPUB.
-// Usage: node scripts/koodo_revise_book.mjs --job <id> --key <Koodo key> [--apply]
+// Usage: node scripts/koodo_revise_book.mjs --job <id | jobs/<id>.toml> [--key <Koodo key>] [--apply]
+// The key defaults to [paths] koodo_key. sbp_deliver.py calls this after every EPUB delivery.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -14,11 +15,13 @@ const ROOT='D:/text/_tools/ebook-workbench';
 const library='D:/text/KoodoLib';
 const python=path.join(ROOT,'.venv/Scripts/python.exe');
 const arg=name=>{const i=process.argv.indexOf(name);return i>0?process.argv[i+1]:undefined;};
-const job=arg('--job'), key=arg('--key');
-if(!job||!/^\d+$/.test(key||''))throw new Error('Usage: --job <id> --key <Koodo key> [--apply]');
-
-const toml=fs.readFileSync(path.join(ROOT,'jobs',job+'.toml'),'utf8');
+const jobArg=arg('--job');
+if(!jobArg)throw new Error('Usage: --job <id | jobs/<id>.toml> [--key <Koodo key>] [--apply]');
+const jobFile=jobArg.endsWith('.toml')?path.resolve(ROOT,jobArg):path.join(ROOT,'jobs',jobArg+'.toml');
+const toml=fs.readFileSync(jobFile,'utf8');
 const field=name=>(new RegExp(`^${name}\\s*=\\s*['"]([^'"]+)['"]`,'m').exec(toml)||[])[1];
+const job=field('id'), key=arg('--key')||field('koodo_key');
+if(!/^\d+$/.test(key||''))throw new Error('No Koodo key: pass --key or set [paths] koodo_key');
 const target=field('publish_epub'), work=path.resolve(ROOT,field('work')||`work/${job}`);
 if(!target||!fs.existsSync(target))throw new Error('publish_epub missing: '+target);
 const delivery=JSON.parse(fs.readFileSync(path.join(work,'review/sbp/delivery.json'),'utf8'));

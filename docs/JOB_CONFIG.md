@@ -50,6 +50,7 @@ html = "work/faber-adult-piano-1/exports/html-front/index.html"
 publish_epub = "D:/text/BookInbox/<书名>--<作者>.epub"
 selfmade_name = "<书名>.epub"                  # 可选：Selfmade 中 EPUB 链接名
 selfmade_html_name = "<书名>（HTML）"           # 可选：Selfmade 中 HTML 快捷方式名
+koodo_key = "<Koodo 书号>"                     # 首次入库后登记：每次交付按此书号修订 Koodo（DELIVERY.md）
 
 [sbp]
 source = "work/faber-adult-piano-1/source"
