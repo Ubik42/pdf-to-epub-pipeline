@@ -37,3 +37,16 @@ reader_verified = true
 - Selfmade：unchanged、unchanged
 - Koodo：书号 1791928868543 已修订为本次 EPUB
 - 旧成品备份：`work/basic-music-theory-yan-tong/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+通用表格样式（sbp.css）：音名练习表等单元格加细线与间距，修正音名粘连。
+
+- SBP 源：`work/sbp-basic-music-theory-yan-tong/source`
+- lint：合计：0 error，857 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/basic-music-theory-yan-tong/exports/html-front`
+- EPUB：`D:\text\BookInbox\基本乐理教程（第二版修订本）--晏成佺、童忠良.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1791928868543 已修订为本次 EPUB
+- 旧成品备份：`work/basic-music-theory-yan-tong/archive/pre-sbp-2026-12-02`

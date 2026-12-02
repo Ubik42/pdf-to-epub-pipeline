@@ -20,6 +20,11 @@ aside[epub\:type~="sidebar"] :is(h2,h3,h4){margin:.1em 0 .6em;color:var(--fg);te
 aside[epub\:type~="sidebar"] .sbp-byline{margin:.6em 0 0;color:var(--fg)}
 aside[epub\:type~="sidebar"] .sbp-affiliation + p:not([class]){margin-top:1em}
 
+/* 表格：单元格留间距与细线，音名格、术语表等短内容不粘连 */
+table{border-collapse:collapse;margin:1em 0;max-width:100%}
+th,td{border:1px solid var(--line);padding:.3em .7em;text-align:left;vertical-align:top}
+th{font-family:var(--sans);font-weight:600}
+
 /* 图注 */
 figcaption .sbp-label{color:var(--accent);font-weight:700;margin-right:.3em}
 
