@@ -30,6 +30,7 @@ html = 'work/mankiw-micro-10-zh/exports/html-front/index.html' # converted from 
 selfmade_html_name = '经济学原理（第10版）微观经济学分册（HTML）'
 work = 'work/mankiw-micro-10-zh'
 publish_epub = 'D:\text\BookInbox\经济学原理（第10版）微观经济学分册（校对稿） -- 曼昆 -- 2025 -- 9787301361238.epub'
+koodo_key = "1791134949804"
 selfmade_name = '经济学原理（第10版）微观经济学分册（校对稿）.epub'
 
 [bibliography]

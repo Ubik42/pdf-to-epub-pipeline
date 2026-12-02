@@ -15,6 +15,7 @@ route = "sbp-reconvert"
 html = 'work/basic-music-theory-yan-tong/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '基本乐理教程（第二版修订本）（HTML）'
 publish_epub = 'D:\text\BookInbox\基本乐理教程（第二版修订本）--晏成佺、童忠良.epub'
+koodo_key = "1791928868543"
 selfmade_name = '基本乐理教程（第二版修订本）.epub'
 
 [library]

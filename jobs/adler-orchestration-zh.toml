@@ -18,6 +18,7 @@ route = "sbp-reconvert"
 html = 'work/adler-orchestration-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '配器法教程（第三版·上下册）（HTML）'
 publish_epub = 'D:\text\BookInbox\配器法教程（第三版·上下册）--塞缪尔·阿德勒--自制校对稿.epub'
+koodo_key = "1781346553329"
 selfmade_name = '配器法教程（第三版·上下册）.epub'
 
 [library]

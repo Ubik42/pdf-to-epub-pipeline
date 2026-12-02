@@ -39,6 +39,7 @@ structured_json = 'work\rig-it-right-3-zh\structured.json'
 manual_corrections = 'work\rig-it-right-3-zh\manual-corrections.jsonl'
 draft_epub = 'work\rig-it-right-3-zh\direct-revision-complete.epub'
 publish_epub = 'D:\text\BookInbox\Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub'
+koodo_key = "1790706774649"
 selfmade_name = 'Rig It Right!：Maya 动画绑定概念（第3版）.epub'
 
 [sbp]

@@ -12,6 +12,7 @@ route = "sbp-reconvert"
 html = 'work/mixing-audio-4-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
 selfmade_html_name = '混音指南（第4版）（HTML）'
 publish_epub = 'D:\text\BookInbox\混音指南（第4版）--罗伊·伊扎吉--雷伟译--9787115651051.epub'
+koodo_key = "1790702004707"
 selfmade_name = '混音指南（第4版）.epub'
 
 [sbp]

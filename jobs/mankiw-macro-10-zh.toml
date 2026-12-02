@@ -28,6 +28,7 @@ html = 'work/mankiw-macro-10-zh/exports/html-front/index.html' # converted from 
 selfmade_html_name = '经济学原理（第10版）宏观经济学分册（HTML）'
 work = 'work/mankiw-macro-10-zh'
 publish_epub = 'D:/text/BookInbox/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'
+koodo_key = "1791135292087"
 selfmade_name = "经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub"
 [sbp]
 source = 'work/sbp-mankiw-macro-10-zh/source'

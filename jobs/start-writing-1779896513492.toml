@@ -26,7 +26,8 @@ work = 'work/start-writing-1779896513492'
 publish_epub = 'D:/text/BookInbox/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub'
 selfmade_name = "开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub"
 obsidian_note = 'D:/Obsidian/Text/书库/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.md'
-koodo_key = "1791098688439"
+# EPUB 是原始 PDF 的同源成品，不进 Koodo：原 EPUB 书号 1791098688439 已于 2026-10-04 移入回收站，
+# 书目以 original_koodo_key（PDF）为准（obsidian_koodo_library/catalog_policy.json derived_formats）。
 original_koodo_key = "1779896513492"
 [sbp]
 source = 'work/sbp-start-writing/source'
