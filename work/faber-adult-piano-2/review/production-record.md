@@ -12,3 +12,15 @@
 | 主会话验收 | 重建后核对复核子代理留下的项：p104、p146 图正常（此前空白为截图时机）；成对图并排；词典跨页列宽对齐（faber.css 固定列宽） |
 | 已知小瑕疵 | 少数谱例右上角残留与速度词同高的署名字迹；个别指法与相邻小节号方框交错处留有残片 |
 | 成品 | lint 0/0；epubcheck 0/0/0；HTML `exports/html-front/`；EPUB `D:\text\BookInbox\成人钢琴启蒙全能教程 第 2 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`（30 MB）；Selfmade 链接已建 |
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+页码引用链接（page_refs，正文“见第 N 页”链接到印刷页码锚点）；书目元数据改由任务配置生成：译本 urn:uuid 标识、译者 Claude（个人学习中译）、日期 2026。
+
+- SBP 源：`work/faber-adult-piano-2/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/faber-adult-piano-2/exports/html-front`
+- EPUB：`D:\text\BookInbox\成人钢琴启蒙全能教程 第 2 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`
+- Selfmade：unchanged、unchanged
+- 旧成品备份：`work/faber-adult-piano-2/archive/pre-sbp-2026-12-02`

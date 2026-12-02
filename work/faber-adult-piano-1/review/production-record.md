@@ -32,3 +32,15 @@
 | 目视复核 | `scripts/sbp_render_review.mjs` 生成 1100px 宽复核图（118 张）；两个复核子代理对照原页逐张检查（`review/visual-qa-001-011.json`、`visual-qa-012-022.json`）：共 96 处问题，修 83 处（多为裁切）；词典 129 条逐条核对无遗漏 |
 | 未修的已知小瑕疵 | 若干谱例右上角残留与速度词同高的署名字迹（arranged 等）；p017、p018 说明框被裁去一部分（文字已在图注）；p123 曲名与谱例重叠处圈码上沿被切 |
 | 成品 | lint 0/0；epubcheck 0/0/0；HTML `exports/html-front/`；EPUB `D:\text\BookInbox\成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`（46 MB，771 张图）；Selfmade 链接已建 |
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+页码引用链接（page_refs，正文“见第 N 页”链接到印刷页码锚点）；书目元数据改由任务配置生成：译本 urn:uuid 标识、译者 Claude（个人学习中译）、日期 2026。
+
+- SBP 源：`work/faber-adult-piano-1/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/faber-adult-piano-1/exports/html-front`
+- EPUB：`D:\text\BookInbox\成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`
+- Selfmade：unchanged、unchanged
+- 旧成品备份：`work/faber-adult-piano-1/archive/pre-sbp-2026-12-02`

@@ -12,3 +12,15 @@
 - epubcheck：{'fatal': 0, 'error': 0, 'warning': 0}
 - EPUB：`D:\text\BookInbox\基本乐理教程 -- 赵小平 -- 2011.epub`
 - HTML：`D:/Text/_tools/ebook-workbench/work/basic-music-theory-zhao/exports/html-front`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+页码引用链接：例谱旁“见本书第 N 页”2 处链接到印刷页码锚点。
+
+- SBP 源：`work/sbp-basic-music-theory-zhao/source`
+- lint：合计：0 error，21 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/basic-music-theory-zhao/exports/html-front`
+- EPUB：`D:\text\BookInbox\基本乐理教程 -- 赵小平 -- 2011.epub`
+- Selfmade：unchanged、unchanged
+- 旧成品备份：`work/basic-music-theory-zhao/archive/pre-sbp-2026-12-02`

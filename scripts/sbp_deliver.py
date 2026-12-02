@@ -36,6 +36,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--job', type=Path, required=True)
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--note', default='', help='one line for the production record: what changed and why')
     a = ap.parse_args()
     job_path = a.job if a.job.is_absolute() else ROOT / a.job
     job = book_job.load(job_path)
@@ -96,6 +97,17 @@ def main():
     (work / 'review' / 'sbp').mkdir(parents=True, exist_ok=True)
     (work / 'review' / 'sbp' / 'delivery.json').write_text(json.dumps(record, ensure_ascii=False, indent=1),
                                                           encoding='utf-8')
+    rec = work / 'review' / 'production-record.md'  # the book's one record (docs/TASK_LAYOUT.md)
+    head = '' if rec.exists() else f"# 制作记录：{job['title']}\n"
+    lines = [f'\n## {stamp} 交付（sbp_deliver.py）\n']
+    if a.note:
+        lines.append(f'{a.note}\n')
+    lines += [f'- SBP 源：`{source.relative_to(ROOT).as_posix()}`', f'- lint：{lint_line}',
+              f"- epubcheck：{check.get('fatal')} fatal、{check.get('error')} error、{check.get('warning')} warning",
+              f'- HTML：`{html_dir.relative_to(ROOT).as_posix()}`', f'- EPUB：`{epub}`',
+              f"- Selfmade：{'、'.join(str(s) for s in links)}", f'- 旧成品备份：`{backup.relative_to(ROOT).as_posix()}`']
+    with rec.open('a', encoding='utf-8') as fh:
+        fh.write(head + '\n'.join(lines) + '\n')
     print(json.dumps(record, ensure_ascii=False, indent=1))
     return 0
 
