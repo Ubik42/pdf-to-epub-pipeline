@@ -55,3 +55,16 @@
 - Selfmade：unchanged、unchanged
 - Koodo：书号 1790456734071 已修订为本次 EPUB
 - 旧成品备份：`work/operations-research-5/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+通用表格样式（sbp.css）：表格单元格加细线与间距，HTML 版此前没有表格样式。
+
+- SBP 源：`work/sbp-operations-research-5/source`
+- lint：合计：0 error，35 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/operations-research-5/exports/html-front`
+- EPUB：`D:\text\BookInbox\运筹学（第5版） -- 《运筹学》教材编写组 -- 2021 -- 清华大学出版社 -- 9787302590811.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1790456734071 已修订为本次 EPUB
+- 旧成品备份：`work/operations-research-5/archive/pre-sbp-2026-12-02`

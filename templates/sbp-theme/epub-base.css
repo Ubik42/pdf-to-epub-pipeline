@@ -23,8 +23,6 @@ dt{font-family:var(--sans);font-weight:bold;margin-top:1em}
 dd{margin:.2em 0 0 1em}
 pre,code{font-family:monospace}
 pre{white-space:pre-wrap;word-wrap:break-word}
-table{border-collapse:collapse;margin:1em auto}
-th,td{border:1px solid var(--line);padding:.3em .5em}
 caption{font-weight:bold;margin-bottom:.4em}
 /* 中西文间距：构建器在边界插入 span.sbp-autospace（内含四分之一字宽空格） */
 .sbp-autospace{font-family:serif}

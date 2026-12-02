@@ -37,3 +37,16 @@
 - Selfmade：unchanged、unchanged
 - Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
 - 旧成品备份：`work/faber-adult-piano-2/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+通用表格样式（sbp.css）：表格单元格加细线与间距，HTML 版此前没有表格样式。
+
+- SBP 源：`work/faber-adult-piano-2/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/faber-adult-piano-2/exports/html-front`
+- EPUB：`D:\text\BookInbox\成人钢琴启蒙全能教程 第 2 册（个人学习中译稿）--Nancy Faber, Randall Faber.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
+- 旧成品备份：`work/faber-adult-piano-2/archive/pre-sbp-2026-12-02`

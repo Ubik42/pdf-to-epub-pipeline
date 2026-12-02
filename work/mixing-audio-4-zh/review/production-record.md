@@ -54,3 +54,16 @@ full_word_by_word_source_proofread = false
 # AI layout triage, source-backed repairs and full narrow-screen checks;
 # not a claim of complete word-by-word OCR proofreading or Koodo GUI testing.
 ```
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+通用表格样式（sbp.css）：表格单元格加细线与间距，HTML 版此前没有表格样式。
+
+- SBP 源：`work/sbp-mixing-audio-4/source`
+- lint：合计：0 error，9 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/mixing-audio-4-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\混音指南（第4版）--罗伊·伊扎吉--雷伟译--9787115651051.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：修订失败，需处理后运行 `node scripts/koodo_revise_book.mjs --job jobs/mixing-audio-4-zh.toml --apply`
+- 旧成品备份：`work/mixing-audio-4-zh/archive/pre-sbp-2026-12-02`
