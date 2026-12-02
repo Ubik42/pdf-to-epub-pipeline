@@ -3,15 +3,8 @@
 # 谱例、照片、图表保留原图；图内教学英文在图注中以“图中文字：”给出译文（见 editing/glossary.md）。
 
 [book]
-privacy = "personal_study_only"
 theme_ext = ["faber"]
 extensions = { "x-fpa-row" = "原书左右并排的一组小图（照片、键盘图），宽屏时并排显示" }
-title = "成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）"
-creators = [{ name = "Nancy Faber", role = "aut" }, { name = "Randall Faber", role = "aut" }, { name = "Claude（个人学习中译）", role = "trl" }]
-publisher = "Faber Piano Adventures / Hal Leonard"
-identifier = "urn:isbn:9781616773021"
-date = "2016"
-original_date = "2001"
 category = "Arts / Music"
 subjects = ["钢琴", "钢琴教程", "成人音乐教育"]
 series = "成人钢琴启蒙全能教程"

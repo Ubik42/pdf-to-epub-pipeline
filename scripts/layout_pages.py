@@ -32,9 +32,9 @@ FURNITURE = {"header", "footer", "page_number", "page_footnote"}
 
 
 def load_job(path):
-    job = tomllib.loads((ROOT / path).read_text(encoding="utf-8"))
-    work = ROOT / job["paths"].get("work", f"work/{job['id']}")
-    return job, work
+    import book_job
+    job = book_job.load(path)
+    return job, ROOT / job["paths"]["work"]
 
 
 def middle_pages(work):

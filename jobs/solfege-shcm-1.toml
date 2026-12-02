@@ -6,12 +6,12 @@ publisher = "上海音乐出版社"
 published = "2004-02"
 isbn = "9787806674640"
 language = "zh-CN"
-category = "音乐"
 privacy = "personal"
+original_date = "1987"
 
 [source]
 pdf = 'work/solfege-shcm-1/sources/单声部视唱教程有声版上 (上海音乐学院视唱练耳教研组（编）) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
-original_pdf = 'D:\Downloads\单声部视唱教程有声版上 (上海音乐学院视唱练耳教研组（编）) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+received_from = 'D:\Downloads\单声部视唱教程有声版上 (上海音乐学院视唱练耳教研组（编）) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
 sha256 = "48fde175726f8f5a1953a26d20bbf02893a7d16ba3cbd2b6fae47c011f3ff3ab"
 bytes = 7548631
 kind = "scan_only"
@@ -20,6 +20,7 @@ text_layer = false
 [processing]
 primary = "score_pages.py：谱线检测切分谱例 + RapidOCR 文字，助手逐页对照原页复核"
 remote_upload = false
+route = "score"
 
 [paths]
 work = 'work/solfege-shcm-1'

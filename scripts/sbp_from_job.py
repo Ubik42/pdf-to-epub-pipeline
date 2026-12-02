@@ -65,17 +65,14 @@ def main():
         return f.read_bytes() if f.exists() else None
 
     C.rewrite_links_and_images(units, out, read_asset)
-    author = JOB.get('author', '')
-    role = 'edt' if '(editor)' in author else 'aut'
-    proc = JOB.get('processing', {})
-    book = {
-        'title': JOB['title'], 'original_title': JOB.get('original_title', ''), 'language': lang,
-        'creators': [{'name': author.replace('(editor)', '').strip(), 'role': role}],
-        'publisher': JOB.get('publisher', ''),
-        'identifier': 'urn:isbn:' + JOB['original_isbn'] if JOB.get('original_isbn') else '',
-        'source': '原件：' + JOB['source'].get('kind', '') + '；译写：' + proc.get('translator', ''),
-        'privacy': JOB.get('privacy', ''),
-    }
+    book = C.book_from_job(JOB, conf)
+    if book.get('cover') and not (out / book['cover']).exists():
+        import sbp_cover      # the map names a cover file: take it from the archived original EPUB
+        src_epub = next((WORK / 'sources').glob('*.epub'), None)
+        if src_epub:
+            data, ext = sbp_cover.epub_cover(src_epub)
+            (out / f'cover{ext}').write_bytes(data)
+            book['cover'] = f'cover{ext}'
     conversion = {}
     man = WORK / 'sources' / 'manifest.json'
     if man.exists():  # the archived original the translation was made from (SBP 9.5)

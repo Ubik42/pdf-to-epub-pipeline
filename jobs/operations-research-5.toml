@@ -5,11 +5,11 @@ publisher = "清华大学出版社"
 published = "2021-10-01"
 isbn = "9787302590811"
 language = "zh-CN"
-category = "理工科"
+privacy = "personal"
 
 [source]
-pdf = 'D:\Text\_tools\ebook-workbench\work\operations-research-5\sources\运筹学（第5版）.pdf'
-original_pdf = 'D:\text\PDFBookInbox\运筹学（第5版）.pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
+pdf = 'work/operations-research-5/sources/运筹学（第5版）.pdf'
+received_from = 'D:\text\PDFBookInbox\运筹学（第5版）.pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
 sha256 = "f050cc66bed7362ccda9e98e269e5c4ab243ddacb152b71f001d38eb8c7b7687"
 bytes = 61666030
 pages = 526
@@ -23,9 +23,10 @@ ocr_mode = "ocr"
 parser_kind = "hybrid_page_visual_with_integrated_ocr"
 independent_ocr_role = "ambiguous_character_review"
 remote_upload = false
+route = "sbp-reconvert"
 
 [paths]
-html = 'work\operations-research-5\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/operations-research-5/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = '运筹学（第5版）（HTML）'
 markdown = 'work\operations-research-5\full\运筹学（第5版）.md'
 cover = 'D:\Obsidian\Text\书库\运筹学（第5版）.jpg'
@@ -35,3 +36,4 @@ selfmade_name = '运筹学（第5版）.epub'
 
 [sbp]
 source = 'work/sbp-operations-research-5/source'
+input = 'work/sbp-operations-research-5/sources/运筹学（第5版）.epub'

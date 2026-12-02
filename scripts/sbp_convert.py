@@ -1800,6 +1800,45 @@ def corrections_from(conf):
     return items
 
 
+TRANSLATOR_CREDIT = 'Claude（个人学习中译）'
+IDENTITY_KEYS = {'title', 'creators', 'publisher', 'date', 'identifier', 'privacy', 'original_date', 'language'}
+
+
+def book_from_job(job, conf=None, source_name=''):
+    """Book metadata for book.toml from the task config (docs/JOB_CONFIG.md), then the map's [book] for the
+    catalogue and display keys. A translation made here gets its own identifier and names the translator;
+    the original's ISBN goes to dc:source, never to dc:identifier (WORKFLOW: 书目元信息)."""
+    import uuid
+    conf = conf or {}
+    translated = job.get('translated')
+    creators = []
+    for name in re.split(r'\s*[,，、;；]\s*', job.get('author', '') or ''):
+        if name:
+            role = 'edt' if '(editor)' in name or job.get('author_role') == 'edt' else job.get('author_role', 'aut')
+            creators.append({'name': name.replace('(editor)', '').strip(), 'role': role})
+    if job.get('translator'):
+        creators.append({'name': job['translator'], 'role': 'trl'})
+    if translated:
+        creators.append({'name': TRANSLATOR_CREDIT, 'role': 'trl'})
+    isbn = job.get('isbn', '')
+    if translated:
+        identifier = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'ebook-workbench:' + job['id']))
+        parts = [f"原书：{job.get('original_title', '')}" if job.get('original_title') else '原书',
+                 job.get('publisher', ''), f'ISBN {isbn}' if isbn else '', job.get('published', '')]
+        source = '，'.join(p for p in parts if p) + f"。{TRANSLATOR_CREDIT}，{translated}"
+        date = str(translated)
+    else:
+        identifier = f'urn:isbn:{isbn}' if isbn else ''
+        source = job.get('source_note') or source_name
+        date = job.get('published', '')
+    book = {'title': job['title'], 'original_title': job.get('original_title', ''), 'language': job.get('language', 'zh-CN'),
+            'creators': creators, 'publisher': job.get('publisher', ''), 'identifier': identifier, 'date': date,
+            'original_date': job.get('original_date', ''), 'edition': job.get('edition', ''), 'source': source,
+            'privacy': job.get('privacy', 'personal')}
+    extra = {k: v for k, v in conf.get('book', {}).items() if k not in IDENTITY_KEYS}
+    return {**book, **extra}
+
+
 def write_source(units, out, book, level=2, report_path=None, extra_report=None, conf=None, conversion=None):
     conf = conf or {}
     for u in units:

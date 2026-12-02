@@ -6,15 +6,16 @@ publisher = "北京大学出版社"
 published = "2025-09"
 isbn = "9787301361238"
 language = "zh-CN"
-category = "经济学"
+privacy = "personal"
 
 [source]
-pdf = 'D:\Text\_tools\ebook-workbench\work\mankiw-micro-10-zh\sources\经济学原理（第10版）微观经济学分册.pdf'
-original_pdf = 'D:\text\PDFBookInbox\经济学原理（第10版）微观经济学分册.pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
+pdf = 'work/mankiw-micro-10-zh/sources/经济学原理（第10版）微观经济学分册.pdf'
+received_from = 'D:\text\PDFBookInbox\经济学原理（第10版）微观经济学分册.pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
 sha256 = "012c7f4180ec1f92478fc6fea01cb8919f9c40c885bb461068ecbeb371b00ce1"
 bytes = 167171673
 pages = 566
 kind = "scanned_with_ocr"
+text_layer = false
 
 [processing]
 primary = "local MinerU 4.0.7 standard"
@@ -22,11 +23,12 @@ ocr_mode = "ocr"
 remote_upload = false
 batch_pages = 64
 review = "source-linked OCR proofreading edition; not full character-by-character certification"
+route = "sbp-reconvert"
 
 [paths]
-html = 'work\mankiw-micro-10-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/mankiw-micro-10-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = '经济学原理（第10版）微观经济学分册（HTML）'
-work = 'work\mankiw-micro-10-zh'
+work = 'work/mankiw-micro-10-zh'
 publish_epub = 'D:\text\BookInbox\经济学原理（第10版）微观经济学分册（校对稿） -- 曼昆 -- 2025 -- 9787301361238.epub'
 selfmade_name = '经济学原理（第10版）微观经济学分册（校对稿）.epub'
 
@@ -38,3 +40,4 @@ cover_url = "https://img3.doubanio.com/view/subject/l/public/s35270428.jpg"
 
 [sbp]
 source = 'work/sbp-mankiw-micro-10/source'
+input = 'work/sbp-mankiw-micro-10/sources/经济学原理（第10版）微观经济学分册（校对稿）.epub'

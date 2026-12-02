@@ -5,10 +5,11 @@ Usage: python scripts/sbp_deliver.py --job jobs/<id>.toml [--apply]
 Job keys:
   [sbp]   source = 'work/<sbp id>/source'   (required)   front = 'work/<id>/editing/front.html' (optional)
   [paths] html = '.../exports/html-front/index.html'      (default work/<id>/exports/html-front/index.html)
-          publish_epub = 'D:/text/BookInbox/<name>.epub'  (default D:/text/BookInbox/<short_title or title>.epub)
+          publish_epub = '<BookInbox>/<name>.epub'        (default <book_inbox in config/local.toml>/<short_title or title>.epub)
 Steps with --apply: lint (0 error required) → back up the current outputs to work/<id>/archive/pre-sbp-<date>/
 → build HTML into the html folder → build the EPUB to publish_epub and run epubcheck → write
-work/<id>/review/sbp/delivery.json. Without --apply, print the plan only. Run sync_selfmade.py --apply afterwards.
+Selfmade links (sync_selfmade.py) → work/<id>/review/sbp/delivery.json. Without --apply, print the plan only.
+The EPUB is replaced only with 0 fatal, 0 error and 0 warning from epubcheck. Jobs with deliver = false stop.
 """
 import argparse
 import datetime
@@ -16,11 +17,13 @@ import json
 import shutil
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import book_job  # noqa: E402
+from local_config import BOOK_INBOX as INBOX  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-INBOX = Path('D:/text/BookInbox')
 
 
 def run(args):
@@ -35,7 +38,12 @@ def main():
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
     job_path = a.job if a.job.is_absolute() else ROOT / a.job
-    job = tomllib.loads(job_path.read_text(encoding='utf-8'))
+    job = book_job.load(job_path)
+    errors, _ = book_job.validate(job_path)
+    if errors:
+        sys.exit(f'{job_path.name}: task config has errors: {errors}')
+    if job.get('processing', {}).get('deliver', True) is False:
+        sys.exit(f'{job_path.name}: deliver = false (test book), not delivered')
     work = ROOT / job['paths'].get('work', f"work/{job['id']}")
     sbp = job.get('sbp', {})
     if 'source' not in sbp:
@@ -76,10 +84,15 @@ def main():
     if code:
         sys.exit(out[-2000:])
     check = json.loads(out[out.find('epubcheck:') + 10:]) if 'epubcheck:' in out else {}
-    if check.get('fatal') or check.get('error'):
+    if check.get('fatal') or check.get('error') or check.get('warning'):
         sys.exit(f'{job["id"]}: epubcheck failed, EPUB not replaced: {check}')
     shutil.copy2(tmp, epub)
-    record = {**plan, 'date': stamp, 'lint': lint_line, 'epubcheck': {k: check.get(k) for k in ('fatal', 'error', 'warning')}}
+    code, out = run(['scripts/sync_selfmade.py', '--job', str(job_path), '--apply'])
+    if code:
+        sys.exit(f'{job["id"]}: HTML and EPUB delivered, Selfmade links failed:\n{out[-1500:]}')
+    links = [r.get('status') for r in json.loads(out)]
+    record = {**plan, 'date': stamp, 'lint': lint_line, 'epubcheck': {k: check.get(k) for k in ('fatal', 'error', 'warning')},
+              'selfmade': links}
     (work / 'review' / 'sbp').mkdir(parents=True, exist_ok=True)
     (work / 'review' / 'sbp' / 'delivery.json').write_text(json.dumps(record, ensure_ascii=False, indent=1),
                                                           encoding='utf-8')

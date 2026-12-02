@@ -67,8 +67,6 @@ note = "居中、章首段与章名的 class 只控制外观；章名已改为 h
 
 [book]
 
-date = "2026"
-original_date = "2021"
 category = "Science Fiction / Time Travel"
 subjects = ["中篇小说", "时间旅行"]
 description = "阿德里安·柴可夫斯基的中篇科幻小说。因果战争毁掉了历史，最后一名老兵守在时间尽头，处置每一个闯进他“完美一天”的时间旅行者。个人学习中译稿。"

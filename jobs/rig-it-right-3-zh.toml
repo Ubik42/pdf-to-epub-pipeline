@@ -4,17 +4,18 @@ original_title = "Rig It Right! Maya Animation Rigging Concepts"
 author = "Tina O'Hailey"
 publisher = "CRC Press"
 published = "2024"
-original_isbn = "9781003431121"
+isbn = "9781003431121"
 language = "zh-CN"
-privacy = "personal_study_only"
+privacy = "personal"
 
 [source]
-pdf = 'D:\Text\_tools\ebook-workbench\work\rig-it-right-3-zh\sources\Rig It Right! Maya Animation Rigging Concepts (3rd ed, 2024).pdf'
-original_pdf = 'D:\text\PDFBookInbox\Rig It Right! Maya Animation Rigging Concepts (3rd ed, 2024).pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
+pdf = 'work/rig-it-right-3-zh/sources/Rig It Right! Maya Animation Rigging Concepts (3rd ed, 2024).pdf'
+received_from = 'D:\text\PDFBookInbox\Rig It Right! Maya Animation Rigging Concepts (3rd ed, 2024).pdf' # 2026-11-22 PDFBookInbox 已并入任务归档
 sha256 = "6e4299993f2b4c9f39531b6117f38295144becfab8c5f4a69023ad54188723d9"
 bytes = 26064229
 pages = 413
 kind = "native_text_with_images"
+text_layer = true
 
 [processing]
 extractor = "PyMuPDF native text + page coordinates + embedded images"
@@ -25,11 +26,12 @@ remote_upload = false # No additional translation API, cloud library sync, or pu
 page_aligned = false
 preserve_pdf_page_anchors = true
 continuous_chapter_reflow = true
+route = "sbp-reconvert"
 
 [paths]
-html = 'work\rig-it-right-3-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/rig-it-right-3-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = 'Rig It Right!：Maya 动画绑定概念（第3版）（HTML）'
-work = 'work\rig-it-right-3-zh'
+work = 'work/rig-it-right-3-zh'
 source_json = 'work\rig-it-right-3-zh\source.json'
 translations = 'work\rig-it-right-3-zh\agent-translations.jsonl'
 historical_translations = 'work\rig-it-right-3-zh\edited-translations.jsonl'
@@ -57,3 +59,4 @@ require_reader_smoke_test = true
 
 [sbp]
 source = 'work/sbp-rig-it-right-3-zh/source'
+input = 'work/sbp-rig-it-right-3-zh/sources/Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub'

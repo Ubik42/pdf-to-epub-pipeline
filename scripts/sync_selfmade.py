@@ -1,18 +1,23 @@
-"""Idempotent collection of registered self-made reading editions in D:\\text\\Selfmade.
+"""Idempotent collection of registered self-made reading editions in the Selfmade folder (config/local.toml).
 
 HTML editions ([paths].html -> exports/html-front/index.html) get a Windows shortcut
 `<selfmade_html_name>.lnk` (default name "<title>（HTML）") that opens index.html directly.
-EPUB outputs ([paths].publish_epub) keep symbolic file links.
+EPUB outputs ([paths].publish_epub) keep symbolic file links. Jobs with [processing] deliver = false are skipped.
+
+    python scripts/sync_selfmade.py [--job jobs/<id>.toml] [--apply]
 """
 import argparse
 import json
 import os
 import subprocess
-import tomllib
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import book_job  # noqa: E402
+from local_config import SELFMADE  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-SELFMADE = Path('D:/text/Selfmade')
 
 
 def ensure_link(target, directory=SELFMADE, name=None, apply=False):
@@ -87,10 +92,13 @@ def ensure_html_shortcut(index, directory=SELFMADE, name=None, apply=False):
     return {'link': str(link), 'target': str(index), 'status': status}
 
 
-def sync(jobs, directory=SELFMADE, apply=False):
+def sync(jobs, directory=SELFMADE, apply=False, only=None):
     results=[]
-    for job in sorted(Path(jobs).glob('*.toml')):
-        data=tomllib.loads(job.read_text(encoding='utf-8'))
+    files=[Path(only)] if only else sorted(p for p in Path(jobs).glob('*.toml') if not p.name.endswith('.sbp-map.toml'))
+    for job in files:
+        data=book_job.load(job)
+        if data.get('processing',{}).get('deliver',True) is False:
+            continue
         paths=data.get('paths',{});target=paths.get('publish_epub')
         html=paths.get('html')
         if html:
@@ -109,5 +117,8 @@ def sync(jobs, directory=SELFMADE, apply=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--jobs',type=Path,default=ROOT/'jobs')
+    parser.add_argument('--job',type=Path,help='only this job')
     parser.add_argument('--directory',type=Path,default=SELFMADE);parser.add_argument('--apply',action='store_true')
-    args=parser.parse_args();print(json.dumps(sync(args.jobs,args.directory,args.apply),ensure_ascii=False,indent=2))
+    args=parser.parse_args()
+    only=(args.job if args.job is None or args.job.is_absolute() else ROOT/args.job)
+    print(json.dumps(sync(args.jobs,args.directory,args.apply,only),ensure_ascii=False,indent=2))

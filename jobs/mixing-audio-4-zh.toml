@@ -1,14 +1,15 @@
 id = "mixing-audio-4-zh"
 title = "混音指南（第4版）"
 language = "zh-CN"
-privacy = "personal_study_only"
+privacy = "personal"
 
 [processing]
 translation_provenance = "existing_published_chinese_translation"
 direct_codex_full_translation = false
+route = "sbp-reconvert"
 
 [paths]
-html = 'work\mixing-audio-4-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/mixing-audio-4-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = '混音指南（第4版）（HTML）'
 publish_epub = 'D:\text\BookInbox\混音指南（第4版）--罗伊·伊扎吉--雷伟译--9787115651051.epub'
 selfmade_name = '混音指南（第4版）.epub'
@@ -27,3 +28,11 @@ full_word_by_word_source_proofread = false
 
 [sbp]
 source = 'work/sbp-mixing-audio-4/source'
+input = 'work/sbp-mixing-audio-4/sources/混音指南（第4版）.epub'
+
+[source]
+pdf = 'work/mixing-audio-4-zh/sources/混音指南（第4版）.pdf'
+sha256 = "5d96a7cc9c63c65888d5c44f5e98f52bb9e59835d355eeefac5b26f26d076354"
+bytes = 503304044
+text_layer = false
+kind = "scan_only"

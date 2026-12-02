@@ -2,10 +2,8 @@
 # 谱例按谱线检测切成图片：编号谱例为 figure.x-solf-exercise（图注是编号与出处），教学示例为 figure.x-solf-example。
 
 [book]
-privacy = "personal"
 theme_ext = ["solfege"]
 category = "Arts / Music"
-original_date = "1987"
 subjects = ["视唱练耳", "视唱", "音乐教材"]
 series = "单声部视唱教程"
 series_index = 2

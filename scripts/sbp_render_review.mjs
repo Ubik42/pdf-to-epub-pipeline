@@ -1,19 +1,27 @@
 // Render every document of an SBP HTML build at desktop width and save review sheets (two screens side by side).
 //
-//   node scripts/sbp_render_review.mjs <work/<id>> [--width 1100] [--height 1300]
+//   node scripts/sbp_render_review.mjs <work/<id>> [--width 1100] [--height 1300] [--html <folder>]
 //
+// Reviews the delivered HTML (exports/html-front, as built by sbp_deliver.py) unless --html names another build.
 // Output: <work>/review/render/<doc>-NN.jpg and manifest.json (doc, sheets, page height, broken images,
 // printed page anchors visible on each sheet, so a reviewer can open the matching original pages).
+// Playwright: $SBP_PLAYWRIGHT_CORE, else tools.playwright_core in config/local.toml.
 import fs from 'node:fs';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
-import {chromium} from 'file:///C:/Users/Ubik/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const conf = fs.readFileSync(path.join(ROOT, 'config', 'local.toml'), 'utf8');
+const pw = process.env.SBP_PLAYWRIGHT_CORE || (conf.match(/^playwright_core\s*=\s*"([^"]+)"/m) || [])[1];
+if (!pw) throw new Error('playwright_core missing in config/local.toml');
+const {chromium} = await import(pathToFileURL(path.isAbsolute(pw) ? pw : path.join(ROOT, pw)).href);
 
 const args = process.argv.slice(2);
 const work = path.resolve(args[0]);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? Number(args[i + 1]) : d; };
 const W = opt('--width', 1100), H = opt('--height', 1300);
-const html = path.join(work, 'exports', 'sbp-html');
+const htmlArg = args.indexOf('--html');
+const html = htmlArg >= 0 ? path.resolve(args[htmlArg + 1]) : path.join(work, 'exports', 'html-front');
 const out = path.join(work, 'review', 'render');
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});

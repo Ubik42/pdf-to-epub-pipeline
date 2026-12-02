@@ -158,9 +158,17 @@ drop_ok = ["figure.logo top10", "h1.*", "h3.center bd blue", "header.bot3", "ol.
 
 [book]
 
-date = "2026"
-original_date = "2014"
 category = "Computers / Computer Graphics & Design"
 subjects = ["制作管线", "影视特效", "游戏开发"]
 description = "电影与游戏制作管线的入门读本，由多位业内作者分章撰写，讲解管线的组成、资产与数据管理、部门协作、工具开发和项目规划。个人学习中译稿。"
 cover = "cover.jpg"
+
+[[lint_allow]]
+rule = "SBP-ZH-002"
+file = "ch6.xhtml"
+reason = "品牌名 Yahoo! 的感叹号是名称的一部分，保持半角（2026-12-02 复核）"
+
+[[lint_allow]]
+rule = "SBP-ZH-002"
+file = "book-index.xhtml"
+reason = "索引互见链接的英文条目文字 systems infrastructure (IT for film); 中的分号属英文原文（2026-12-02 复核）"

@@ -16,6 +16,7 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import book_job  # noqa: E402
 import sbp_convert as C  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ def main():
     ap.add_argument('--dir', type=Path)
     ap.add_argument('--level', type=int, default=2)
     a = ap.parse_args()
-    job = tomllib.loads((ROOT / a.job).read_text(encoding='utf-8'))
+    job = book_job.load(a.job)
     work = ROOT / job['paths'].get('work', f"work/{job['id']}")
     src_dir = a.dir or work / 'extraction' / 'xhtml'
     map_path = ROOT / 'jobs' / f"{job['id']}.sbp-map.toml"
@@ -48,11 +49,7 @@ def main():
     C.rewrite_links_and_images(units, out, read_asset)
     original = ROOT / job['source']['pdf']
     sha = job['source'].get('sha256') or hashlib.sha256(original.read_bytes()).hexdigest()
-    book = {'title': job['title'], 'language': lang,
-            'creators': [{'name': job.get('author', ''), 'role': job.get('author_role', 'aut')}],
-            'publisher': job.get('publisher', ''), 'identifier': f"urn:isbn:{job['isbn']}" if job.get('isbn') else '',
-            'date': job.get('published', ''), 'edition': job.get('edition', ''), 'source': job.get('source_note', f"{original.name}（扫描件）"),
-            'privacy': job.get('privacy', 'personal'), **conf.get('book', {})}
+    book = C.book_from_job(job, conf, source_name=f"{original.name}（扫描件）")
     if not book.get('cover') and original.suffix.lower() == '.pdf':  # cover: the first page of the scan
         import sbp_cover
         data, ext = sbp_cover.pdf_cover(original, job.get('cover_page', 1))

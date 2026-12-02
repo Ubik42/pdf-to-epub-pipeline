@@ -3,14 +3,16 @@ title = "成人钢琴启蒙全能教程 第 2 册（个人学习中译稿）"  #
 original_title = "Adult Piano Adventures All-in-One Piano Course Book 2"
 author = "Nancy Faber, Randall Faber"
 publisher = "Faber Piano Adventures / Hal Leonard"
-original_isbn = "9781616773342"  # Book Only；Book & Disc Set 9781616773328（版权页，PDF 第 2 页）
+isbn = "9781616773342"  # Book Only；Book & Disc Set 9781616773328（版权页，PDF 第 2 页）
 original_date = "2002"            # Copyright © 2002, 2009, 2016 Dovetree Productions
 language = "zh-CN"
-privacy = "personal_study_only"
+privacy = "personal"
+translated = "2026"
+published = "2016"
 
 [source]
 pdf = 'work/faber-adult-piano-2/sources/Adult Piano Adventures All-in-One Piano Course Book 2 Book with Media Online (Nancy Faber, Randall Faber) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
-original_pdf = 'D:\Downloads\Adult Piano Adventures All-in-One Piano Course Book 2 Book with Media Online (Nancy Faber, Randall Faber) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+received_from = 'D:\Downloads\Adult Piano Adventures All-in-One Piano Course Book 2 Book with Media Online (Nancy Faber, Randall Faber) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
 sha256 = "86e63ae4e947073e4c84510ce8492735abd1206dde5eabb40e83de5b2cd3aa66"
 bytes = 77014785
 kind = "scan_with_ocr_layer"  # 201 页，内嵌 1440x1920 扫描图；Acrobat Paper Capture 文字层有识别错误（如 Maior），不作文字来源
@@ -22,6 +24,7 @@ bookmarks = 200               # calibre 书签，按原书页码命名（"p12 Ke
 extractor = "mineru-kit parse --format middle_json --tier standard --ocr-mode ocr（带坐标的版面块）"
 translator = "Claude 直接读译：主会话译样章，其余单元由同模型子代理并行；不使用外部机翻、API 或本地小模型"
 remote_upload = false
+route = "layout"
 
 [paths]
 work = 'work/faber-adult-piano-2'

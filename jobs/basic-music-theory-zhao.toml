@@ -6,9 +6,10 @@ published = "2011-05"
 isbn = "9787103040096"
 language = "zh-CN"
 edition = "2011年5月第1版；2015年8月第8次印刷"
+privacy = "personal"
 
 [source]
-pdf = 'D:\text\_tools\ebook-workbench\work\basic-music-theory-zhao\sources\Ji ben le li jiao cheng , 基本乐理教程 (赵小平, 赵小平, Zhao, Xiaoping) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+pdf = 'work/basic-music-theory-zhao/sources/Ji ben le li jiao cheng , 基本乐理教程 (赵小平, 赵小平, Zhao, Xiaoping) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
 sha256 = "0db4670d67ba56c2a7aa3956d302be6f3754359f54a4fa8f275d6dfa8a940fa6"
 bytes = 16212633
 pages = 364
@@ -21,11 +22,12 @@ layout = "reflowable text with source music graphics"
 ocr_used = true
 reason = "Reflow body text and semantic tables; preserve source score notation, diagrams and dense tables as inspected image crops."
 remote_upload = false
+route = "sbp-reconvert"
 
 [paths]
-html = 'work\basic-music-theory-zhao\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/basic-music-theory-zhao/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = '基本乐理教程（赵小平）（HTML）'
-work = 'work\basic-music-theory-zhao'
+work = 'work/basic-music-theory-zhao'
 candidate_epub = 'work\basic-music-theory-zhao\exports\basic-music-theory-zhao-reflow.epub'
 publish_epub = 'D:\text\BookInbox\基本乐理教程 -- 赵小平 -- 2011.epub'
 selfmade_name = '基本乐理教程（赵小平）.epub'
@@ -33,3 +35,4 @@ obsidian_note = 'D:\Obsidian\Text\书库\基本乐理教程.md'
 
 [sbp]
 source = 'work/sbp-basic-music-theory-zhao/source'
+input = 'work/sbp-basic-music-theory-zhao/sources/基本乐理教程 -- 赵小平 -- 2011.epub'

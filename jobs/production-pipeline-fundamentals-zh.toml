@@ -3,13 +3,15 @@ title = "电影与游戏制作管线基础（个人学习中译稿）"
 original_title = "Production Pipeline Fundamentals for Film and Games"
 author = "Renee Dunlop (editor)"
 publisher = "Focal Press / Taylor & Francis"
-original_isbn = "9781317936220" # EPUB; ebook 9781315858272; pbk 9780415812290
+isbn = "9781317936220" # EPUB; ebook 9781315858272; pbk 9780415812290
 language = "zh-CN"
-privacy = "personal_study_only"
+privacy = "personal"
+translated = "2026"
+original_date = "2014"
 
 [source]
-epub = 'work\production-pipeline-fundamentals-zh\sources\Production Pipeline Fundamentals for Film and Games (Unknown) (z-library.sk, 1lib.sk, z-lib.sk).epub'
-original_path = 'D:\Downloads\Production Pipeline Fundamentals for Film and Games (Unknown) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+epub = 'work/production-pipeline-fundamentals-zh/sources/Production Pipeline Fundamentals for Film and Games (Unknown) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+received_from = 'D:\Downloads\Production Pipeline Fundamentals for Film and Games (Unknown) (z-library.sk, 1lib.sk, z-lib.sk).epub'
 sha256 = "2f3977883921b3974fc9b366a6bead4f4f8c7ccd081e4436a11f7b80d9cfeb42"
 bytes = 47335760
 kind = "publisher_semantic_xhtml_epub_no_ocr"
@@ -19,12 +21,13 @@ extractor = "scripts/epub_extract.py: lxml leaf-block units from source XHTML; p
 translator = "Claude (Opus) direct reading/translation: ch2 by main session, other documents by same-model subagents; no external MT/API/local model"
 output_format = "html" # user chose HTML reading edition instead of EPUB (2026-11-22)
 remote_upload = false
+route = "epub-translation"
 
 [paths]
-work = 'work\production-pipeline-fundamentals-zh'
+work = 'work/production-pipeline-fundamentals-zh'
 units = 'work\production-pipeline-fundamentals-zh\extraction\units.json'
 translations = 'work\production-pipeline-fundamentals-zh\editing\imported'
-html = 'work\production-pipeline-fundamentals-zh\exports\html-front\index.html'
+html = 'work/production-pipeline-fundamentals-zh/exports/html-front/index.html'
 publish_epub = 'D:/text/BookInbox/电影与游戏制作管线基础（个人学习中译稿）.epub'
 selfmade_html_name = '电影与游戏制作管线基础（HTML）'
 github_private = 'Ubik42/production-pipeline-fundamentals-zh'

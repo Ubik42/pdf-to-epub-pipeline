@@ -26,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def job_paths(job):
-    j = tomllib.loads((ROOT / job).read_text(encoding='utf-8'))
-    work = ROOT / j['paths'].get('work', f"work/{j['id']}")
+    import book_job
+    j = book_job.load(job)
+    work = ROOT / j['paths']['work']
     return j, work, Path(j['source']['pdf'])
 
 

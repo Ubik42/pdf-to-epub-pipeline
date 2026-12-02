@@ -2,25 +2,26 @@ id = "one-day-all-this-will-be-yours"
 title = "One Day All This Will Be Yours"
 author = "Adrian Tchaikovsky"
 publisher = "Solaris (Rebellion Publishing Ltd)"
-original_isbn = "9781786183309"
+isbn = "9781786183309"
 language = "en"
-privacy = "personal_study_only"
+privacy = "personal"
 
 [source]
-epub = 'work\one-day-all-this-will-be-yours\sources\One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub'
-original_path = 'D:\Downloads\One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+epub = 'work/one-day-all-this-will-be-yours/sources/One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+received_from = 'D:\Downloads\One Day All This Will Be Yours (Adrian Tchaikovsky) (z-library.sk, 1lib.sk, z-lib.sk).epub'
 sha256 = "b11782a78cc5388cf9ff55f0a7947ecde67ed1840e5d91ee9496d6ea94f52c3e"
 bytes = 425544
 kind = "publisher_epub_calibre_converted"
 
 [processing]
-route = "SBP：sbp_from_epub.py + jobs/one-day-all-this-will-be-yours.sbp-map.toml → sbp_lint.py → sbp_build.py"
+route_note = "SBP：sbp_from_epub.py + jobs/one-day-all-this-will-be-yours.sbp-map.toml → sbp_lint.py → sbp_build.py"
 output_format = "html"
 translation = "none (English original)"
+route = "epub"
 
 [paths]
-work = 'work\one-day-all-this-will-be-yours'
-html = 'work\one-day-all-this-will-be-yours\exports\html-front\index.html'
+work = 'work/one-day-all-this-will-be-yours'
+html = 'work/one-day-all-this-will-be-yours/exports/html-front/index.html'
 publish_epub = 'D:/text/BookInbox/One Day All This Will Be Yours -- Adrian Tchaikovsky.epub'
 selfmade_html_name = 'One Day All This Will Be Yours（HTML）'
 

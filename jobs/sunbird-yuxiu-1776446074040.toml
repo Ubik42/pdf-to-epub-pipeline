@@ -2,14 +2,18 @@ id = "sunbird-yuxiu-1776446074040"
 title = "太阳鸟"
 author = "郁秀"
 language = "zh-CN"
-privacy = "personal_study_only"
+privacy = "personal"
 [source]
-pdf = 'D:/text/KoodoLib/book/1776446074040.pdf'
+pdf = 'work/sunbird-yuxiu-1776446074040/sources/1776446074040.pdf'
 sha256 = "55e544a8254c021beeb5b5cab7171ee65678a0f29c5759c3c16848b16bd0ea16"
 pages = 442
 isbn = "9787539915210"
 publisher = "江苏文艺出版社"
 edition = "2000年9月第1版第1次印刷"
+received_from = 'D:/text/KoodoLib/book/1776446074040.pdf'
+bytes = 42054033
+text_layer = false
+kind = "scan_only"
 [processing]
 source_pdf = 'D:/text/KoodoLib/book/1776446074040.pdf'
 source_sha256 = "55e544a8254c021beeb5b5cab7171ee65678a0f29c5759c3c16848b16bd0ea16"
@@ -17,10 +21,11 @@ source_pdf_pages = 442
 translation_provenance = "original_chinese_novel"
 direct_codex_full_translation = false
 ocr_backend = "local_mineru_standard"
+route = "sbp-reconvert"
 [paths]
-html = 'work\sunbird-yuxiu-1776446074040\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/sunbird-yuxiu-1776446074040/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = '太阳鸟--郁秀（HTML）'
-work_dir = 'D:/text/_tools/ebook-workbench/work/sunbird-yuxiu-1776446074040'
+work = 'work/sunbird-yuxiu-1776446074040'
 publish_epub = 'D:/text/BookInbox/太阳鸟--郁秀--2000年版.epub'
 selfmade_name = "太阳鸟--郁秀.epub"
 obsidian_note = 'D:/Obsidian/Text/书库/太阳鸟.md'
@@ -32,3 +37,4 @@ reader_verified = true
 
 [sbp]
 source = 'work/sbp-sunbird/source'
+input = 'work/sbp-sunbird/sources/太阳鸟--郁秀.epub'

@@ -32,11 +32,14 @@ THEME = ROOT / 'templates' / 'sbp-theme'
 SHELL_ASSETS = ROOT / 'templates' / 'html-book'
 import os
 import shutil as _sh
-# epubcheck: $SBP_EPUBCHECK (jar path) and $SBP_JAVA, else the copies under tools/, else java on PATH
-_local_jar = ROOT / 'tools' / 'epubcheck' / 'epubcheck-5.4.0' / 'epubcheck.jar'
-_local_java = ROOT / 'tools' / 'java' / 'jdk-21.0.12.1+1-jre' / 'bin' / 'java.exe'
-EPUBCHECK = Path(os.environ.get('SBP_EPUBCHECK') or _local_jar)
-JAVA = os.environ.get('SBP_JAVA') or (str(_local_java) if _local_java.exists() else (_sh.which('java') or 'java'))
+# epubcheck: config/local.toml via local_config (workbench), else $SBP_EPUBCHECK / $SBP_JAVA, else tools/, else PATH
+try:
+    from local_config import EPUBCHECK, JAVA
+except ImportError:
+    _local_jar = ROOT / 'tools' / 'epubcheck' / 'epubcheck-5.4.0' / 'epubcheck.jar'
+    _local_java = ROOT / 'tools' / 'java' / 'jdk-21.0.12.1+1-jre' / 'bin' / 'java.exe'
+    EPUBCHECK = Path(os.environ.get('SBP_EPUBCHECK') or _local_jar)
+    JAVA = os.environ.get('SBP_JAVA') or (str(_local_java) if _local_java.exists() else (_sh.which('java') or 'java'))
 DPUB_ROLE = {'chapter': 'doc-chapter', 'introduction': 'doc-introduction', 'acknowledgments': 'doc-acknowledgments',
              'glossary': 'doc-glossary', 'index': 'doc-index', 'footnote': 'doc-footnote',
              'noteref': 'doc-noteref', 'pagebreak': 'doc-pagebreak', 'subtitle': 'doc-subtitle',

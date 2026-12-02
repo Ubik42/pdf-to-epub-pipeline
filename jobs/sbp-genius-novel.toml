@@ -1,0 +1,22 @@
+# SBP 测试书：网络来源的 MOBI 转 EPUB，仅本地测试，不公开。不交付、不建书库链接，只用于 SBP 回归。
+id = "sbp-genius-novel"
+title = "天才基本法"
+language = "zh-CN"
+privacy = "personal"
+author = "长洱"
+
+[source]
+epub = 'work/sbp-genius-novel/sources/天才基本法 -- 长洱 [长洱] -- 2019 -- d18c4b70592d8eab8f0ef70ff8ab44a5 -- Anna’s Archive.epub'
+sha256 = "993f24b6760a14067e0d6ef61a6189d797d1102be313848e63106544f7618f63"
+bytes = 1105314
+kind = "epub"
+
+[processing]
+route = "epub"
+deliver = false
+
+[paths]
+work = "work/sbp-genius-novel"
+
+[sbp]
+source = "work/sbp-genius-novel/source"

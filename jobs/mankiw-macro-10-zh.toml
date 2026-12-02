@@ -6,12 +6,15 @@ publisher = "北京大学出版社"
 published = "2025-09"
 isbn = "9787301361221"
 language = "zh-CN"
+privacy = "personal"
 [source]
-pdf = 'D:/Downloads/经济学原理(第10版)_宏观经济学分册 -- [美] N_格里高利·曼昆;梁小民、梁砾 译 -- 2025 -- 北京：北京大学出版社 -- isbn13 9787301361221 -- 80f0ce61a4935dc385ce2f8d643c6b83 -- Anna’s Archive.pdf'
+pdf = 'work/mankiw-macro-10-zh/sources/1791135270307.pdf'
 sha256 = "a8f99123b93c237af7a43cbe53a7416ef0ec4aa2c6f270e4890e3fb14cc584c6"
 bytes = 116997272
 pages = 409
 kind = "scan_with_unreliable_partial_ocr"
+received_from = 'D:/Downloads/经济学原理(第10版)_宏观经济学分册 -- [美] N_格里高利·曼昆;梁小民、梁砾 译 -- 2025 -- 北京：北京大学出版社 -- isbn13 9787301361221 -- 80f0ce61a4935dc385ce2f8d643c6b83 -- Anna’s Archive.pdf'
+text_layer = false
 [processing]
 primary = "local MinerU standard"
 ocr_mode = "ocr"
@@ -19,10 +22,11 @@ remote_upload = false
 translation_provenance = "published_chinese_translation"
 batch_pages = 128
 segment_pages = 32
+route = "sbp-reconvert"
 [paths]
-html = 'work\mankiw-macro-10-zh\exports\html-front\index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
+html = 'work/mankiw-macro-10-zh/exports/html-front/index.html' # converted from publish_epub by scripts/epub_to_html.py (2026-11-22)
 selfmade_html_name = '经济学原理（第10版）宏观经济学分册（HTML）'
-work_dir = 'D:/text/_tools/ebook-workbench/work/mankiw-macro-10-zh'
+work = 'work/mankiw-macro-10-zh'
 publish_epub = 'D:/text/BookInbox/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'
 selfmade_name = "经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub"
 [quality]
@@ -32,3 +36,4 @@ reader_verified = true
 
 [sbp]
 source = 'work/sbp-mankiw-macro-10-zh/source'
+input = 'work/sbp-mankiw-macro-10-zh/sources/经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub'

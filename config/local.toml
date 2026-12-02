@@ -1,0 +1,11 @@
+# 本机路径：脚本不写死这些位置，统一从这里读（scripts/local_config.py；sbp_render_review.mjs 自行读取 playwright_core）。
+# 相对路径相对工程根目录。换机器时只改这个文件。
+
+[paths]
+book_inbox = "D:/text/BookInbox"     # EPUB 成品
+selfmade = "D:/text/Selfmade"        # 本地书库：EPUB 符号链接与 HTML 快捷方式
+
+[tools]
+epubcheck = "tools/epubcheck/epubcheck-5.4.0/epubcheck.jar"
+java = "tools/java/jdk-21.0.12.1+1-jre/bin/java.exe"          # 不存在时用 PATH 中的 java
+playwright_core = "C:/Users/Ubik/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"
