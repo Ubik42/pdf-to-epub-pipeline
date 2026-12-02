@@ -2,9 +2,9 @@
 
 ## 翻译者与适用边界
 
-英文书要求由当前对话中的Codex完整读原文、直接译写中文、回读英文校订；不把工作交给外部翻译API、本机Qwen或其他批量模型后再称为“我翻译”。这是当前模型在对话里直接处理内容，不是人工译者，也不能承诺天然无误。长书分章分批持久推进，不因页数多降低覆盖率或用摘要替代。用户明确授权改变翻译来源时单独记录例外。
+英文书要求由当前对话中的助手（Claude）或其同模型子代理完整读原文、直接译写中文、回读英文校订；不把工作交给外部翻译API、本机Qwen或其他批量模型后再称为“我翻译”。这是当前模型在对话里直接处理内容，不是人工译者，也不能承诺天然无误。长书分章分批持久推进，不因页数多降低覆盖率或用摘要替代。用户明确授权改变翻译来源时单独记录例外。
 
-隐私边界如实说明：直接译写会把所读取的原文放入当前Codex对话上下文，由当前服务处理；这不等于完全离线。不另外调用第三方机翻服务或上传到书库站点。旧Rig本地模型流程的 `remote_upload=false` 只描述历史流程，不能作为未来直接译写全程离线的保证。
+隐私边界如实说明：直接译写会把所读取的原文放入当前对话上下文，由当前服务处理；这不等于完全离线。不另外调用第三方机翻服务或上传到书库站点。旧Rig本地模型流程的 `remote_upload=false` 只描述历史流程，不能作为未来直接译写全程离线的保证。
 
 所有书先执行 `CONTENT_READING.md` 的全文阅读和全部原页视觉判断。中文书保留原译，助手只纠正有原页证据的识别错误。历史机译记录保留，直接译稿独立保存；Rig已于2026-09-30完成当前助手全文直接读译，覆盖2,977单元，不能把旧模型版本追溯性地标成直接翻译。
 
@@ -30,23 +30,26 @@
 5. 落盘独立直接译稿，记录ID、source原文、source哈希、译文、action、producer及 reviewed 状态。原文保留单元也要明确 action=preserve_original，禁止靠“漏翻”碰巧保留。
 6. 完成本章后更新批次覆盖，再开始下一章。上下文压缩从落盘状态和原文恢复，不凭记忆续写未完整读过的段落。读完、译完、校订完分别记录，不靠日志数量推断。
 
-## 当前实现
+## 当前实现：两种译写单元
 
-EPUB/XHTML 来源的书用 `scripts/unit_translation.py --job jobs/<id>.toml check|import|status`，批次由 `epub_extract.py` 生成在 `editing/agent_batches/`。PDF 原生文本的书可使用 `scripts/agent_translation.py prepare <work>` 输出完整、有来源指纹的分批原文包。助手直接读取批次、按本标准写 `agent_batches/translated-*.json`，然后 `import <work> <文件>` 导入并验证原文ID/哈希。`check <work>`报告覆盖；它只能检查来源和完整性，无法证明译者真的读过或中文真的自然。
+| 来源 | 译写单元 | 校验 | 来源记录 |
+| --- | --- | --- | --- |
+| 出版社 EPUB | `epub_extract.py` 抽出的文字单元；译文写 `editing/translated/<stem>.json` | `unit_translation.py --job ... check\|import\|status`：每个单元有译文、链接与上标不变、片段合法 | 导入的单元文件（原文、译文、producer） |
+| PDF（版面链） | 每页一个片段 `editing/pages/pNNN.xhtml`，块编号指回 MinerU 版面块 | `layout_assemble.py --check`：每个版面块都已使用或说明丢弃理由 | `layout_assemble.py` 写的 `editing/translation-records.jsonl`（见 LAYOUT_BOOKS 第 4 节） |
 
-直接译稿 `agent-translations.jsonl` 为最高优先级，旧Qwen输出和语义报警不得覆盖。版权等原文保留决定高于术语替换。构建时凡有直接译稿记录都要验证来源匹配；没有全文覆盖不能标记 `direct_translation_complete`。未来英文交付要求该检查全覆盖；已有历史书可以保持真实的机译校对稿身份供阅读。
+两种校验都只能证明来源与完整性，不能证明译者读过或中文自然；读、译、回读核对由助手实际完成并在制作记录中如实写明。`producer` 只用两个值：主会话 `claude_main_session`，同模型子代理 `claude_same_model_subagent`。版权等原文保留决定高于术语替换。
 
-新直接翻译的交付前执行 `agent_translation.py check <work> --require-complete`，未覆盖完会返回失败，不能仅改任务状态绕过。导入JSON结构为 `{"book_source_sha256":"源书指纹","records":[{"id":"源ID","source":"完整原文","source_sha256":"该原文指纹","translation":"完整中文或保留原文","action":"translate或preserve_original","producer":"codex_current_assistant","reviewed":true}]}`。由助手实际完成读译后填写，不能用脚本自动打勾。
+扫描书先建立可信逐页原文证据（版面块 + 原页图），再进入同样的直接译写流程，不能只读OCR文字而不核对原页；OCR 漏检或读错的原文按原页补写（`data-en`）。原书术语、引用和不确定内容不确定时留下明确校勘事项，不胡编补齐。
 
-扫描书先建立可信逐页/逐单元原文证据，再进入同样的直接译写流程，不能只读OCR文字而不核对异常页。原书术语、引用和不确定内容不确定时留下明确校勘事项，不胡编补齐。
+旧书的文字层 PDF 路线（`scripts/legacy/agent_translation.py`、`agent-translations.jsonl`，`producer` 曾写 `codex_current_assistant`）只用于复查历史记录，新书不用。
 
 ## 同模型子代理并行译写
 
 长书可以按章分给同一模型（Claude）的子代理并行直接译写，前提与主会话译写相同：逐段读原文、直接写中文、回读核对，不调用外部翻译服务、API 或本地小模型。2026-11-22《电影与游戏制作管线基础》经用户同意首次采用。
 
 1. 主会话先建 `editing/glossary.md`（术语与格式约定），并亲自译一章作样章。
-2. 主会话写 `editing/TRANSLATOR_BRIEF.md`：输入批次、输出分片格式、内联标签规则、特殊文档（术语表、索引）规则、校验命令、回报格式。每个子代理只读这份说明、术语表、样章和自己的批次。
-3. 子代理把分片写到 `editing/translated/parts/<stem>-NN.json`，自行运行 `unit_translation.py --job ... check <stem>` 直到通过；不运行 import，不改其他文件。
+2. 主会话写 `editing/TRANSLATOR_BRIEF.md`：输入批次、输出分片格式、内联标签规则、特殊文档（术语表、索引）规则、校验命令、回报格式。每个子代理只读这份说明、术语表、样章和自己的批次。PDF 书从模板 `templates/layout-translator-brief.md` 开始写。
+3. EPUB 书：子代理把分片写到 `editing/translated/parts/<stem>-NN.json`，自行运行 `unit_translation.py --job ... check <stem>` 直到通过；不运行 import，不改其他文件。PDF 书：子代理写自己负责的页片段，自行运行 `layout_assemble.py --check --pages A-B` 直到 0 problems；不运行拼装。
 4. 主会话逐个 import，检查子代理 notes 中的原书错误与存疑处，必要时改译或加“（译注：……）”；抽查各章随机段落英中对照；分配前核对每个文档都有人负责（漏分配会在构建报告的 `missing_units_by_file` 里出现）。
 5. 记录如实标注 `producer`：主会话为 `claude_main_session`，子代理为 `claude_same_model_subagent`。`review/reading-progress.jsonl` 逐文档记录。
 
@@ -54,6 +57,6 @@ EPUB/XHTML 来源的书用 `scripts/unit_translation.py --job jobs/<id>.toml che
 
 ## 旧路线追溯
 
-`translate_native.py` 使用Qwen3-4B生成Rig初稿；`refine_native.py edit` 使用Qwen3.5-9B做2,977单元全书模型对照校订。模型检查出现大量误报，Codex另核标题和确认疑点并修订了一部分。此过程不是当前助手完整重译；旧命令保留用于历史追溯，不是新书默认流程。不要重新运行它们覆盖直接译稿。
+`translate_native.py` 使用Qwen3-4B生成Rig初稿；`refine_native.py edit` 使用Qwen3.5-9B做2,977单元全书模型对照校订。模型检查出现大量误报，当时的助手另核标题和确认疑点并修订了一部分。此过程不是当前助手完整重译；旧命令保留用于历史追溯，不是新书默认流程。不要重新运行它们覆盖直接译稿。
 
 `translate_native.py`及`refine_native.py`的旧模型命令默认拒绝执行；用户明确授权例外时才能加 `--legacy-model-route`，不能为了速度自行加开关。提取/构建不受该旧模型开关影响。

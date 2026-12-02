@@ -5,11 +5,14 @@
 ## 流程
 
 ```
-原件（EPUB / 本工程译稿 / PDF 经现有提取器产出的 XHTML）
-  → 转换：sbp_from_epub.py 或 sbp_from_job.py      work/<id>/source/
-  → 检查：sbp_lint.py（error 必须为 0）              work/<id>/review/sbp/lint.json
-  → 构建：sbp_build.py --check                       work/<id>/exports/sbp-html/、<id>.epub
+原件（EPUB / EPUB 译稿 / 版面链与乐谱链的中间 XHTML）
+  → 转换：sbp_from_epub.py、sbp_from_job.py 或 sbp_from_xhtml.py   work/<id>/source/
+  → 检查：sbp_lint.py（error 必须为 0）                           work/<id>/review/sbp/lint.json
+  → 复核：sbp_render_review.mjs（交付的 HTML 逐屏截图）            work/<id>/review/render/
+  → 交付：sbp_deliver.py --apply（HTML + EPUB、epubcheck、书库链接）
 ```
+
+三个前端怎么选见 ARCHITECTURE 的总表；PDF 书的前段见 [LAYOUT_BOOKS](LAYOUT_BOOKS.md)，扫描乐谱书见 [SCORE_BOOKS](SCORE_BOOKS.md)。
 
 转换分两层，分工固定：
 
@@ -25,11 +28,17 @@
 | 任务 | 命令 |
 | --- | --- |
 | 任意 EPUB → SBP | `python scripts/sbp_from_epub.py <book.epub> --id <id>`（映射表默认 `jobs/<id>.sbp-map.toml`） |
-| 本工程译稿 → SBP | `python scripts/sbp_from_job.py --job jobs/<id>.toml` |
+| EPUB 译稿 → SBP | `python scripts/sbp_from_job.py --job jobs/<id>.toml` |
+| 中间 XHTML → SBP | `python scripts/sbp_from_xhtml.py --job jobs/<id>.toml [--dir work/<id>/extraction/xhtml]` |
 | 检查 | `python scripts/sbp_lint.py work/<id>/source [--json out.json]`；`--list-rules` 输出规则表 |
-| 构建 | `python scripts/sbp_build.py work/<id>/source --format html\|epub\|both [--front front.html] --check` |
+| 文字覆盖（EPUB 输入） | `python scripts/sbp_coverage.py <input.epub> work/<id>/source [--changes]` |
+| 单独构建 | `python scripts/sbp_build.py work/<id>/source --format html\|epub\|both [--front front.html] --check` |
+| 复核图 | `node scripts/sbp_render_review.mjs work/<id> [--width 1100]` |
+| 交付 | `python scripts/sbp_deliver.py --job jobs/<id>.toml --apply` |
 
-`sbp_from_epub.py` 先把原件复制到 `work/<id>/sources/` 并写 sha256；归档中已有同名而内容不同的文件时停止（SBP 9.5）。重新转换时从归档读取原件，不从成品目录读取。已有任务目录的书用新 id（例如 `sbp-<原 id>`），不覆盖原任务的 `sources/manifest.json`。`--check` 调用 `tools/` 中的 epubcheck 5.4；EPUB 必须 0 fatal、0 error、0 warning。
+`sbp_from_epub.py` 先把原件复制到 `work/<id>/sources/` 并写 sha256；归档中已有同名而内容不同的文件时停止（SBP 9.5）。重新转换时从归档读取原件，不从成品目录读取。已有任务目录的书用新 id（例如 `sbp-<原 id>`），不覆盖原任务的 `sources/manifest.json`。`--check` 调用 epubcheck 5.4（位置见 `config/local.toml`）；EPUB 必须 0 fatal、0 error、0 warning，`sbp_deliver.py` 按同一门槛决定是否替换成品。
+
+`sbp_deliver.py --apply` 依次：lint（0 error）→ 备份旧成品到 `work/<id>/archive/pre-sbp-<日期>/` → 构建 HTML 到 `[paths] html` 所在目录 → 构建 EPUB 并跑 epubcheck → 替换 `[paths] publish_epub` → 运行 `sync_selfmade.py` 建书库链接 → 写 `review/sbp/delivery.json`。复核图对着交付的 HTML（`exports/html-front/`）生成，不另建一份复核用 HTML。
 
 ## 映射表格式
 
@@ -46,6 +55,7 @@ split_br = true          # 含 br 的段落：≥3 个短行转列表，否则�
 bullets_to_list = true   # 以 · • - 开头的连续段落转 ul
 merge_split_paragraphs = true   # 默认开启：合并在原书换页处切断的段落
 code_pattern = '[A-Za-z_]\w*\([^()\s]*\)'   # 正文中以纯文字写出的代码：包成 code，标点保持半角
+page_refs = true         # 默认开启：正文“见第 N 页”“第 N、M 页”“第 N–M 页”链接到印刷页码锚点（书中有该锚点时）
 
 [review]                 # 复核清单：这些被删除的出版社 class 只控制外观（fnmatch 通配）
 drop_ok = ["p.paraindent1", "ul.disc", "h1.*"]
@@ -132,7 +142,7 @@ keep_empty = true
 - 删除：样式、脚本、`role`/`aria-*`、不在词表中的 class 与 `epub:type`、无语义包装、空段落、块级 `br`、段首全角空格缩进、只有图片的封面页与导航页。
 - 结构：补 `section` 层级；拆掉无标题的包装层；顶层有多个同级标题时拆成多个文档；文件中途断开的章节并回上一篇；标题级别按嵌套深度重编；标题开头的编号包成 `span.sbp-num`。
 - 注释：推断丢失的 `noteref`，删除注释里的回链，把注释 id 上移到注释容器；全书的 `aside[endnote]` 集中成一个 `endnotes` 文档（`ol > li`）。
-- 页码：`pagebreak` 统一为带 `title` 的空 `span`，`title` 取印刷页码（`aria-label` 中“原书 N”也算）；PDF 页序降为普通锚点，保留链接目标。
+- 页码：`pagebreak` 统一为带 `title` 的空 `span`，`title` 取印刷页码（`aria-label` 中“原书 N”也算）；PDF 页序降为普通锚点，保留链接目标。正文里指向原书页码的引用（“见第 72 页”）链接到对应锚点；书中没有该页锚点的引用保持纯文字。
 - 段落：合并在原书换页处切断的段落（句中结束 + 页码锚点 + 下一段）。
 - 图片与图注：删除 `alt` 中的制作信息（“PDF第32页”）；有图注的图，占位 `alt`（“原书插图”）改为空；图注、表题开头的标签（“例2—1”“图 1.1”）包成 `span.sbp-label`。
 - 记录：被删除的 class 种类、未复核的种类、原件文件名与 sha256 写入 `book.toml` 的 `[conversion]`；`[[replace]]` 与 `sub` 规则写为文字修正，`[[insert]]`、`split_at`、`set_alt` 写为结构修正，都在 `corrections.toml` 中随源分发。

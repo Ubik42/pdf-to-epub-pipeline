@@ -1,6 +1,6 @@
 # 全文阅读与原页理解标准
 
-本标准适用于中文书、英文书、扫描书和原生文本 PDF。当前对话中的 Codex 必须读完全部内容，并用自身的视觉能力检查全部原页。中文书同样执行全文阅读；英文书另执行 `TRANSLATION_WORKFLOW.md` 的完整译写与校订。
+本标准适用于中文书、英文书、扫描书和原生文本 PDF。当前对话中的助手（Claude）及其同模型子代理必须读完全部内容，并用自身的视觉能力检查全部原页。中文书同样执行全文阅读；英文书另执行 `TRANSLATION_WORKFLOW.md` 的完整译写与校订。
 
 ## 阅读范围与方法
 
@@ -37,7 +37,7 @@
 | `source_images_viewed` | 助手实际查看的原页图像路径和范围 |
 | `structure_findings` | 该范围的内容角色、关系及跨页边界 |
 | `corrections` / `unresolved` | 已修正问题及剩余问题 |
-| `producer` | 实际处理者；当前助手填写 `codex_current_assistant` |
+| `producer` | 实际处理者；主会话填写 `claude_main_session`，同模型子代理填写 `claude_same_model_subagent`；旧记录中的 `codex_current_assistant` 保持原样 |
 
 助手只为已经执行的工作填写完成状态。脚本可以汇总范围、查找遗漏；脚本不能替助手填写“已读”或“已看”。上下文压缩后，助手从记录中的下一范围继续。助手对失去上下文的内容重新读取原文和原页。
 

@@ -19,6 +19,9 @@ Fragments: work/<id>/editing/pages/pNNN.xhtml, written by the assistant after re
 - img src: a block id (its crop) or crop:x0,y0,x1,y1 (0-1 page coordinates; same white balance).
 - data-en="English as printed": source text read from the page by eye, when OCR missed or garbled
   the block; it replaces the block text in the translation record.
+- data-cont on the first block of a page joins it to the last element of the same kind on the previous
+  page (a paragraph, list or table broken by the page turn); the page anchor then sits inside the joined
+  element. With this the chain serves any PDF book, not only magazine-style ones.
 - A new document starts at every h1. data-* attributes, page attributes and the page element are removed.
 - printed="N" inserts the invisible page anchor span[epub:type=pagebreak] (printed page numbers only).
 
@@ -158,6 +161,21 @@ def main():
             # a page with no text element (only uncaptioned figures) gets no anchor: an empty p is not allowed
         for c in children:
             if not isinstance(c.tag, str):
+                continue
+            cont = c.attrib.pop("data-cont", None)
+            if cont is not None and docs and docs[-1] and docs[-1][-1].tag == c.tag:
+                # the block goes on from the previous page: join it to the last element of the same kind
+                prev = docs[-1][-1]
+                if c.tag in ("ul", "ol", "dl", "table", "tbody"):
+                    for k in list(c):
+                        prev.append(k)
+                else:
+                    if len(prev):
+                        prev[-1].tail = (prev[-1].tail or "") + (c.text or "")
+                    else:
+                        prev.text = (prev.text or "") + (c.text or "")
+                    for k in list(c):
+                        prev.append(k)
                 continue
             if c.tag == "h1" or (c.tag == "header" and c.find("h1") is not None) or not docs:
                 docs.append([])
