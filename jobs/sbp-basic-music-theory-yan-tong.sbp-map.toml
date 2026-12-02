@@ -13,6 +13,7 @@ description = "晏成佺、童忠良编著的基本乐理教材，讲解乐音�
 cover = "cover.jpg"
 
 [options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol
 split_br = true
 
 # ---- 篇目 ----

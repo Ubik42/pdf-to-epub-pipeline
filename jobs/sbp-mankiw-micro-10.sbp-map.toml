@@ -10,6 +10,7 @@ description = "曼昆《经济学原理》第 10 版的微观经济学分册中�
 cover = "cover.png"
 
 [options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol
 split_br = true
 bullets_to_list = true
 

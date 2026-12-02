@@ -24,3 +24,16 @@
 - EPUB：`D:\text\BookInbox\基本乐理教程 -- 赵小平 -- 2011.epub`
 - Selfmade：unchanged、unchanged
 - 旧成品备份：`work/basic-music-theory-zhao/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（options.numbered_to_list）；分页锚点放入条目内。
+
+- SBP 源：`work/sbp-basic-music-theory-zhao/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/basic-music-theory-zhao/exports/html-front`
+- EPUB：`D:\text\BookInbox\基本乐理教程 -- 赵小平 -- 2011.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1791928583126 已修订为本次 EPUB
+- 旧成品备份：`work/basic-music-theory-zhao/archive/pre-sbp-2026-12-02`

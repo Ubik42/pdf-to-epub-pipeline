@@ -78,3 +78,16 @@ require_epubcheck = true
 require_manual_sample_pages = true
 require_reader_smoke_test = true
 ```
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（映射表 options.numbered_to_list）。
+
+- SBP 源：`work/sbp-rig-it-right-3-zh/source`
+- lint：合计：0 error，4 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/rig-it-right-3-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1790706774649 已修订为本次 EPUB
+- 旧成品备份：`work/rig-it-right-3-zh/archive/pre-sbp-2026-12-02`

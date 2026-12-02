@@ -14,6 +14,7 @@ cover = "cover.jpg"
 [options]
 split_br = true          # 题目与列举中的 br：≥3 短行转列表，否则每行一段
 bullets_to_list = true
+numbered_to_list = true   # 2026-12-02：要点与习题的“1. 2. 3.”段落转为 ol（lint SBP-LIST-002 21 处）
 
 [[rule]]
 tag = "p"
@@ -138,3 +139,4 @@ note = """figure-scroll、table-scroll、cover 是滚动与居中容器；short-
 role（“1. 理论结构：”左边线，标签已有 strong）对照 PDF 第 14、91 页均为原书普通段落，只是自制版外观；span.music 只指定 Bravura 字体，
 升降号等字符本身保留；imprint 是版权页小字号；“人民音乐出版社”一行 byline 只控制居中；table.glossary 只设两列宽度；
 其余几类已由映射规则转成 SBP 语义，原 class 只剩外观作用"""
+

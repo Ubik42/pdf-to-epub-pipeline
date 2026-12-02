@@ -957,6 +957,57 @@ def bullets_to_list(body):
             run = []
 
 
+NUMBERED = re.compile(r'^\s*(?:[（(]\s*([0-9]{1,2}|[a-z])\s*[）)]|([0-9]{1,2})\s*[.．](?![0-9])\s*(?=\S))')
+
+
+def numbered_value(m):
+    tok = m.group(1) or m.group(2)
+    return (('d', int(tok)) if tok.isdigit() else ('a', ord(tok) - 96)), bool(m.group(1))
+
+
+def numbered_to_list(body):
+    """Runs of ≥2 sibling paragraphs numbered 1. 2. 3. … (each one more than the last) become ol/li;
+    number_list() turns the literal numbers into list numbering. Page markers inside a run stay in it."""
+    made = 0
+    for parent in list(body.iter()):
+        if not isinstance(parent.tag, str) or local(parent) in ('ol', 'ul', 'li'):
+            continue
+        run, last = [], None
+        for c in list(parent) + [None]:
+            m = NUMBERED.match(c.text or '') if c is not None and isinstance(c.tag, str) and local(c) == 'p'                 and not c.get('data-sbp-list') else None
+            v = numbered_value(m) if m else None   # ((kind, number), parenthesised)
+            if v and (last is None and v[0][1] == 1 or last is not None and v[1] == last[1]
+                      and v[0][0] == last[0][0] and v[0][1] == last[0][1] + 1):
+                run.append(c)
+                last = v
+                continue
+            if c is not None and isinstance(c.tag, str) and 'pagebreak' in L.types(c) and run:
+                run.append(c)
+                continue
+            items = [r for r in run if local(r) == 'p']
+            if len(items) >= 2:
+                while local(run[-1]) != 'p':
+                    run.pop()
+                ol = etree.Element(q('ol'))
+                run[0].addprevious(ol)
+                ol.tail = run[-1].tail
+                for r in run:
+                    r.tail = None
+                    if local(r) != 'p':  # a page marker between items goes to the end of the previous item
+                        ol[-1].append(r)
+                        continue
+                    r.tag = q('li')
+                    if not r.get('class', '').startswith('x-'):
+                        r.attrib.pop('class', None)  # the paragraph's publisher class described the p, not the item
+                    ol.append(r)
+                number_list(ol, LIST_MARK)
+                made += 1
+            run, last = [], None
+            if v and v[0][1] == 1:  # a "1." that broke the sequence starts the next run
+                run, last = [c], v
+    STATS['br_split']['编号列表'] += made
+
+
 HEADING_NUM = re.compile(r'^\s*(第[0-9一二三四五六七八九十百零〇]+(?:部分|[章篇节部回卷编])|[0-9]+(?:\.[0-9]+)+|[0-9]+(?=\s)|'
                          r'[一二三四五六七八九十]+、|Chapter\s+[0-9IVXLC]+[.:]?|CHAPTER\s+[0-9IVXLC]+[.:]?)\s*')
 
@@ -1506,6 +1557,8 @@ def prepare(orig, tree, rules, lang, pre_hook=None, conf=None):
         split_br_blocks(body)
     if opts.get('bullets_to_list'):
         bullets_to_list(body)
+    if opts.get('numbered_to_list'):
+        numbered_to_list(body)
     kids = [c for c in body if isinstance(c.tag, str)]
     if len(kids) != 1 or local(kids[0]) != 'section':
         wrapper = etree.Element(q('section'))

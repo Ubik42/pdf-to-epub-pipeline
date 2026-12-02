@@ -19,3 +19,16 @@ status = "validated_proofreading_edition"
 full_source_proofread = false
 reader_verified = true
 ```
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（映射表 options.numbered_to_list）。
+
+- SBP 源：`work/sbp-mankiw-macro-10-zh/source`
+- lint：合计：0 error，135 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/mankiw-macro-10-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\经济学原理（第10版）宏观经济学分册（自制EPUB·校对稿）.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1791135292087 已修订为本次 EPUB
+- 旧成品备份：`work/mankiw-macro-10-zh/archive/pre-sbp-2026-12-02`

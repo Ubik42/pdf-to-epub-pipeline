@@ -21,3 +21,16 @@ full_extracted_text_read = true
 source_visual_checks = true
 reader_verified = true
 ```
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（options.numbered_to_list）；分页锚点放入条目内。
+
+- SBP 源：`work/sbp-start-writing/source`
+- lint：合计：0 error，1 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/start-writing-1779896513492/exports/html-front`
+- EPUB：`D:\text\BookInbox\开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：未登记 koodo_key（确认原书书号后写入 [paths] koodo_key）
+- 旧成品备份：`work/start-writing-1779896513492/archive/pre-sbp-2026-12-02`

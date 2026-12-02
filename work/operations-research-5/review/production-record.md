@@ -29,3 +29,29 @@
 1. 在 Koodo 或另一阅读器实测章节、图片、字号和搜索；打开延迟可能还受到大量 MathML 排版影响，不能仅凭入库成功判定显示性能。
 2. 对公式、表格和图注做更多源页抽样；自动结构校验不能替代逐项内容校对。
 3. 区分 Koodo 中同名旧版与新版的书目记录；阅读器检查通过后再更新书库笔记中的状态。
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（映射表 options.numbered_to_list）。
+
+- SBP 源：`work/sbp-operations-research-5/source`
+- lint：合计：0 error，35 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/operations-research-5/exports/html-front`
+- EPUB：`D:\text\BookInbox\运筹学（第5版） -- 《运筹学》教材编写组 -- 2021 -- 清华大学出版社 -- 9787302590811.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1790456734071 已修订为本次 EPUB
+- 旧成品备份：`work/operations-research-5/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（options.numbered_to_list）；分页锚点放入条目内。
+
+- SBP 源：`work/sbp-operations-research-5/source`
+- lint：合计：0 error，35 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/operations-research-5/exports/html-front`
+- EPUB：`D:\text\BookInbox\运筹学（第5版） -- 《运筹学》教材编写组 -- 2021 -- 清华大学出版社 -- 9787302590811.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1790456734071 已修订为本次 EPUB
+- 旧成品备份：`work/operations-research-5/archive/pre-sbp-2026-12-02`

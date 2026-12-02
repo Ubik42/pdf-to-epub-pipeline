@@ -61,3 +61,6 @@ note = "这三类已由映射规则转成 figcaption、practices 小节和 footn
 rule = "SBP-SRC-004"
 file = "014-chapter.xhtml"
 reason = "已对照原书 PDF 第 486–488 页（印刷页 481–483）：印刷页 482 的页下注“① 本小节内容可以选讲……”在原书中没有对应注号，属原书排版缺陷；注号保留在该页正文末段，标为推断"
+
+[options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol

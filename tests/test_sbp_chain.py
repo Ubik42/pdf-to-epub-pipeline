@@ -115,6 +115,27 @@ class ConvertAndLintTests(unittest.TestCase):
         errors = [f for f in sbp_lint.Linter(out, None).run() if f['severity'] == 'error']
         self.assertEqual(errors, [])
 
+    def test_numbered_paragraphs_to_list(self):
+        out = self.build([('001.xhtml', '<h1>练习</h1><p>1.什么是曲式？</p>'
+                                        '<p>2.什么是乐段？<span id="page-7" epub:type="pagebreak" title="7"/></p>'
+                                        '<span id="page-8" epub:type="pagebreak" title="8"/><p>3.什么是乐句？</p>'
+                                        '<p>（1）甲</p><p>（2）乙</p><p>5.不连续的编号不并入</p>')],
+                         conf={'options': {'numbered_to_list': True}})
+        tree = etree.parse(str(next(out.glob('*.xhtml'))))
+        ns = {'x': XH}
+        ols = tree.findall('.//x:ol', ns)
+        self.assertEqual([len(o.findall('x:li', ns)) for o in ols], [3, 2])
+        self.assertEqual(ols[0].find('x:li', ns).text, '什么是曲式？')          # marker became list numbering
+        self.assertTrue(all(etree.QName(c).localname == 'li' for o in ols for c in o))   # page marker inside an item
+        self.assertEqual([f for f in sbp_lint.Linter(out, None).run() if f['severity'] == 'error'], [])
+
+    def test_lint_rejects_non_li_in_list(self):
+        out = self.build([('001.xhtml', '<h1>章</h1><p>正文。</p>')])
+        doc = next(out.glob('*.xhtml'))
+        doc.write_text(doc.read_text(encoding='utf-8').replace('<p>正文。</p>', '<ol><li>甲</li><p>乙</p></ol>'),
+                       encoding='utf-8')
+        self.assertIn('SBP-LIST-003', [f['rule'] for f in sbp_lint.Linter(out, None).run()])
+
     def test_page_refs_off(self):
         out = self.build([('001.xhtml', '<h1>章</h1><p><span id="page-5" epub:type="pagebreak" title="5"/>见第5页。</p>')],
                          conf={'options': {'page_refs': False}})

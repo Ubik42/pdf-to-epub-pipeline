@@ -275,3 +275,6 @@ drop_ok = ["a.noteref", "blockquote.epigraph", "h1.part", "header.title-page", "
            "header.part", "span.part-title", "div.epigraph", "p.attribution", "p.bio", "section.exercise",
            "span.part-number"]
 note = "a.noteref 已有 epub:type=noteref；section.footnotes 只是页下注外层；div.table-scroll 是滚动外观；section.copyright 由文档类型表达；其余 class 已由映射规则转成 SBP 语义"
+
+[options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol

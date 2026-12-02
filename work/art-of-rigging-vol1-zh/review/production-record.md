@@ -87,3 +87,16 @@ require_epubcheck = true
 require_reader_smoke_test = true
 publication_grade_human_review = false
 ```
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（映射表 options.numbered_to_list）。
+
+- SBP 源：`work/sbp-art-of-rigging-vol1-zh/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/art-of-rigging-vol1-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\绑定的艺术：第一卷--Kiaran Ritchie 等--中译校对稿.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1790994661362 已修订为本次 EPUB
+- 旧成品备份：`work/art-of-rigging-vol1-zh/archive/pre-sbp-2026-12-02`

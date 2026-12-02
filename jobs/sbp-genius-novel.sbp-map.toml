@@ -50,3 +50,6 @@ type = "epilogue"
 
 [review]
 drop_ok = []
+
+[options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol

@@ -32,3 +32,16 @@
 成品已发布至任务 TOML 指定的 BookInbox 路径；Selfmade 为真实文件软链接。已通过正常流程导入 Koodo，保留书号 1791134949804，实际导入文件与交付文件 SHA256 一致；Obsidian 书目类型已登记为自制，封面有效。无云同步。
 
 完整证据：work/mankiw-micro-10-zh/delivery-report.json。后续修订沿用此书号，先备份旧稿与阅读数据，不再次新建版本记录。
+
+## 2026-12-02 交付（sbp_deliver.py）
+
+连续编号段落转为有序列表（映射表 options.numbered_to_list）。
+
+- SBP 源：`work/sbp-mankiw-micro-10/source`
+- lint：合计：0 error，254 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/mankiw-micro-10-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\经济学原理（第10版）微观经济学分册（校对稿） -- 曼昆 -- 2025 -- 9787301361238.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：书号 1791134949804 已修订为本次 EPUB
+- 旧成品备份：`work/mankiw-micro-10-zh/archive/pre-sbp-2026-12-02`

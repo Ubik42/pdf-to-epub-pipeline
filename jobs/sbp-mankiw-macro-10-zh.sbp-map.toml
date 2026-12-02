@@ -37,6 +37,7 @@ with = "……"
 note = "第28章计算示例中单独一行的省略号，OCR 写成 6 个句点"
 
 [options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol
 split_br = true
 bullets_to_list = true
 

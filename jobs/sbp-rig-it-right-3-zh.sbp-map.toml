@@ -169,3 +169,6 @@ drop_ok = ["p.text", "figcaption.caption-short", "figcaption.caption-long", "p.t
            "p.metadata", "p.step", "p.step-continuation", "p.callout", "p.part-banner", "span.chapter-number",
            "p.editor-note", "p.substep", "p.index", "p.index index-child", "p.caption", "aside.callout", "h1.part-banner"]
 note = "p.text 是正文；caption-short/long 只控制对齐；page-anchor 由 epub:type=pagebreak 保留（PDF 页序降为普通锚点）；注释已有 epub:type；列表类名只控制间距；p.metadata 是版权页 DOI 行的字号；p.step 是被换页切出 ol 的第 4 步（编号为正文文字），step-continuation 是 li 内的续段；其余已由映射规则转换（aside.callout、h1.part-banner 是改名后的同一批元素）"
+
+[options]
+numbered_to_list = true   # 2026-12-02：连续编号段落（1. 2. 3. 或（1）（2））转为 ol

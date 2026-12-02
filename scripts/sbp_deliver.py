@@ -6,8 +6,9 @@ Job keys:
   [sbp]   source = 'work/<sbp id>/source'   (required)   front = 'work/<id>/editing/front.html' (optional)
   [paths] html = '.../exports/html-front/index.html'      (default work/<id>/exports/html-front/index.html)
           publish_epub = '<BookInbox>/<name>.epub'        (default <book_inbox in config/local.toml>/<short_title or title>.epub)
-Steps with --apply: lint (0 error required) → back up the current outputs to work/<id>/archive/pre-sbp-<date>/
-→ build HTML into the html folder → build the EPUB to publish_epub and run epubcheck → write
+Steps with --apply: lint (0 error required) → build the EPUB into exports/ and run epubcheck (stop on any finding)
+→ back up the current outputs to work/<id>/archive/pre-sbp-<date>/ → build HTML into the html folder → copy
+the EPUB to publish_epub → write
 Selfmade links (sync_selfmade.py) → work/<id>/review/sbp/delivery.json → revise the Koodo book
 ([paths] koodo_key, koodo_revise_book.mjs). Without --apply, print the plan only.
 The EPUB is replaced only with 0 fatal, 0 error and 0 warning from epubcheck. Jobs with deliver = false stop.
@@ -110,6 +111,15 @@ def main():
     if code:
         print(out[-2000:])
         sys.exit(f'{job["id"]}: lint has errors, not delivered')
+    # EPUB first, into the task folder: a failed epubcheck stops before either delivered output changes
+    tmp = work / 'exports' / f'{job["id"]}.sbp.epub'
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    code, out = run(['scripts/sbp_build.py', str(source), '--format', 'epub', '--epub', str(tmp), '--check'])
+    if code:
+        sys.exit(out[-2000:])
+    check = json.loads(out[out.find('epubcheck:') + 10:]) if 'epubcheck:' in out else {}
+    if not check or check.get('fatal') or check.get('error') or check.get('warning'):
+        sys.exit(f'{job["id"]}: epubcheck failed, nothing delivered: {check}')
     backup.mkdir(parents=True, exist_ok=True)
     if html_dir.exists() and not (backup / html_dir.name).exists():
         shutil.move(str(html_dir), str(backup / html_dir.name))
@@ -124,13 +134,6 @@ def main():
     if code:
         sys.exit(out[-2000:])
     epub.parent.mkdir(parents=True, exist_ok=True)
-    tmp = work / 'exports' / f'{job["id"]}.sbp.epub'
-    code, out = run(['scripts/sbp_build.py', str(source), '--format', 'epub', '--epub', str(tmp), '--check'])
-    if code:
-        sys.exit(out[-2000:])
-    check = json.loads(out[out.find('epubcheck:') + 10:]) if 'epubcheck:' in out else {}
-    if check.get('fatal') or check.get('error') or check.get('warning'):
-        sys.exit(f'{job["id"]}: epubcheck failed, EPUB not replaced: {check}')
     shutil.copy2(tmp, epub)
     code, out = run(['scripts/sync_selfmade.py', '--job', str(job_path), '--apply'])
     if code:
