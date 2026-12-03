@@ -63,6 +63,90 @@ class = "SCAP"
 unwrap = true
 note = "咖啡机按钮名的小型大写"
 
+[[rule]]
+tag = "p"
+class = "x06-Text-Message"
+set_class = "x-gbbl-msg"
+note = "整段短信（收到的，原书无衬线、靠左）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-1P"
+set_class = "x-gbbl-msg"
+note = "整段短信（收到的，原书无衬线、靠左）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-First"
+set_class = "x-gbbl-msg"
+note = "整段短信（收到的，原书无衬线、靠左）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-Last"
+set_class = "x-gbbl-msg"
+note = "整段短信（收到的，原书无衬线、靠左）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-Alt-1P"
+set_class = "x-gbbl-msg"
+note = "整段短信（收到的，原书无衬线、靠左）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-Alt-1P_1"
+set_class = "x-gbbl-msg"
+note = "整段短信（收到的，原书无衬线、靠左）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-Alt-1P_right"
+set_class = "x-gbbl-msgout"
+note = "整段短信（叙述者发出的，原书靠右）"
+
+[[rule]]
+tag = "p"
+class = "x06-Text-Message-Alt-1P_right-no-space-below"
+set_class = "x-gbbl-msgout"
+note = "整段短信（叙述者发出的，原书靠右）"
+
+[[rule]]
+tag = "p"
+class = "x06-Letter-Closing"
+set_class = "sbp-signature"
+note = "便条落款"
+
+[[rule]]
+tag = "p"
+class = "x06-Letter-Closing-2"
+set_class = "sbp-signature"
+note = "便条落款"
+
+[[rule]]
+tag = "p"
+class = "x06-Newspaper-Head"
+set_class = "x-gbbl-headline"
+note = "报纸标题"
+
+[[rule]]
+tag = "p"
+class = "x06-Newspaper-Head_first"
+set_class = "x-gbbl-headline"
+note = "报纸标题"
+
+[[rule]]
+tag = "p"
+class = "x06-Newspaper-Head_last"
+set_class = "x-gbbl-headline"
+note = "报纸标题"
+
+[[rule]]
+tag = "div"
+class = "x04-Space-Break-Orn-2"
+drop = true
+note = "分隔符文字（另一版式）"
+
 [[doc]]
 file = "xhtml/04_Copyright.xhtml"
 type = "copyright-page"
@@ -123,8 +207,8 @@ file = "xhtml/52_The_Story.xhtml"
 title = "故事（十一）"
 
 [review]
-drop_ok = []
-note = ""
+drop_ok = ["h1.x03-Chapter-Number", "h1.x03-Chapter-Title", "hr.transition", "p.x01-FM-Copyright-CIP-Text-First", "p.x01-FM-Copyright-Text", "p.x01-FM-Copyright-Text-Space", "p.x01-FM-Dedi-Body", "p.x01-FM-Dedi-Body-First", "p.x03-CO-Body-Text", "p.x04-Body-Text", "p.x04-Body-Text-FL", "p.x04-Space-Break-FL", "p.x06-Letter-Text-1P", "p.x06-Letter-Text-First", "p.x06-Letter-Text-Last", "p.x06-Letter-Salutation", "p.x06-Sign", "p.x06-Sign_First", "p.x06-Sign_Last", "p.x06-Song-Lyric", "p.x06-Song-Lyric-First", "p.x06-Song-Lyric-Last", "strong.Caps", "p.x13-BM-Ack", "p.x13-BM-Ack-First", "h1.x13-BM-Ack-Head", "h1.x13-BM-About-Au-Head", "p.x13-BM-About-Au", "p.x01-FM-Ad-Card-List", "p.x01-FM-Ad-Card-Head", "p.x01-FM-Head"]
+note = "InDesign 段落样式名只控制外观：正文、首段、场景后首段、版权与献词段、信件正文、招牌与歌词行（已在 blockquote 内）、致谢与作者简介段"
 
 [book]
 theme_ext = ["novel"]

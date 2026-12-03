@@ -6,3 +6,8 @@ table[class^="x-"][class$="-transcript"] td{border:0;padding:.15em .6em .15em 0;
 table[class^="x-"][class$="-transcript"] td:first-child{white-space:nowrap;font-family:var(--sans);font-size:.92em;font-weight:600;color:var(--muted)}
 /* 小说：问卷、评价表里的题目（p.x-<书>-formq） */
 p[class^="x-"][class$="-formq"]{font-family:var(--sans);font-weight:600;font-size:.95em;margin:1em 0 .3em;text-indent:0}
+/* 小说：整段短信（p.x-<书>-msg 收到的，靠左；p.x-<书>-msgout 叙述者发出的，靠右） */
+p[class^="x-"][class$="-msg"],p[class^="x-"][class$="-msgout"]{font-family:var(--sans);font-size:.94em;text-indent:0;margin:.5em 25% .5em 0}
+p[class^="x-"][class$="-msgout"]{text-align:right;margin:.5em 0 .5em 25%}
+/* 小说：报纸、杂志标题（p.x-<书>-headline） */
+p[class^="x-"][class$="-headline"]{font-family:var(--sans);font-weight:700;text-indent:0;margin:.2em 0}
