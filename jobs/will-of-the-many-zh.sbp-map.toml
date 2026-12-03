@@ -1,0 +1,192 @@
+# 《万众之志》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Saga Press / Simon & Schuster EPUB，e9781982141196/xhtml/）：
+# 章号 h2.h2chap 是罗马数字（译稿写中文数字，文字在页码锚点 span 的 tail 里）；章首 span.stickup 首字下沉、span.c1 首句小型大写；
+# 场景分隔 hr.secbreak；四个部名页（part01–04）只有一张罗马石门整页图（门楣刻拉丁格言，门内写 PART I 等），没有文字；
+# part04_sub01/02 是“同步”部分的两段平行正文，开头相同，各以一枚三曲枝图案（p.imagech）起头，原书没有标题；
+# 卷首等级表 fm01 是 table；书末人物、术语、地名三表是 dl（dt.gterm / dd.gdata）；
+# 维图斯古文铭刻在 blockquote（ch40 居中 p.center5，part04_sub01 p.blockno）；刻在皮肤上的字母是 p.center1。
+
+# ---- 章号与章首 ----
+[[rule]]
+tag = "h2"
+class = "h2chap"
+sub = ['^([〇一二三四五六七八九十百]+)$', '第\g<1>章']
+note = "章号“一”写作“第一章”（文字在页码锚点之后）"
+
+[[rule]]
+tag = "span"
+class = "stickup"
+unwrap = true
+note = "首字下沉"
+
+[[rule]]
+tag = "span"
+class = "c1"
+unwrap = true
+note = "首句小型大写"
+
+[[rule]]
+tag = "span"
+class = "smallcaps"
+unwrap = true
+
+[[rule]]
+tag = "span"
+class = "f1"
+unwrap = true
+
+[[rule]]
+tag = "span"
+class = "f3"
+unwrap = true
+
+# ---- 部名页 ----
+[[rule]]
+tag = "div"
+class = "ipadfp"
+file = "*/part01.xhtml"
+rename = "figure"
+set_alt = "罗马式石门：门楣刻着拉丁文 IMPERIUM SINE FINE（无尽的帝国），两根科林斯柱之间写着 PART I（第一部）。"
+note = "部名页石门图"
+
+[[rule]]
+tag = "div"
+class = "ipadfp"
+file = "*/part02.xhtml"
+rename = "figure"
+set_alt = "罗马式石门：门楣刻着拉丁文 DEUS NOLENS EXITUUS，两根科林斯柱之间写着 PART II（第二部）。"
+
+[[rule]]
+tag = "div"
+class = "ipadfp"
+file = "*/part03.xhtml"
+rename = "figure"
+set_alt = "罗马式石门：门楣刻着拉丁文 IN CAUDA VENENUM（毒在尾中），两根科林斯柱之间写着 PART III（第三部）。"
+
+[[rule]]
+tag = "div"
+class = "ipadfp"
+file = "*/part04.xhtml"
+rename = "figure"
+set_alt = "罗马式石门：门楣刻着拉丁文 EX UNO PLURES（由一而多），两根科林斯柱之间写着 SYNCHRONISM（同步）。"
+
+[[insert]]
+file = "*/part01.xhtml"
+into = ":body"
+basis = "原书部名页石门图上的文字 PART I / IMPERIUM SINE FINE（主会话看图核对）；拉丁格言保留原文并附中文"
+html = '''<h1>第一部</h1>
+<p epub:type="subtitle">Imperium Sine Fine（无尽的帝国）</p>'''
+
+[[insert]]
+file = "*/part02.xhtml"
+into = ":body"
+basis = "原书部名页石门图上的文字 PART II / DEUS NOLENS EXITUUS（主会话看图核对）"
+html = '''<h1>第二部</h1>
+<p epub:type="subtitle">Deus Nolens Exituus（不愿离去的神）</p>'''
+
+[[insert]]
+file = "*/part03.xhtml"
+into = ":body"
+basis = "原书部名页石门图上的文字 PART III / IN CAUDA VENENUM（主会话看图核对）"
+html = '''<h1>第三部</h1>
+<p epub:type="subtitle">In Cauda Venenum（毒在尾中）</p>'''
+
+[[insert]]
+file = "*/part04.xhtml"
+into = ":body"
+basis = "原书部名页石门图上的文字 SYNCHRONISM / EX UNO PLURES（主会话看图核对）"
+html = '''<h1>同步</h1>
+<p epub:type="subtitle">Ex Uno Plures（由一而多）</p>'''
+
+# ---- “同步”的两段平行正文 ----
+[[insert]]
+file = "*/part04_sub01.xhtml"
+into = ":body"
+basis = "原书这两段平行正文没有标题，只以三曲枝图案起头；为目录导航补“其一”“其二”（主会话所加）"
+html = '''<h2>其一</h2>'''
+
+[[insert]]
+file = "*/part04_sub02.xhtml"
+into = ":body"
+basis = "同上"
+html = '''<h2>其二</h2>'''
+
+[[rule]]
+tag = "p"
+class = "imagech"
+rename = "figure"
+set_alt = "三曲枝图案（三条旋臂的螺旋纹）"
+note = "“同步”两段正文开头的三曲枝图案"
+
+# ---- 铭刻与刻在皮肤上的字母 ----
+[[rule]]
+tag = "blockquote"
+class = "blockquotec"
+set_class = "x-wotm-inscription"
+note = "维图斯古文铭刻（居中）"
+
+[[rule]]
+tag = "blockquote"
+class = "blockquote"
+set_class = "x-wotm-inscription"
+note = "维图斯古文铭刻"
+
+[[rule]]
+tag = "p"
+class = "center1"
+set_class = "x-wotm-carved"
+note = "刻在维斯手臂上的字"
+
+# ---- 作者简介页尾的出版社链接 ----
+[[rule]]
+tag = "p"
+class = "authorm1"
+drop = true
+note = "出版社网站与社交账号链接（图标图片），不属正文"
+
+# ---- 文档 ----
+[[doc]]
+file = "*/copyright.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+
+[[doc]]
+file = "*/dedication.xhtml"
+type = "dedication"
+title = "献词"
+
+[[doc]]
+file = "*/fm01.xhtml"
+type = "preface"
+
+[[doc]]
+file = "*/part0[1-4].xhtml"
+type = "part"
+keep_empty = true
+
+[[doc]]
+file = "*/part04_sub0*.xhtml"
+type = "chapter"
+
+[[doc]]
+file = "*/ack.xhtml"
+type = "acknowledgments"
+
+[[doc]]
+file = "*/bm0*.xhtml"
+type = "appendix"
+
+[[doc]]
+file = "*/glossary.xhtml"
+type = "glossary"
+
+[review]
+drop_ok = ["dd.gdata", "dt.gterm", "figure.ipadfp", "h1.h1bm", "h1.h1bmx", "h1.h1fm", "img.imagefp", "p.copy", "p.copy2", "p.copyb", "p.thead", "p.thead1", "p.tpara", "p.tparac", "table.table", "td.line_30", "td.line_60", "th.line_30bg", "th.line_60bg", "p.indent", "p.noindent", "h2.h2chap", "hr.secbreak", "p.ded", "p.center5", "p.blockno", "figure.imagech", "img.midd"]
+note = "出版社排版 class 只控制外观：正文段与首段、章号与各标题字号、场景分隔线样式、献词与版权段、铭刻段居中、等级表单元格与表头、书末三表词条与释义、整页图与图案尺寸；语义已由元素与映射规则表达"
+
+[book]
+theme_ext = ["novel"]
+category = "Fantasy / High Fantasy"
+subjects = ["长篇小说", "奇幻小说"]
+description = "詹姆斯·伊斯林顿的奇幻长篇，“等级体系”三部曲第一部。在罗马风格的卡滕共和国，每个人把一半意志让渡给上一等的人。亡国王子维斯化名孤儿，被元老乌尔西斯科收养，送进卡滕学院，表面求学，实为调查。个人学习中译稿。"
+cover = "9781982141196.jpg"
