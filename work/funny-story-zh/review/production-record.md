@@ -52,3 +52,16 @@
   - 主会话看过以下几页：第1章首页（章号、副标题、正文）、第3章请柬前后、第30章（场景分隔、短信）；
   - 抽查第4、5、10、21、26章各两段英中对照，语义和语气都对，标签也保留。
 - 未做：主会话没有逐句读完子代理译出的全部章节，以上是抽查。
+
+## 2026-12-03 交付（sbp_deliver.py）
+
+献词页标题改为“献词”；sbp_from_job 现在会套用映射表的 insert/replace（本书没有）
+
+- SBP 源：`work/funny-story-zh/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/funny-story-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\说来好笑（个人学习中译稿）--Emily Henry.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
+- 旧成品备份：`work/funny-story-zh/archive/pre-sbp-2026-12-03`
