@@ -4,3 +4,5 @@ span[class^="x-"][class$="-sms"]{font-family:var(--sans);font-size:.94em;backgro
 table[class^="x-"][class$="-transcript"]{border:0;margin:.8em 0;width:auto}
 table[class^="x-"][class$="-transcript"] td{border:0;padding:.15em .6em .15em 0;vertical-align:top}
 table[class^="x-"][class$="-transcript"] td:first-child{white-space:nowrap;font-family:var(--sans);font-size:.92em;font-weight:600;color:var(--muted)}
+/* 小说：问卷、评价表里的题目（p.x-<书>-formq） */
+p[class^="x-"][class$="-formq"]{font-family:var(--sans);font-weight:600;font-size:.95em;margin:1em 0 .3em;text-indent:0}

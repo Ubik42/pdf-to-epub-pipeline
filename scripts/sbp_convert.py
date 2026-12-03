@@ -203,6 +203,8 @@ def matches(rule, el, name, orig):
         return False
     if 'id' in rule and el.get('id') != rule['id']:
         return False
+    if 'src' in rule and not re.search(rule['src'], el.get('src') or '', re.I):
+        return False
     if 'file' in rule and not fnmatch.fnmatch(name, rule['file']):
         return False
     if 'only_child' in rule:
@@ -568,6 +570,10 @@ def _apply_rules(elements, rules, name, orig, redo):
                     drop(sib)
                     STATS['rules'][f'{i}:drop_until'] += 1
                     sib = nxt
+                drop(el)
+            elif 'as_text' in r:
+                # an image standing for a character (a checkbox square before a survey option): the character
+                el.tail = r['as_text'] + (el.tail or '').lstrip()
                 drop(el)
             elif r.get('drop'):
                 drop(el)
@@ -1429,7 +1435,7 @@ def apply_inserts(body, inserts, name):
     for k, ins in enumerate(inserts):
         if 'file' in ins and not fnmatch.fnmatch(name, ins['file']):
             continue
-        ref_id = ins.get('before') or ins.get('after')
+        ref_id = ins.get('before') or ins.get('after') or ins.get('into')
         ref = next((e for e in body.iter() if isinstance(e.tag, str) and e.get('id') == ref_id), None)
         if ref is None:
             continue
@@ -1440,9 +1446,12 @@ def apply_inserts(body, inserts, name):
                                     f'{ins["html"]}</div>')
             kids = [c for c in frag if isinstance(c.tag, str)]
             anchor = ref
-            for c in kids:
+            for j, c in enumerate(kids):
                 c.tail = None
-                if ins.get('before'):
+                if ins.get('into'):  # first children of the referenced element (a heading for a section)
+                    ref.insert(j, c)
+                    c.tail = '\n'
+                elif ins.get('before'):
                     ref.addprevious(c)
                 else:
                     anchor.addnext(c)

@@ -1,0 +1,159 @@
+# 《只为这个夏天》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Calibre 转过的 Forever EPUB，OEBPS/）：每章两个 h1——h1.chapter-number（第N章）与 h1.chapter-title（视角人物 EMMA / JUSTIN）；
+# 场景分隔是 div.ext_ch > div.decoration-rw > … > img.orn；短信是 span.special（说话人加粗）；
+# Reddit 帖子、邮件、纸条在 div.letter；SurveyMonkey 问卷与约会评价表在 div.blockquote1，题目是 h1.sect，选项前是小方框图 img.inline2。
+
+# ---- 章首 ----
+[[rule]]
+tag = "h1"
+class = "chapter-title"
+rename = "p"
+set_type = "subtitle"
+note = "视角人物（艾玛 / 贾斯汀），作为章名副标题"
+
+# ---- 场景分隔 ----
+[[rule]]
+tag = "div"
+class = "ext_ch"
+rename = "hr"
+flatten = true
+note = "装饰图 Art_sborn 的多层 div"
+
+# ---- 短信 ----
+[[rule]]
+tag = "span"
+class = "special"
+set_class = "x-jfts-sms"
+note = "短信（说话人：内容）"
+
+# ---- 帖子、邮件、问卷 ----
+[[rule]]
+tag = "div"
+class = "letter"
+rename = "blockquote"
+note = "Reddit 帖子、邮件、问卷说明等引文块"
+
+[[rule]]
+tag = "div"
+class = "blockquote"
+rename = "blockquote"
+note = "私信、留言的引文块"
+
+[[rule]]
+tag = "div"
+class = "blockquote1"
+rename = "blockquote"
+note = "问卷、评价表的一组题目"
+
+[[rule]]
+tag = "h1"
+class = "sect"
+rename = "p"
+set_class = "x-jfts-formq"
+note = "问卷题目（原书 h1，只是块内小标题）"
+
+[[rule]]
+tag = "img"
+class = "inline2"
+as_text = "☐ "
+note = "问卷选项前的方框图"
+
+[[rule]]
+tag = "span"
+class = "dropcap"
+unwrap = true
+
+# ---- 短信里的表情图：换成表情字符 ----
+[[rule]]
+tag = "img"
+src = 'Art_smile\.jpg$'
+as_text = "😂"
+note = "笑哭表情"
+
+[[rule]]
+tag = "img"
+src = 'Art_smile1\.jpg$'
+as_text = "😊"
+note = "微笑表情"
+
+[[rule]]
+tag = "img"
+src = 'Art_hand\.jpg$'
+as_text = "👍"
+note = "竖大拇指"
+
+[[rule]]
+tag = "img"
+src = 'Art_inlineP25a\.jpg$'
+as_text = "🤷‍♀️"
+note = "耸肩的女孩表情"
+
+[[rule]]
+tag = "img"
+src = 'Art_[lr]orn\.jpg$'
+drop = true
+note = "第7章邀请卡日期两侧的卷草花饰"
+
+# ---- 第7章 Evite 邀请卡 ----
+[[rule]]
+tag = "aside"
+class = "sidebar"
+rename = "blockquote"
+note = "邀请卡，故事内的引文块"
+
+# ---- 附录：读书会推广图、讨论题 ----
+[[rule]]
+tag = "div"
+class = "width1"
+drop = true
+note = "读书会 Club Car 标志（Art_P409）与出版社推广图（Art_P419）"
+
+[[rule]]
+tag = "p"
+class = "nl-list"
+file = "OEBPS/appendix003.xhtml"
+list_level = 1
+note = "读书会讨论题 1–8"
+
+# ---- 致读者（内容提示）：原书无标题 ----
+[[insert]]
+file = "OEBPS/preface003.xhtml"
+into = "preface003"
+html = '<h1>致读者</h1>'
+basis = "原书 ix 页是作者致读者的内容提示，无标题；补标题以满足 SBP 结构，并进入目录"
+
+[[doc]]
+file = "OEBPS/copyright.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+lang = "en"
+
+[[doc]]
+file = "OEBPS/dedication.xhtml"
+type = "dedication"
+title = "献词"
+
+[[doc]]
+file = "OEBPS/appendix001.xhtml"
+type = "appendix"
+
+[[doc]]
+file = "OEBPS/personblurb.xhtml"
+type = "contributors"
+
+[review]
+drop_ok = ["p.calibre11", "em.calibre5", "strong.calibre10", "body.calibre", "p.salute", "div.galley-rw", "div.galley-rw1",
+           "p.ul-list", "h1.chapter-number", "p.chapter-title", "p.ans-p", "p.ans", "p.ques", "blockquote.blockquote1",
+           "blockquote.blockquote", "blockquote.letter", "blockquote.sidebar", "p.copyright-space", "p.copyright", "p.copyright1",
+           "p.nl-list", "p.blockquote-firstpara", "p.blockquote-indentedpara", "hr.ext_ch", "p.space-break", "p.line",
+           "div.linegroup", "h1.acknowledgements-title", "p.noindent", "div.center1", "section.frontmatter-rw", "p.dedication",
+           "p.sidetit", "p.center", "div.top"]
+note = "Calibre 生成的 calibreN、首段 salute、场景后首段 space-break、引文块内段落、问卷与问答的段落 class 只控制外观"
+
+[book]
+theme_ext = ["novel"]
+extensions = { "x-jfts-sms" = "短信（说话人加粗 + 内容）", "x-jfts-formq" = "问卷、评价表中的题目" }
+category = "Romance / Contemporary Romance"
+subjects = ["长篇小说", "爱情小说", "浪漫喜剧"]
+description = "阿比·希门尼斯的浪漫喜剧小说。贾斯汀和艾玛各自发现：跟自己分手的人，下一段恋情都会遇到真爱。两人约好交往一个夏天再分手，想用这个办法互相破除“诅咒”。个人学习中译稿。"
+cover = "cover.jpg"

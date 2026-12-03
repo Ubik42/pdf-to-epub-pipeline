@@ -86,10 +86,11 @@ note = "音频示例框"
 
 [[insert]]               # 补回原件缺失的元素（OCR 丢失的标题）；必须写 basis，自动记为结构修正
 file = "EPUB/text/front.xhtml"
-after = "pdf-0007"        # 或 before：源文件中的元素 id
+after = "pdf-0007"        # 或 before：源文件中的元素 id；into：插为该元素（例如 section）的第一个子元素
 tag = "h1"
 text = "中文版序"
 basis = "原书 PDF 第 7 页页首标题图"
+# html = '''<blockquote>…</blockquote>'''   # 代替 tag/text：插入一段块级片段（原书只以图片呈现的文字的译文）
 
 [[doc]]                  # 文档规则：拆章之后执行
 heading = '^第[一二三]部分'
@@ -104,6 +105,7 @@ keep_empty = true
 | 匹配 | 含义 |
 | --- | --- |
 | `tag`、`class`、`id` | 元素名；出版社原 class 整串；id |
+| `src` | 图片 `src` 的正则（不分大小写），用于同一 class 下不同的小图 |
 | `parent` | 父元素 `tag` 或 `tag.class串`（按原 class 匹配） |
 | `file` | 源文件路径 glob |
 | `only_child`、`contains`、`not_contains` | 只含某个子元素；含有某种后代；不含某种后代 |
@@ -117,6 +119,7 @@ keep_empty = true
 | `sub`、`sub_prefix`、`sub_suffix` | 元素内文字替换；裁掉开头或结尾 |
 | `split_br` | 按 br 拆成多段 |
 | `break_before` | 在元素前插入场景分隔 `hr`（原书只用段前留白表示分隔时；前面已是 `hr` 或章标题时不插） |
+| `as_text` | 把元素换成给定文字（代表字符的小图，例如问卷前的方框换成“☐ ”） |
 | `split_term` | “术语：释义”拆成 `dl`（值是分隔符集合） |
 | `merge_into_previous` | 并入上一段（原书换页切断的段落），中间的页码锚点移到上一段末尾 |
 | `figure_caption_next` | 与下一个指定元素合成 `figure`/`figcaption` |
