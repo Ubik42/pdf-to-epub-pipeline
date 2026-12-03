@@ -34,9 +34,12 @@ def epub_cover(path):
     return z.read(href), Path(href).suffix.lower()
 
 
-def pdf_cover(path, page):
+def pdf_cover(path, page, xref=None):
     import fitz
     doc = fitz.open(path)
+    if xref:  # an embedded cover image (an ebook converted to PDF that slices the cover across pages)
+        im = doc.extract_image(xref)
+        return im['image'], '.' + ('jpg' if im['ext'] in ('jpeg', 'jpg') else im['ext'])
     return doc[page - 1].get_pixmap(dpi=150).tobytes('jpeg'), '.jpg'
 
 

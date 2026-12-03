@@ -1,0 +1,31 @@
+# 《她们》中译稿 → SBP（layout 路线：editing/pages 页片段 → layout_assemble → sbp_from_xhtml）。
+# 原件是 Aspose 从出版社电子书转出的单栏 PDF（有文字层、无印刷页码）；结构直接写在页片段里，
+# 本表只补书目与文档类型。
+
+[[doc]]
+index = 1
+type = "dedication"
+title = "献词"
+
+[[doc]]
+heading = '^版权页（原文）$'
+type = "copyright-page"
+
+[[doc]]
+heading = '^第[一二]部$'
+type = "part"
+keep_empty = true
+
+[[doc]]
+heading = '^作者附记$'
+type = "afterword"
+
+[[doc]]
+heading = '^致谢$'
+type = "acknowledgments"
+
+[book]
+theme_ext = ["novel"]
+category = "Fiction / Historical"
+subjects = ["长篇小说", "历史小说", "越南战争"]
+description = "克莉丝汀·汉娜的长篇小说。1966 年，科罗纳多岛富家女弗兰基·麦格拉思在哥哥奔赴越南后加入陆军护士队，在战地医院里见证生死；回到美国，她发现没有人愿意听女兵的故事。个人学习中译稿。"

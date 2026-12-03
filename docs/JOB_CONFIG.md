@@ -21,6 +21,8 @@ title = "成人钢琴启蒙全能教程 第 1 册（个人学习中译稿）"   
 short_title = "…"                              # 可选：成品文件名用短名
 language = "zh-CN"                             # 成品语言
 privacy = "personal"                           # personal（个人学习，不公开）| public-domain
+cover_page = 1                                 # 可选，PDF 路线：取第几页作封面（默认 1）
+cover_xref = 8                                 # 可选，PDF 路线：改取 PDF 内嵌的这张图作封面（电子书转出的 PDF 把封面切到几页时）
 
 # 原书身份（写进成品 OPF 与书目信息页）
 author = "Nancy Faber, Randall Faber"

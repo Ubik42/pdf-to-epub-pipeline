@@ -49,10 +49,10 @@ def main():
     C.rewrite_links_and_images(units, out, read_asset)
     original = ROOT / job['source']['pdf']
     sha = job['source'].get('sha256') or hashlib.sha256(original.read_bytes()).hexdigest()
-    book = C.book_from_job(job, conf, source_name=f"{original.name}（扫描件）")
+    book = C.book_from_job(job, conf, source_name=original.name if job['source'].get('text_layer') else f"{original.name}（扫描件）")
     if not book.get('cover') and original.suffix.lower() == '.pdf':  # cover: the first page of the scan
         import sbp_cover
-        data, ext = sbp_cover.pdf_cover(original, job.get('cover_page', 1))
+        data, ext = sbp_cover.pdf_cover(original, job.get('cover_page', 1), job.get('cover_xref'))
         (out / f'cover{ext}').write_bytes(data)
         book['cover'] = f'cover{ext}'
     C.write_source(units, out, book, level=a.level, conf=conf,
