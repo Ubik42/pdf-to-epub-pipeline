@@ -1,0 +1,35 @@
+id = "great-big-beautiful-life-zh"
+title = "盛大而美丽的一生（个人学习中译稿）"
+language = "zh-CN"
+privacy = "personal"
+
+author = "Emily Henry"
+original_title = "Great Big Beautiful Life"
+isbn = "9780593441244"
+publisher = "Berkley (Penguin Publishing Group)"
+published = "2025"
+translated = "2026"
+
+[source]
+epub = 'work/great-big-beautiful-life-zh/sources/Great Big Beautiful Life (Emily Henry) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+sha256 = "eae2c863fcfb7b99eba6db61a91d7631390d0385db984b9c47fb17af589ccf70"
+bytes = 1380428
+kind = "publisher_epub"
+received_from = 'D:\Downloads\Great Big Beautiful Life (Emily Henry) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+
+[processing]
+route = "epub-translation"
+translator = "Claude 直接读译"   # 如实改写：主会话与子代理的分工
+remote_upload = false
+
+[paths]
+work = "work/great-big-beautiful-life-zh"
+html = "work/great-big-beautiful-life-zh/exports/html-front/index.html"
+publish_epub = 'D:/text/BookInbox/盛大而美丽的一生（个人学习中译稿）--Emily Henry.epub'
+
+[sbp]
+source = "work/great-big-beautiful-life-zh/source"
+
+[epub]
+skip_files = ['xhtml/01_Cover.xhtml', 'xhtml/02_Titles_by_Emily_Henry.xhtml', 'xhtml/03_Title_Page.xhtml', 'xhtml/05_Contents.xhtml', 'xhtml/055_next-reads.xhtml']
+preserve_files = ['xhtml/04_Copyright.xhtml']

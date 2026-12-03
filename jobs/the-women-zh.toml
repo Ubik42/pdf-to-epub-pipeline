@@ -1,0 +1,33 @@
+id = "the-women-zh"
+title = "她们（个人学习中译稿）"
+language = "zh-CN"
+privacy = "personal"
+
+author = "Kristin Hannah"
+original_title = "The Women"
+isbn = "9781250178633"
+publisher = "St. Martin's Press"
+published = "2024"
+translated = "2026"
+
+[source]
+pdf = 'work/the-women-zh/sources/The Women (Kristin Hannah) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+sha256 = "15d836a4a232e74e807e2e8a53e4a1e3f9284ea5cc7f54451b19047953647dc2"
+bytes = 4494526
+pages = 281
+kind = "text_layer"
+text_layer = true
+received_from = 'D:\Downloads\The Women (Kristin Hannah) (z-library.sk, 1lib.sk, z-lib.sk).pdf'
+
+[processing]
+route = "layout"
+translator = "Claude 直接读译"   # 如实改写：主会话与子代理的分工
+remote_upload = false
+
+[paths]
+work = "work/the-women-zh"
+html = "work/the-women-zh/exports/html-front/index.html"
+publish_epub = 'D:/text/BookInbox/她们（个人学习中译稿）--Kristin Hannah.epub'
+
+[sbp]
+source = "work/the-women-zh/source"

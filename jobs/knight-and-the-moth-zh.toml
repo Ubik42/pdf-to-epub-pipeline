@@ -1,0 +1,35 @@
+id = "knight-and-the-moth-zh"
+title = "骑士与飞蛾（个人学习中译稿）"
+language = "zh-CN"
+privacy = "personal"
+
+author = "Rachel Gillig"
+original_title = "The Knight and the Moth"
+isbn = "9780316573788"
+publisher = "Orbit"
+published = "2025"
+translated = "2026"
+
+[source]
+epub = 'work/knight-and-the-moth-zh/sources/The Knight and the Moth (Rachel Gillig) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+sha256 = "bbb3a1e1bed3e484501781f125845da4a870a9fab686a08342e2671bb412ce90"
+bytes = 4921917
+kind = "publisher_epub"
+received_from = 'D:\Downloads\The Knight and the Moth (Rachel Gillig) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+
+[processing]
+route = "epub-translation"
+translator = "Claude 直接读译"   # 如实改写：主会话与子代理的分工
+remote_upload = false
+
+[paths]
+work = "work/knight-and-the-moth-zh"
+html = "work/knight-and-the-moth-zh/exports/html-front/index.html"
+publish_epub = 'D:/text/BookInbox/骑士与飞蛾（个人学习中译稿）--Rachel Gillig.epub'
+
+[sbp]
+source = "work/knight-and-the-moth-zh/source"
+
+[epub]
+skip_files = ['cover.xhtml', 'titlepage.xhtml', 'toc.xhtml', 'discover-page_pre.xhtml', 'preface002.xhtml', 'discover-page.xhtml', 'ad-card.xhtml']
+preserve_files = ['copyright.xhtml']

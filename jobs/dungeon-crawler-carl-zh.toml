@@ -1,0 +1,33 @@
+id = "dungeon-crawler-carl-zh"
+title = "地牢闯关者卡尔（个人学习中译稿）"
+language = "zh-CN"
+privacy = "personal"
+
+author = "Matt Dinniman"
+original_title = "Dungeon Crawler Carl"
+published = "2020"
+translated = "2026"
+
+[source]
+epub = 'work/dungeon-crawler-carl-zh/sources/Dungeon Crawler Carl (Most grammatically correct version) (Matt Dinniman) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+sha256 = "d372f4e98146a8ea17f9bcd3ec433de8a70799cc0379ce43254d9a3f6c96ab0f"
+bytes = 1933060
+kind = "publisher_epub"
+received_from = 'D:\Downloads\Dungeon Crawler Carl (Most grammatically correct version) (Matt Dinniman) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+
+[processing]
+route = "epub-translation"
+translator = "Claude 直接读译"   # 如实改写：主会话与子代理的分工
+remote_upload = false
+
+[paths]
+work = "work/dungeon-crawler-carl-zh"
+html = "work/dungeon-crawler-carl-zh/exports/html-front/index.html"
+publish_epub = 'D:/text/BookInbox/地牢闯关者卡尔（个人学习中译稿）--Matt Dinniman.epub'
+
+[sbp]
+source = "work/dungeon-crawler-carl-zh/source"
+
+[epub]
+skip_files = ['titlepage.xhtml', 'OEBPS/part0001.xhtml', 'OEBPS/part0054_split_000.xhtml', 'OEBPS/part0057.xhtml', 'OEBPS/part0058.xhtml', 'OEBPS/part0059.xhtml']
+preserve_files = ['OEBPS/part0002.xhtml']

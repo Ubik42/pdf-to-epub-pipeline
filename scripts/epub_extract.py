@@ -115,6 +115,15 @@ def units_for(name, tree):
     return out
 
 
+STEMS = {}
+
+
+def file_stem(name):
+    """Unit-id prefix and batch name: the spine file's base name without folders (xhtml/ch01.xhtml -> ch01);
+    the folder path joined with _ when two spine files share a base name."""
+    return STEMS.get(name) or Path(name).stem
+
+
 def main():
     manifest = json.loads((WORK / 'sources' / 'manifest.json').read_text(encoding='utf-8'))
     item = manifest['files'][0]
@@ -134,6 +143,9 @@ def main():
     manifest_items = {i.get('id'): i.get('href') for i in opf.findall('.//o:manifest/o:item', ons)}
     spine = [manifest_items[r.get('idref')] for r in opf.findall('.//o:spine/o:itemref', ons)]
     base = opf_path.parent
+    short = [Path(n).stem for n in spine]
+    STEMS.update({n: Path(n).stem if short.count(Path(n).stem) == 1 else n.rsplit('.', 1)[0].replace('/', '_')
+                  for n in spine})
     units, files = [], []
     for name in spine:
         tree = etree.parse(str(base / name))
@@ -142,7 +154,7 @@ def main():
                       'preserve' if name in PRESERVE_FILES else 'translate'})
         if name in SKIP_FILES:
             continue
-        stem = name.rsplit('.', 1)[0]
+        stem = file_stem(name)
         for n, (kind, el) in enumerate(units_for(name, tree), 1):
             source, anchors = inner_html(el)
             if not source:
@@ -168,7 +180,7 @@ def main():
         payload = {'book_source_sha256': book_sha, 'file': f['file'], 'title': f['title'],
                    'units': [{k: u[k] for k in ('id', 'kind', 'source', 'source_sha256', 'index_level') if k in u}
                              for u in us]}
-        (batch_dir / f"source-{f['file'].rsplit('.', 1)[0]}.json").write_text(
+        (batch_dir / f"source-{file_stem(f['file'])}.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=1), encoding='utf-8')
         stats[f['file']] = {'units': len(us), 'chars': sum(len(u['source']) for u in us)}
     print(json.dumps({'units': len(units), 'translatable': sum(s['units'] for s in stats.values()),

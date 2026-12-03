@@ -1,0 +1,35 @@
+id = "will-of-the-many-zh"
+title = "万众之志（个人学习中译稿）"
+language = "zh-CN"
+privacy = "personal"
+
+author = "James Islington"
+original_title = "The Will of the Many"
+isbn = "9781982141196"
+publisher = "Saga Press"
+published = "2023"
+translated = "2026"
+
+[source]
+epub = 'work/will-of-the-many-zh/sources/The Will of the Many (Hierarchy Book 1) (James Islington) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+sha256 = "bf630f8bf2d188b9fd2b3fe8923616d3e2cc9c58485b8b2ca87c1fedfba88f4e"
+bytes = 4860926
+kind = "publisher_epub"
+received_from = 'D:\Downloads\The Will of the Many (Hierarchy Book 1) (James Islington) (z-library.sk, 1lib.sk, z-lib.sk).epub'
+
+[processing]
+route = "epub-translation"
+translator = "Claude 直接读译"   # 如实改写：主会话与子代理的分工
+remote_upload = false
+
+[paths]
+work = "work/will-of-the-many-zh"
+html = "work/will-of-the-many-zh/exports/html-front/index.html"
+publish_epub = 'D:/text/BookInbox/万众之志（个人学习中译稿）--James Islington.epub'
+
+[sbp]
+source = "work/will-of-the-many-zh/source"
+
+[epub]
+skip_files = ['e9781982141196/xhtml/cover.xhtml', 'e9781982141196/xhtml/SS_US_adult_signup_front.xhtml', 'e9781982141196/xhtml/title.xhtml', 'e9781982141196/xhtml/SS_DRM_notice.xhtml', 'e9781982141196/xhtml/SS_US_adult_signup_back.xhtml']
+preserve_files = ['e9781982141196/xhtml/copyright.xhtml']
