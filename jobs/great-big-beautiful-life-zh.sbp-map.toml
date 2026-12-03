@@ -1,0 +1,135 @@
+# 《盛大而美丽的一生》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Berkley EPUB，OEBPS/xhtml/，InDesign 导出）：每章开头 div.width_10 是同一张装饰图（shutterstock）；
+# h1.x03-Chapter-Number 只有数字；11 篇“故事”插章用 h1.x03-Chapter-Title（同名 The Story），首段标签 span.Caps（他们的版本：/她的版本：）；
+# 场景分隔是 hr.transition + div.x04-Space-Break-Orn（“•   •   •”，aria-hidden）；行内短信 span._6-Text-Message-Inline；
+# 整段短信、歌词、招牌在 blockquote 内（x06-*）。
+
+[[rule]]
+tag = "div"
+class = "width_10"
+drop = true
+note = "每章开头重复的装饰图"
+
+[[rule]]
+tag = "h1"
+class = "x03-Chapter-Number"
+sub = ['^\s*(\d+)\s*$', '第\g<1>章']
+note = "章号只有数字，目录中补“第…章”"
+
+[[rule]]
+tag = "div"
+class = "x04-Space-Break-Orn"
+drop = true
+note = "分隔符文字“• • •”，前面的 hr.transition 已表示分隔"
+
+[[rule]]
+tag = "span"
+class = "_6-Text-Message-Inline"
+set_class = "x-gbbl-sms"
+note = "行内短信"
+
+[[rule]]
+tag = "span"
+class = "_6-Text-Message-Inline-2"
+set_class = "x-gbbl-sms"
+note = "行内短信（另一种字距）"
+
+[[rule]]
+tag = "p"
+class = "x01-FM-Copyright-Logo"
+drop = true
+note = "版权页出版社标志"
+
+[[rule]]
+tag = "span"
+class = "_6-E-mail-Inline"
+set_class = "x-gbbl-sms"
+note = "行内邮件（同样用无衬线体）"
+
+[[rule]]
+tag = "span"
+class = "Caps"
+rename = "strong"
+note = "“故事”插章段首标签（他们的版本：/她的版本：）"
+
+[[rule]]
+tag = "span"
+class = "First"
+unwrap = true
+
+[[rule]]
+tag = "span"
+class = "SCAP"
+unwrap = true
+note = "咖啡机按钮名的小型大写"
+
+[[doc]]
+file = "xhtml/04_Copyright.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+lang = "en"
+
+[[doc]]
+file = "xhtml/06_Dedication.xhtml"
+type = "dedication"
+title = "献词"
+
+[[doc]]
+file = "xhtml/54_About_the_Author.xhtml"
+type = "contributors"
+
+[[doc]]
+file = "xhtml/14_The_Story.xhtml"
+title = "故事（一）"
+
+[[doc]]
+file = "xhtml/19_The_Story.xhtml"
+title = "故事（二）"
+
+[[doc]]
+file = "xhtml/24_The_Story.xhtml"
+title = "故事（三）"
+
+[[doc]]
+file = "xhtml/29_The_Story.xhtml"
+title = "故事（四）"
+
+[[doc]]
+file = "xhtml/33_The_Story.xhtml"
+title = "故事（五）"
+
+[[doc]]
+file = "xhtml/37_The_Story.xhtml"
+title = "故事（六）"
+
+[[doc]]
+file = "xhtml/40_The_Story.xhtml"
+title = "故事（七）"
+
+[[doc]]
+file = "xhtml/42_The_Story.xhtml"
+title = "故事（八）"
+
+[[doc]]
+file = "xhtml/44_The_Story.xhtml"
+title = "故事（九）"
+
+[[doc]]
+file = "xhtml/47_The_Story.xhtml"
+title = "故事（十）"
+
+[[doc]]
+file = "xhtml/52_The_Story.xhtml"
+title = "故事（十一）"
+
+[review]
+drop_ok = []
+note = ""
+
+[book]
+theme_ext = ["novel"]
+extensions = { "x-gbbl-sms" = "行内短信与邮件（原书无衬线体）" }
+category = "Romance / Contemporary Romance"
+subjects = ["长篇小说", "爱情小说", "家族史"]
+description = "艾米莉·亨利的小说。记者艾丽斯·斯科特和普利策奖得主海登·安德森来到佐治亚的小新月岛，争夺为隐居的传媒家族继承人玛格丽特·艾夫斯写传记的机会；玛格丽特讲出的艾夫斯家族百年往事，和两人之间的感情交织在一起。个人学习中译稿。"
+cover = "cover.jpg"
