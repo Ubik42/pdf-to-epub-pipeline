@@ -10,10 +10,10 @@
 | --- | --- | --- | --- | --- |
 | 1 | Jeffrey Deutsch, *Piano for Singers: Learn to Accompany Yourself and Others*（Hal Leonard，ISBN 9781423456865） | 直接针对“自弹自唱”：和弦伴奏型、给自己伴奏、配合音频练习 | 64 页 + 音频 | PDF → `layout`；适合当样书，一两天可完成 |
 | 2 | Robin Jarman, *You Can Teach Yourself Piano by Ear*（Mel Bay） | 只凭旋律和和弦记号给歌曲伴奏、移调到适合自己嗓音的调；附音频视频 | 中等 | PDF → `layout` |
-| 3 | Andy Villemez, *Keyboard for Commercial Music Production*（Rowman & Littlefield 2024，ISBN 9798881800222） | 面向制作人与词曲作者的键盘技能，结合 DAW 与 MIDI；问题导向 | 243 页 | 出版社 EPUB → `epub-translation`；已有文字型电子版，AI 能直接读，优先级降为最后 |
-| 4 | Mark Harrison, *The Pop Piano Book*（Hal Leonard，ISBN 9780793598786） | 流行键盘最系统的一本：音阶和弦、转位与声部进行、四度和弦形状，然后抒情、摇滚、R&B/放克、乡村、福音各风格的伴奏型 | 约 500 页 | PDF → `layout`；大项目，按章节批次 |
-| 5 | Mark Harrison, *Modern Pop Keyboard*（Hal Leonard，ISBN 9781495025075） | 现代流行风格的键盘声部，附音频 | 中等 | PDF → `layout` |
-| 6 | Mark Harrison, *Contemporary Music Theory* Level 1–3（Hal Leonard） | 流行音乐取向的乐理（和弦记号、进行、调式） | 每册约 100 页 | PDF → `layout` |
+| 3 | Mark Harrison, *The Pop Piano Book*（Hal Leonard，ISBN 9780793598786） | 流行键盘最系统的一本：音阶和弦、转位与声部进行、四度和弦形状，然后抒情、摇滚、R&B/放克、乡村、福音各风格的伴奏型 | 约 500 页 | PDF → `layout`；大项目，按章节批次 |
+| 4 | Mark Harrison, *Modern Pop Keyboard*（Hal Leonard，ISBN 9781495025075） | 现代流行风格的键盘声部，附音频 | 中等 | PDF → `layout` |
+| 5 | Mark Harrison, *Contemporary Music Theory* Level 1–3（Hal Leonard） | 流行音乐取向的乐理（和弦记号、进行、调式） | 每册约 100 页 | PDF → `layout` |
+| 6 | Andy Villemez, *Keyboard for Commercial Music Production*（Rowman & Littlefield 2024，ISBN 9798881800222） | 面向制作人与词曲作者的键盘技能，结合 DAW 与 MIDI；问题导向 | 243 页 | 出版社 EPUB → `epub-translation`；已有文字型电子版，AI 能直接读，优先级降为最后 |
 
 与已做的 Faber 成人钢琴 1、2 册衔接：Faber 出版 *Adult Piano Adventures Popular Book 1/2*（与 1、2 册配套的流行曲集）。曲集以乐谱为主、文字少，译写价值低于上表，可按 `score` 思路只做目录与说明。
 
