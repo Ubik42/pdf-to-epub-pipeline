@@ -1436,7 +1436,10 @@ def apply_inserts(body, inserts, name):
         if 'file' in ins and not fnmatch.fnmatch(name, ins['file']):
             continue
         ref_id = ins.get('before') or ins.get('after') or ins.get('into')
-        ref = next((e for e in body.iter() if isinstance(e.tag, str) and e.get('id') == ref_id), None)
+        if ref_id == ':body':  # a document whose elements carry no ids (Calibre output): its body
+            ref = body
+        else:
+            ref = next((e for e in body.iter() if isinstance(e.tag, str) and e.get('id') == ref_id), None)
         if ref is None:
             continue
         if ins.get('html'):

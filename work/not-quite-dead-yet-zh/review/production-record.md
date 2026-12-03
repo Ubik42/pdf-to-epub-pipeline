@@ -54,3 +54,20 @@
   - 160 张复核图里没有坏图，也没有溢出。
   - 主会话看过第1章通话记录（改样式前后各一次）和第32章信件页。
   - 主会话没有逐句读完子代理译出的章节，靠子代理回报的 notes 和以上统一检查来把关。
+
+## 2026-12-03 交付（sbp_deliver.py）
+
+下划线词（u_italic）改为 em.x-nqdy-underline，SBP 不收 u 元素
+
+- SBP 源：`work/not-quite-dead-yet-zh/source`
+- lint：合计：0 error，1 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/not-quite-dead-yet-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\还没死透（个人学习中译稿）--Holly Jackson.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
+- 旧成品备份：`work/not-quite-dead-yet-zh/archive/pre-sbp-2026-12-03`
+
+## 2026-12-03 修正：下划线词
+
+- 映射表原把 span.u_italic 改为 `u`，SBP 转换器把 `u` 当旧标签拆掉，下划线丢失。改为 `em.x-nqdy-underline`，novel 扩展加下划线样式；重新交付，epubcheck 0/0/0。

@@ -55,7 +55,8 @@ note = "划掉的词（chapter006-0013）"
 [[rule]]
 tag = "span"
 class = "u_italic"
-rename = "u"
+rename = "em"
+set_class = "x-nqdy-underline"
 note = "加下划线的词"
 
 # ---- 911 通话记录 ----
@@ -156,7 +157,7 @@ drop_ok = ["section.chapter", "section.part", "h2.chapter_number", "h1.chapter_n
            "p.dialogue_noindent", "p.dialogue_noindent1", "p.di_indent", "td.dialogue_speaker", "table.dialogue_table",
            "span.small_caps_sans_b", "span.sans_b", "span.sans", "span.sans_i", "figure.image_full",
            "p.center_content", "p.no_indent center_content", "body.copyright_page_left", "a.no_wrap", "figure.copyright_logo",
-           "section.dedication", "p.dedication", "s.strikeout_italic", "u.u_italic"]
+           "section.dedication", "p.dedication", "s.strikeout_italic", "em.u_italic"]
 note = "首段、留白、歌词行、通话记录单元格的 class 只控制外观；通话记录保留为表格"
 
 [book]

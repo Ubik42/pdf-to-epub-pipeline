@@ -216,6 +216,42 @@ class = "class_s4sm"
 unwrap = true
 
 
+[[rule]]
+tag = "span"
+class = "class_s4se"
+set_class = "x-dcc-speaker"
+note = "队伍聊天里的说话人名（原书下划线）"
+
+[[rule]]
+tag = "p"
+class = "class_s2k2 pcalibre"
+set_class = "x-dcc-sys"
+note = "物品名牌"
+
+[[rule]]
+tag = "p"
+class = "class_s4he"
+set_class = "x-dcc-sysc"
+note = "全书末“The End”（居中）"
+
+[[rule]]
+tag = "p"
+class = "class_s4"
+set_class = "sbp-signature"
+note = "题词出处（右对齐）"
+
+[[rule]]
+tag = "div"
+class = "class_s2tu"
+rename = "figure"
+note = "章首手绘插图"
+
+[[insert]]
+file = "OEBPS/part0003.xhtml"
+into = ":body"
+basis = "原书致谢页没有标题文字；目录中为致谢"
+html = '<h1>致谢</h1>'
+
 # ---- 文档 ----
 [[doc]]
 file = "OEBPS/part0002.xhtml"
@@ -237,8 +273,8 @@ file = "OEBPS/part0006.xhtml"
 type = "part"
 
 [review]
-drop_ok = []
-note = ""
+drop_ok = ["a.class_s4se", "a.class_s4se1", "a.class_s4sj", "a.class_s4sj1", "a.class_s4t", "body.class1", "body.class2", "body.class3", "body.class4", "body.class5", "body.class6", "body.class7", "body.class_s5m", "div.class_s4j", "div.class_s4j1", "em.class_s4s", "figure.class_s2d", "figure.class_s2tu", "figure.class_s5g", "figure.class_s5z", "h1.heading_s", "h1.heading_s4fu", "h1.heading_s4fu1", "h1.heading_s5b", "h1.heading_sah", "hr.class_s2cb", "img.class_s2b", "img.class_s4jh", "p.class_s", "p.class_s1", "p.class_s1h", "p.class_s1k", "p.class_s1n", "p.class_s1y", "p.class_s2", "p.class_s2cd", "p.class_s2k", "p.class_s2k1 pcalibre", "p.class_s2p", "p.class_s2p1", "p.class_s2p2", "p.class_s2p3", "p.class_s3", "p.class_s4hw", "p.class_s4ja", "p.class_s4jc", "p.class_s4ju", "p.class_s7c1", "p.class_s7c1 pcalibre", "p.class_s9", "p.class_s9 pcalibre", "p.class_sy", "p.pcalibre class_s2k", "p.pcalibre class_s33y", "span.calibre", "strong.class_s4s1", "span.class_s4se"]
+note = "Calibre 生成的 class_sXX 只控制外观：正文段、首段、场景后首段、链接下划线与颜色、章号与部名标题、插图尺寸、作者简介与致谢段字号；语义已由映射规则表达（系统提示、独白、聊天说话人、插图、分隔）"
 
 [book]
 theme_ext = ["novel"]

@@ -86,7 +86,7 @@ note = "音频示例框"
 
 [[insert]]               # 补回原件缺失的元素（OCR 丢失的标题）；必须写 basis，自动记为结构修正
 file = "EPUB/text/front.xhtml"
-after = "pdf-0007"        # 或 before：源文件中的元素 id；into：插为该元素（例如 section）的第一个子元素
+after = "pdf-0007"        # 或 before：源文件中的元素 id；into：插为该元素（例如 section）的第一个子元素；into = ":body" 指源文件 body 本身（元素都没有 id 时，如 Calibre 产物）
 tag = "h1"
 text = "中文版序"
 basis = "原书 PDF 第 7 页页首标题图"

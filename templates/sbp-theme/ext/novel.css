@@ -16,3 +16,5 @@ p[class^="x-"][class$="-sys"]{font-family:var(--sans);font-weight:600;font-size:
 p[class^="x-"][class$="-sysc"]{font-family:var(--sans);font-weight:700;font-size:.94em;text-indent:0;text-align:center;margin:.6em 0}
 /* 小说：整段内心独白（p.x-<书>-thought，原书斜体段） */
 p[class^="x-"][class$="-thought"]{font-style:italic}
+/* 小说：聊天记录里的说话人名（span.x-<书>-speaker，原书下划线） */
+span[class^="x-"][class$="-speaker"],[class^="x-"][class$="-underline"]{text-decoration:underline;text-underline-offset:.15em}

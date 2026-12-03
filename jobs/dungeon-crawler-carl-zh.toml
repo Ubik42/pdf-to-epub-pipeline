@@ -5,7 +5,9 @@ privacy = "personal"
 
 author = "Matt Dinniman"
 original_title = "Dungeon Crawler Carl"
+publisher = "Matt Dinniman（自出版）"
 published = "2020"
+asin = "B08BKGYQXW"
 translated = "2026"
 
 [source]
@@ -17,7 +19,7 @@ received_from = 'D:\Downloads\Dungeon Crawler Carl (Most grammatically correct v
 
 [processing]
 route = "epub-translation"
-translator = "Claude 直接读译"   # 如实改写：主会话与子代理的分工
+translator = "Claude（主会话第1章及全书统稿；同模型子代理其余各章并回读）"
 remote_upload = false
 
 [paths]
