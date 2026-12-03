@@ -25,7 +25,14 @@ const html = htmlArg >= 0 ? path.resolve(args[htmlArg + 1]) : path.join(work, 'e
 const out = path.join(work, 'review', 'render');
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
-const docs = fs.readdirSync(html).filter(f => /^\d{3}-.*\.html$/.test(f)).sort();
+// Reading order: the SBP spine (source/book.toml); builds without it fall back to name order.
+const built = fs.readdirSync(html).filter(f => f.endsWith('.html') && f !== 'index.html');
+const bookToml = path.join(work, 'source', 'book.toml');
+const spine = fs.existsSync(bookToml)
+  ? ((fs.readFileSync(bookToml, 'utf8').match(/^spine\s*=\s*\[([\s\S]*?)\]/m) || [])[1] || '')
+      .match(/"[^"]+"|'[^']+'/g)?.map(s => s.slice(1, -1).replace(/\.xhtml$/, '.html')) || []
+  : [];
+const docs = spine.filter(f => built.includes(f)).concat(built.filter(f => !spine.includes(f)).sort());
 const browser = await chromium.launch({channel: 'chrome', headless: true});
 const page = await browser.newPage({viewport: {width: W, height: H}, deviceScaleFactor: 1});
 const sheetPage = await browser.newPage({viewport: {width: W * 2 + 12, height: H}, deviceScaleFactor: 1});

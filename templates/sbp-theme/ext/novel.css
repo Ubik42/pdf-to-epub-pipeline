@@ -1,0 +1,2 @@
+/* 小说：正文中的手机短信、邮件、聊天记录（span.x-<书>-sms）。原书用无衬线字体排，与叙述区分 */
+span[class^="x-"][class$="-sms"]{font-family:var(--sans);font-size:.94em;background:color-mix(in srgb,currentColor 6%,transparent);border-radius:.25em;padding:.05em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

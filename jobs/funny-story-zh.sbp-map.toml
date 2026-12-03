@@ -31,6 +31,13 @@ class = "chapter_title"
 rename = "h1"
 note = "“关于作者”等无编号标题"
 
+# ---- 短信：原书无衬线字体 ----
+[[rule]]
+tag = "span"
+class = "sans"
+set_class = "x-fs-sms"
+note = "手机短信、群聊消息"
+
 # ---- 场景分隔：装饰图段落 ----
 [[rule]]
 tag = "p"
@@ -78,12 +85,14 @@ file = "xhtml/about_the_author.xhtml"
 type = "contributors"
 
 [review]
-drop_ok = ["h1.chapter_number", "h1.chapter_title", "hr.orn", "p.heada", "p.headb", "span.sans", "p.no_indent", "section.chapter", "h2.chapter_number", "p.noindent_topspace", "p.orn",
+drop_ok = ["h1.chapter_number", "h1.chapter_title", "hr.orn", "p.heada", "p.headb", "p.no_indent", "section.chapter", "h2.chapter_number", "p.noindent_topspace", "p.orn",
            "img.inline_image1", "h3.heada", "h3.headb", "h2.chapter_title", "section.dedication", "p.center_content",
            "span.script", "body.copyright_page_left", "a.no_wrap", "figure.copyright_logo"]
-note = "首段、章号、副标题、装饰图的 class 只控制外观；短信 span.sans 与请柬 span.script 只改字体，中文版不区分字体"
+note = "首段、章号、副标题、装饰图的 class 只控制外观；请柬 span.script 只改字体，中文版不区分字体"
 
 [book]
+theme_ext = ["novel"]
+extensions = { "x-fs-sms" = "正文中的手机短信与群聊消息（原书用无衬线字体）" }
 category = "Romance / Contemporary Romance"
 subjects = ["长篇小说", "爱情小说", "浪漫喜剧"]
 description = "艾米莉·亨利的浪漫喜剧小说。图书馆员达芙妮的未婚夫在单身派对后转身投向青梅竹马佩特拉，被甩的达芙妮只好和佩特拉的前男友迈尔斯合租；两人假装恋爱，给前任看。个人学习中译稿。"

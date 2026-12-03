@@ -515,6 +515,23 @@ def _apply_rules(elements, rules, name, orig, redo):
                     STATS['rules'][f'{i}:join_br'] += 1
                 break
             if r.get('split_br'):
+                for c in list(el):  # a br nested in an inline wrapper (span.script): lift the wrapper first
+                    if local(c) != 'br' and any(True for _ in c.iter(q('br'))):
+                        idx, prev = el.index(c), c.getprevious()
+                        if prev is not None:
+                            prev.tail = (prev.tail or '') + (c.text or '')
+                        else:
+                            el.text = (el.text or '') + (c.text or '')
+                        kids = list(c)
+                        if kids:
+                            kids[-1].tail = (kids[-1].tail or '') + (c.tail or '')
+                        elif prev is not None:
+                            prev.tail += c.tail or ''
+                        else:
+                            el.text += c.tail or ''
+                        el.remove(c)
+                        for j, k in enumerate(kids):
+                            el.insert(idx + j, k)
                 pieces, cur = [], [el.text or '']
                 for c in list(el):
                     if local(c) == 'br':
