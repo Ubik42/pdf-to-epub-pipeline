@@ -1,0 +1,131 @@
+# 《骑士与飞蛾》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Del Rey EPUB，OEBPS/）：每章 h1.chapter-number（CHAPTER FIVE，文件序号比章号大一）+ h1.chapter-title（章名）；
+# 章首 p.noindentc 内是装饰图（Art_chorn / Art_chorn1）；场景分隔是 div.decoration-rw > … > img.ornament（Art_sborn），其后首段 p.space-break；
+# 七个部名页（preface003 艾斯林大教堂、chapter005/011/017/024/030/035）只有 h1 与 div.epigraph 题词（preface003 是一段序曲正文）；
+# 罗里的便条在 div.letter（落款 div.closer > p.signed）；歌谣在 div.blockquote。
+
+# ---- 章首 ----
+[[rule]]
+tag = "h1"
+class = "chapter-title"
+rename = "p"
+set_type = "subtitle"
+note = "章名，作为章号下的副标题"
+
+[[rule]]
+tag = "p"
+class = "noindentc"
+contains = "img"
+drop = true
+note = "章首装饰图"
+
+[[rule]]
+tag = "span"
+class = "dropcaps"
+unwrap = true
+
+# ---- 场景分隔 ----
+[[rule]]
+tag = "div"
+class = "decoration-rw"
+rename = "hr"
+flatten = true
+note = "装饰图 Art_sborn 的多层 div"
+
+# ---- 题词、便条、歌谣 ----
+[[rule]]
+tag = "div"
+class = "epigraph"
+rename = "blockquote"
+set_type = "epigraph"
+note = "部名页题词"
+
+[[rule]]
+tag = "div"
+class = "letter"
+rename = "blockquote"
+note = "罗里的便条"
+
+[[rule]]
+tag = "div"
+class = "closer"
+unwrap = true
+
+[[rule]]
+tag = "p"
+class = "signed"
+set_class = "sbp-signature"
+note = "便条落款"
+
+[[rule]]
+tag = "p"
+class = "signed1"
+set_class = "sbp-signature"
+note = "便条落款"
+
+[[rule]]
+tag = "div"
+class = "blockquote"
+rename = "blockquote"
+note = "歌谣"
+
+[[rule]]
+tag = "span"
+class = "line-through"
+rename = "s"
+note = "便条里划掉的词"
+
+# ---- 文档 ----
+[[doc]]
+file = "OEBPS/copyright.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+
+[[doc]]
+file = "OEBPS/dedication.xhtml"
+type = "dedication"
+title = "献词"
+
+[[doc]]
+file = "OEBPS/preface002.xhtml"
+type = "preface"
+title = "地图"
+
+[[doc]]
+file = "OEBPS/preface003.xhtml"
+type = "part"
+
+[[doc]]
+file = "OEBPS/chapter005.xhtml"
+type = "part"
+
+[[doc]]
+file = "OEBPS/chapter011.xhtml"
+type = "part"
+
+[[doc]]
+file = "OEBPS/chapter017.xhtml"
+type = "part"
+
+[[doc]]
+file = "OEBPS/chapter024.xhtml"
+type = "part"
+
+[[doc]]
+file = "OEBPS/chapter030.xhtml"
+type = "part"
+
+[[doc]]
+file = "OEBPS/chapter035.xhtml"
+type = "part"
+
+[review]
+drop_ok = []
+note = ""
+
+[book]
+theme_ext = ["novel"]
+category = "Fantasy / Dark Fantasy"
+subjects = ["长篇小说", "奇幻小说", "爱情小说"]
+description = "雷切尔·吉利格的奇幻小说。艾斯林大教堂的六位占卜师每天解读诸神的神兆；新王登基后，占卜师接连失踪，占卜师六号和厌恶她的骑士罗里·明达西厄斯一同踏上寻人之路。个人学习中译稿。"
+cover = "cover.jpg"
