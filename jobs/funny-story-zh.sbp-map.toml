@@ -1,0 +1,90 @@
+# 《说来好笑》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Penguin UK EPUB，EPUB/xhtml/）：每章 section.chapter；h2.chapter_number 只有阿拉伯数字；
+# 两行 h3.heada（日期）、h3.headb（倒计时）是章首副标题；p.orn 是场景分隔装饰图；
+# 章首段 p.no_indent 首词小型大写（译稿已去掉）；span.sans 是短信，span.script 是请柬手写体。
+
+# ---- 章首：编号改为“第N章”，日期与倒计时是副标题，不进目录 ----
+[[rule]]
+tag = "h2"
+class = "chapter_number"
+rename = "h1"
+sub = ['^\s*(\d+)\s*$', '第\g<1>章']
+note = "章号只有数字，目录中补“第…章”"
+
+[[rule]]
+tag = "h3"
+class = "heada"
+rename = "p"
+set_type = "subtitle"
+note = "章首日期"
+
+[[rule]]
+tag = "h3"
+class = "headb"
+rename = "p"
+set_type = "subtitle"
+note = "章首倒计时"
+
+[[rule]]
+tag = "h2"
+class = "chapter_title"
+rename = "h1"
+note = "“关于作者”等无编号标题"
+
+# ---- 场景分隔：装饰图段落 ----
+[[rule]]
+tag = "p"
+class = "orn"
+rename = "hr"
+flatten = true
+note = "场景分隔装饰图（p.orn > img.inline_image1）"
+
+# ---- 第3章请柬：手写体两行 ----
+[[rule]]
+tag = "span"
+class = "script"
+unwrap = true
+note = "请柬手写体，中文不区分字体"
+
+[[rule]]
+tag = "p"
+class = "center_content"
+contains = "br"
+split_br = true
+note = "chapter003 请柬，按 br 拆行"
+
+# ---- 版权页（保留英文原文）：行间 br 拆段，出版社标志图删除 ----
+[[rule]]
+tag = "p"
+file = "xhtml/copyright.xhtml"
+contains = "br"
+split_br = true
+note = "版权页多行"
+
+[[rule]]
+tag = "figure"
+class = "copyright_logo"
+drop = true
+note = "出版社标志"
+
+[[doc]]
+file = "xhtml/copyright.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+lang = "en"
+
+[[doc]]
+file = "xhtml/about_the_author.xhtml"
+type = "contributors"
+
+[review]
+drop_ok = ["h1.chapter_number", "h1.chapter_title", "hr.orn", "p.heada", "p.headb", "span.sans", "p.no_indent", "section.chapter", "h2.chapter_number", "p.noindent_topspace", "p.orn",
+           "img.inline_image1", "h3.heada", "h3.headb", "h2.chapter_title", "section.dedication", "p.center_content",
+           "span.script", "body.copyright_page_left", "a.no_wrap", "figure.copyright_logo"]
+note = "首段、章号、副标题、装饰图的 class 只控制外观；短信 span.sans 与请柬 span.script 只改字体，中文版不区分字体"
+
+[book]
+category = "Romance / Contemporary Romance"
+subjects = ["长篇小说", "爱情小说", "浪漫喜剧"]
+description = "艾米莉·亨利的浪漫喜剧小说。图书馆员达芙妮的未婚夫在单身派对后转身投向青梅竹马佩特拉，被甩的达芙妮只好和佩特拉的前男友迈尔斯合租；两人假装恋爱，给前任看。个人学习中译稿。"
+cover = "cover.jpg"

@@ -6,11 +6,12 @@ Inputs: extraction/units.json + editing/imported/*.json merged by epub_translati
 Output: work/<id>/source/ and review/sbp/convert-report.json. For any other EPUB use sbp_from_epub.py.
 """
 import argparse
+import re
 import tomllib
 from pathlib import Path
 
 from book_job import load_job
-from epub_translation import translated_documents
+from epub_translation import opf_root, translated_documents
 import sbp_convert as C
 
 JOB, WORK = load_job()
@@ -20,7 +21,7 @@ FIXED_TITLES = {'title.xhtml': '书名页', 'copyright.xhtml': 'Copyright', 'ack
 
 
 def sbp_name(name):
-    stem = name.rsplit('.', 1)[0].lower()
+    stem = re.sub(r'[^a-z0-9-]+', '-', name.rsplit('/', 1)[-1].rsplit('.', 1)[0].lower()).strip('-')
     return ('book-' + stem if stem in C.L.RESERVED else stem) + '.xhtml'
 
 
@@ -58,7 +59,7 @@ def main():
             units.append(u)
     doc_rules = conf.get('doc', []) + [{'file': f, 'title': t} for f, t in FIXED_TITLES.items()]
     units = C.assemble(units, doc_rules, name_fn=lambda u, i: sbp_name(u['orig']))
-    src_root = WORK / 'extraction' / 'epub' / 'OEBPS'
+    src_root = opf_root(WORK)
 
     def read_asset(p):
         f = src_root / p

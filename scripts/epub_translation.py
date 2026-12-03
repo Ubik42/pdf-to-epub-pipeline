@@ -1,7 +1,7 @@
 """Merge imported translations back into the extracted source XHTML trees.
 
 Shared by build_html.py (HTML reading edition) and sbp_from_epub.py (SBP source).
-Inputs: extraction/units.json, extraction/epub/OEBPS/*.xhtml, editing/imported/*.json.
+Inputs: extraction/units.json, extraction/epub/<package dir>/*.xhtml, editing/imported/*.json.
 """
 import json
 
@@ -52,11 +52,22 @@ def chapter_label(tree):
     return (num.xpath('string()').strip() if num is not None else '')
 
 
+def opf_root(work):
+    """Directory of the extracted EPUB's package document (OEBPS/, EPUB/, OPS/ ...), from container.xml."""
+    base = work / 'extraction' / 'epub'
+    c = base / 'META-INF' / 'container.xml'
+    if c.exists():
+        rf = etree.parse(str(c)).find('.//{urn:oasis:names:tc:opendocument:xmlns:container}rootfile')
+        if rf is not None:
+            return (base / rf.get('full-path')).parent
+    return base / 'OEBPS'
+
+
 def translated_documents(work, allow_partial=False):
     """Return (units, docs, missing). docs: [{'entry', 'name', 'tree', 'label'}] in spine order."""
     units = json.loads((work / 'extraction' / 'units.json').read_text(encoding='utf-8'))
     tr, _ = load_translations(work)
-    src_root = work / 'extraction' / 'epub' / 'OEBPS'
+    src_root = opf_root(work)
     by_file = {}
     for u in units['units']:
         by_file.setdefault(u['file'], []).append(u)

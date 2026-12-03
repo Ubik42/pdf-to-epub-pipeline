@@ -1,6 +1,6 @@
 """Validate and import unit translations for an EPUB/XHTML-sourced book.
 
-Usage: python scripts/unit_translation.py --job jobs/<id>.toml check|import|status [stems...]
+Usage: python scripts/unit_translation.py --job jobs/<id>.toml check|import|status [stems...]   (no stems: every batch)
 
 Translation file: editing/translated/<stem>.json
   {"file": "ch2.xhtml", "producer": "...", "records": {id: html}, "merged_with_previous": [ids], "notes": [...]}
@@ -106,10 +106,12 @@ def main():
             stem = p.stem[7:]
             t = WORK / 'editing' / 'translated' / f'{stem}.json'
             imp = WORK / 'editing' / 'imported' / f'{stem}.json'
-            out[stem] = 'imported' if imp.exists() else 'translated' if t.exists() else 'pending'
+            parts = list((WORK / 'editing' / 'translated' / 'parts').glob(f'{stem}-*.json'))
+            out[stem] = 'imported' if imp.exists() else 'translated' if t.exists() or parts else 'pending'
         print(json.dumps(out, ensure_ascii=False, indent=1))
         return
-    for stem in a.stems:
+    stems = a.stems or [p.stem[7:] for p in sorted((WORK / 'editing' / 'agent_batches').glob('source-*.json'))]
+    for stem in stems:
         batch, data, errors = validate(stem)
         if errors:
             print(json.dumps({'stem': stem, 'ok': False, 'errors': errors[:40], 'n_errors': len(errors)},
