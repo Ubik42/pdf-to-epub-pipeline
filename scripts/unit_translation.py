@@ -32,6 +32,13 @@ def parse_fragment(html):
     return etree.fromstring(f'<div xmlns="http://www.w3.org/1999/xhtml">{html}</div>')
 
 
+def sups(html):
+    """Superscripts that must survive translation: note references and the like. Ordinal suffixes
+    (MAY 1<sup>ST</sup>) are typography only and have no place in Chinese dates."""
+    return len([s for s in re.findall(r'<sup[^>]*>(.*?)</sup>', html, re.S)
+                if not re.fullmatch(r'(?i)\s*(st|nd|rd|th)\s*', re.sub(r'<[^>]+>', '', s))])
+
+
 def validate(stem):
     batch = json.loads((WORK / 'editing' / 'agent_batches' / f'source-{stem}.json').read_text(encoding='utf-8'))
     main = WORK / 'editing' / 'translated' / f'{stem}.json'
@@ -77,7 +84,7 @@ def validate(stem):
             errors.append(f"{u['id']} bad XML: {e}")
         if hrefs(t) != hrefs(u['source']):
             errors.append(f"{u['id']} links changed: {hrefs(u['source'])} -> {hrefs(t)}")
-        if t.count('<sup') != u['source'].count('<sup'):
+        if sups(t) != sups(u['source']):
             errors.append(f"{u['id']} <sup> count changed")
         def bare(s):
             return re.sub(r'[^A-Za-z0-9]', '', re.sub(r'<[^>]+>|&[a-z]+;', '', s))

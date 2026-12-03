@@ -53,7 +53,7 @@
 4. 主会话逐个 import，检查子代理 notes 中的原书错误与存疑处，必要时改译或加“（译注：……）”；抽查各章随机段落英中对照；分配前核对每个文档都有人负责（漏分配会在构建报告的 `missing_units_by_file` 里出现）。
 5. 记录如实标注 `producer`：主会话为 `claude_main_session`，子代理为 `claude_same_model_subagent`。`review/reading-progress.jsonl` 逐文档记录。
 
-`unit_translation.py` 校验：每个单元都有译文、链接 href 不变、`<sup>` 数量不变、片段是合法 XML、长单元含中文（路径、命令、文件名等原样保留的单元豁免）。分页拆开的段落用 `merged_with_previous` 合并，构建时把锚点并入前一段。
+`unit_translation.py` 校验：每个单元都有译文、链接 href 不变、`<sup>` 数量不变（序数后缀 st/nd/rd/th 的上标不计）、片段是合法 XML、长单元含中文（路径、命令、文件名等原样保留的单元豁免）。分页拆开的段落用 `merged_with_previous` 合并，构建时把锚点并入前一段。
 
 ## 旧路线追溯
 
