@@ -75,53 +75,68 @@ class = "line-through"
 rename = "s"
 note = "便条里划掉的词"
 
+[[rule]]
+tag = "div"
+class = "image_full"
+file = "preface002.xhtml"
+drop = true
+note = "原图 alt 是占位文字，整页图连同中文图注由下方 [[insert]] 重新给出"
+
+[[insert]]
+file = "preface002.xhtml"
+into = "preface002"
+basis = "原书目录 Map 条目；地图图片上的英文地名按术语表译名对照（主会话看图核对）"
+html = '''<h1>地图</h1>
+<figure><img src="images/art_pvi.jpg" alt="石水王国地图：西北是艾斯林大教堂，北边是卢里希特城堡，偏西是库尔森集市，中央是塞赫特，东北是炽烈群峰和温泉，东边是佩图拉堂和鸣钟林，西南海边是贝利戴恩崖；河流从群峰流经塞赫特入海。"/>
+<figcaption>石水王国（The Stonewater Kingdom）：艾斯林大教堂（Aisling Cathedral）、卢里希特城堡（Castle Luricht）、库尔森集市（Coulson Faire）、塞赫特（The Seacht）、炽烈群峰（The Fervent Peaks）、温泉（Hot Springs）、佩图拉堂（Petula Hall）、鸣钟林（The Chiming Wood）、贝利戴恩崖（The Cliffs of Bellidine）。地图绘制：Tim Paul。</figcaption></figure>'''
+
 # ---- 文档 ----
 [[doc]]
-file = "OEBPS/copyright.xhtml"
+file = "copyright.xhtml"
 type = "copyright-page"
 title = "版权页（原文）"
 
 [[doc]]
-file = "OEBPS/dedication.xhtml"
+file = "dedication.xhtml"
 type = "dedication"
 title = "献词"
 
 [[doc]]
-file = "OEBPS/preface002.xhtml"
+file = "preface002.xhtml"
 type = "preface"
 title = "地图"
 
 [[doc]]
-file = "OEBPS/preface003.xhtml"
+file = "preface003.xhtml"
 type = "part"
 
 [[doc]]
-file = "OEBPS/chapter005.xhtml"
+file = "chapter005.xhtml"
 type = "part"
 
 [[doc]]
-file = "OEBPS/chapter011.xhtml"
+file = "chapter011.xhtml"
 type = "part"
 
 [[doc]]
-file = "OEBPS/chapter017.xhtml"
+file = "chapter017.xhtml"
 type = "part"
 
 [[doc]]
-file = "OEBPS/chapter024.xhtml"
+file = "chapter024.xhtml"
 type = "part"
 
 [[doc]]
-file = "OEBPS/chapter030.xhtml"
+file = "chapter030.xhtml"
 type = "part"
 
 [[doc]]
-file = "OEBPS/chapter035.xhtml"
+file = "chapter035.xhtml"
 type = "part"
 
 [review]
-drop_ok = []
-note = ""
+drop_ok = ["blockquote.blockquote", "blockquote.epigraph", "blockquote.letter", "div.galley-rw", "h1.acknowledgements-title", "h1.chapter-number", "h1.chapter-title1", "h1.preface-titlea", "hr.decoration-rw", "p.blockquote-firstpara1", "p.blockquote-firstpara1a", "p.cen", "p.chapter-title", "p.copyright", "p.copyright-space", "p.copyright-space1", "p.copyright1", "p.dedication", "p.ind", "p.noindent", "p.space-break", "s.line-through", "section.backmatter-rw Acknowledgments-rw auto-rw page-open-left-rw", "section.body-rw Chapter-rw", "section.body-rw Chapter-rw auto-rw page-open-left-rw", "section.frontmatter-rw Dedication-rw auto-rw page-open-left-rw", "section.frontmatter-rw preface-rw auto-rw page-open-left-rw"]
+note = "出版社排版 class 只控制外观：章号与章名、题词居中、歌谣与便条段落、场景后首段、版权段，以及外层 section/galley 包装；结构已由映射规则表达"
 
 [book]
 theme_ext = ["novel"]
