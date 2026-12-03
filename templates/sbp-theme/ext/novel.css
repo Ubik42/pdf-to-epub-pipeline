@@ -11,3 +11,8 @@ p[class^="x-"][class$="-msg"],p[class^="x-"][class$="-msgout"]{font-family:var(-
 p[class^="x-"][class$="-msgout"]{text-align:right;margin:.5em 0 .5em 25%}
 /* 小说：报纸、杂志标题（p.x-<书>-headline） */
 p[class^="x-"][class$="-headline"]{font-family:var(--sans);font-weight:700;text-indent:0;margin:.2em 0}
+/* 小说：游戏系统提示、公告、成就（p.x-<书>-sys 整段，左侧竖线；p.x-<书>-sysc 居中的计时、楼层、数据行） */
+p[class^="x-"][class$="-sys"]{font-family:var(--sans);font-weight:600;font-size:.94em;text-indent:0;margin:0;padding:.15em 0 .15em .8em;border-left:3px solid color-mix(in srgb,currentColor 25%,transparent)}
+p[class^="x-"][class$="-sysc"]{font-family:var(--sans);font-weight:700;font-size:.94em;text-indent:0;text-align:center;margin:.6em 0}
+/* 小说：整段内心独白（p.x-<书>-thought，原书斜体段） */
+p[class^="x-"][class$="-thought"]{font-style:italic}

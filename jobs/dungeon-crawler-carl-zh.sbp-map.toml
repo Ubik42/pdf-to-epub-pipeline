@@ -1,0 +1,248 @@
+# 《地牢闯关者卡尔》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Calibre 转过的自出版 EPUB，OEBPS/partNNNN.xhtml，class 全是 class_sXX）：
+# 章号 h1.heading_s / heading_sah 是“[ 1 ]”，外层 div（class_s2h/s6/s2h1/s13）里常带一张章首手绘插图（div.class_s2d/s5z > img.class_s2b）；
+# 部名页 h1.heading_s5b“[ PART 1 ]”；场景分隔是一张横线图（div.class_s2cb > div.class_s2c > img.class_s2c1）；
+# 系统公告、成就、奖励、物品说明是粗体整段（class_s5/s11/s7c/s7g/sja/sja1/s2k2/sxd），楼层、计时、观看数居中粗体（class_s7/s8/ste/s2tz/s2k3）；
+# 斜体整段是内心独白（class_s10/s12）；行内 span.class_s4s 斜体、class_s4s1 粗体（系统词）、class_s4sc 首句小型大写。
+
+# ---- 章号与章首插图 ----
+# 章号文字被页码锚点 span 分成两段（“[ ”与“1 ]”），所以前后各用一条 sub。
+[[rule]]
+tag = "h1"
+class = "heading_s"
+sub = ['^\[\s*', '第']
+continue = true
+note = "章号“[ 1 ]”写作“第1章”：前半"
+
+[[rule]]
+tag = "h1"
+class = "heading_s"
+sub = ['\s*\]\s*$', '章']
+note = "章号：后半"
+
+[[rule]]
+tag = "h1"
+class = "heading_sah"
+sub = ['^\[\s*', '第']
+continue = true
+note = "同上（无插图的章）"
+
+[[rule]]
+tag = "h1"
+class = "heading_sah"
+sub = ['\s*\]\s*$', '章']
+
+[[rule]]
+tag = "h1"
+class = "heading_s5b"
+sub = ['^\[\s*', '']
+continue = true
+note = "部名“[ 第一部 ]”去掉方括号：前半"
+
+[[rule]]
+tag = "h1"
+class = "heading_s5b"
+sub = ['\s*\]\s*$', '']
+
+[[rule]]
+tag = "div"
+class = "class_s2h"
+unwrap = true
+note = "章首标题外层"
+
+[[rule]]
+tag = "div"
+class = "class_s6"
+unwrap = true
+
+[[rule]]
+tag = "div"
+class = "class_s2h1"
+unwrap = true
+
+[[rule]]
+tag = "div"
+class = "class_s13"
+unwrap = true
+
+[[rule]]
+tag = "div"
+class = "class_s2h2"
+unwrap = true
+
+[[rule]]
+tag = "div"
+class = "class_s2d"
+rename = "figure"
+note = "章首手绘插图"
+
+[[rule]]
+tag = "div"
+class = "class_s5z"
+rename = "figure"
+note = "章首手绘插图"
+
+[[rule]]
+tag = "div"
+class = "class_s5g"
+rename = "figure"
+note = "正文插图"
+
+# ---- 场景分隔 ----
+[[rule]]
+tag = "div"
+class = "class_s2cb"
+rename = "hr"
+flatten = true
+note = "横线图"
+
+# ---- 系统提示 ----
+[[rule]]
+tag = "p"
+class = "class_s5"
+set_class = "x-dcc-sys"
+note = "系统公告（粗体整段）"
+
+[[rule]]
+tag = "p"
+class = "class_s11"
+set_class = "x-dcc-sys"
+note = "系统提示、成就说明"
+
+[[rule]]
+tag = "p"
+class = "class_s7c"
+set_class = "x-dcc-sys"
+note = "新成就"
+
+[[rule]]
+tag = "p"
+class = "pcalibre class_s7c"
+set_class = "x-dcc-sys"
+
+[[rule]]
+tag = "p"
+class = "class_s7g"
+set_class = "x-dcc-sys"
+note = "新成就"
+
+[[rule]]
+tag = "p"
+class = "class_sja"
+set_class = "x-dcc-sys"
+note = "奖励（粗斜体）"
+
+[[rule]]
+tag = "p"
+class = "class_sja1"
+set_class = "x-dcc-sys"
+note = "物品名、技能名（粗斜体）"
+
+[[rule]]
+tag = "p"
+class = "class_s2k2"
+set_class = "x-dcc-sys"
+note = "物品、怪物名牌"
+
+[[rule]]
+tag = "p"
+class = "pcalibre class_sxd"
+set_class = "x-dcc-sys"
+note = "进入安全屋等提示（小型大写粗体）"
+
+[[rule]]
+tag = "p"
+class = "class_s7"
+set_class = "x-dcc-sysc"
+note = "楼层"
+
+[[rule]]
+tag = "p"
+class = "class_s8"
+set_class = "x-dcc-sysc"
+note = "计时、收藏数"
+
+[[rule]]
+tag = "p"
+class = "class_ste"
+set_class = "x-dcc-sysc"
+note = "距楼层坍塌"
+
+[[rule]]
+tag = "p"
+class = "class_s2tz"
+set_class = "x-dcc-sysc"
+note = "观看数"
+
+[[rule]]
+tag = "p"
+class = "class_s2k3"
+set_class = "x-dcc-sysc"
+note = "居中粗体提示"
+
+[[rule]]
+tag = "p"
+class = "class_s10"
+set_class = "x-dcc-thought"
+note = "内心独白（斜体整段）"
+
+[[rule]]
+tag = "p"
+class = "class_s12"
+set_class = "x-dcc-thought"
+note = "内心独白（斜体整段）"
+
+# ---- 行内 ----
+[[rule]]
+tag = "span"
+class = "class_s4s"
+rename = "em"
+
+[[rule]]
+tag = "span"
+class = "class_s4s1"
+rename = "strong"
+note = "行内系统词（粗体）"
+
+[[rule]]
+tag = "span"
+class = "class_s4sc"
+unwrap = true
+note = "首句小型大写"
+
+[[rule]]
+tag = "span"
+class = "class_s4sm"
+unwrap = true
+
+
+# ---- 文档 ----
+[[doc]]
+file = "OEBPS/part0002.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+
+[[doc]]
+file = "OEBPS/part0003.xhtml"
+type = "acknowledgments"
+title = "致谢"
+
+[[doc]]
+file = "OEBPS/part0004.xhtml"
+type = "epigraph"
+title = "题词"
+
+[[doc]]
+file = "OEBPS/part0006.xhtml"
+type = "part"
+
+[review]
+drop_ok = []
+note = ""
+
+[book]
+theme_ext = ["novel"]
+category = "Science Fiction / Apocalyptic"
+subjects = ["长篇小说", "科幻小说", "LitRPG", "喜剧"]
+description = "马特·丁尼曼的 LitRPG 小说。外星“辛迪加”一夜之间把地球改造成十八层的“世界地牢”，作为全银河直播的综艺节目。船舶电工卡尔只穿着平角内裤和前女友的洞洞鞋，抱着她的参赛波斯猫甜甜圈公主，跳进了地牢。个人学习中译稿。"
+cover = "cover.jpg"
