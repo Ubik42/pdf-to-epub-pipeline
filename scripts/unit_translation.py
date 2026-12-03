@@ -112,7 +112,11 @@ def main():
         return
     stems = a.stems or [p.stem[7:] for p in sorted((WORK / 'editing' / 'agent_batches').glob('source-*.json'))]
     for stem in stems:
-        batch, data, errors = validate(stem)
+        try:
+            batch, data, errors = validate(stem)
+        except FileNotFoundError as e:
+            print(json.dumps({'stem': stem, 'ok': False, 'errors': [str(e)]}, ensure_ascii=False))
+            continue
         if errors:
             print(json.dumps({'stem': stem, 'ok': False, 'errors': errors[:40], 'n_errors': len(errors)},
                              ensure_ascii=False, indent=1))
