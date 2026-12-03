@@ -65,3 +65,16 @@
 - Selfmade：unchanged、unchanged
 - Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
 - 旧成品备份：`work/funny-story-zh/archive/pre-sbp-2026-12-03`
+
+## 2026-12-03 交付（sbp_deliver.py）
+
+novel 扩展样式更新后重建
+
+- SBP 源：`work/funny-story-zh/source`
+- lint：合计：0 error，0 warning
+- epubcheck：0 fatal、0 error、0 warning
+- HTML：`work/funny-story-zh/exports/html-front`
+- EPUB：`D:\text\BookInbox\说来好笑（个人学习中译稿）--Emily Henry.epub`
+- Selfmade：unchanged、unchanged
+- Koodo：未登记 koodo_key（未进 Koodo；新书按 ingest_book.py 入库）
+- 旧成品备份：`work/funny-story-zh/archive/pre-sbp-2026-12-03`
