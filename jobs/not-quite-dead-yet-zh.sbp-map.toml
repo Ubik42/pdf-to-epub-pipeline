@@ -1,0 +1,238 @@
+# 《还没死透》中译稿 → SBP（sbp_from_job.py）。
+# 源文件特征（Penguin UK EPUB，EPUB/xhtml/）：part 文件两行 h2（星期、日期）；part001_01 是书名半句“还没……”；
+# 章 h2.chapter_number 只有阿拉伯数字；场景分隔只有段前留白（p.noindent_topspace）；
+# 911 通话记录是 table.dialogue_table（说话人 + 台词）；p.verse 是比利写的歌词；
+# 附录 FOR HER 是歌词全文（head_ib / heada_ib / no_indent_ib）。
+
+# ---- 部名页：星期为标题，日期为副标题 ----
+[[rule]]
+tag = "h2"
+file = "xhtml/part00[1-8].xhtml"
+text = '^(\d+月\d+日|十|[0-9])'
+rename = "p"
+set_type = "subtitle"
+note = "部名页第二行日期（10月31日……）"
+
+[[rule]]
+tag = "h2"
+parent = "section.part"
+rename = "h1"
+note = "部名：星期五……；part001_01 的“还没……”"
+
+# ---- 章 ----
+[[rule]]
+tag = "h2"
+class = "chapter_number"
+rename = "h1"
+sub = ['^\s*(\d+)\s*$', '第\g<1>章']
+note = "章号只有数字，目录中补“第…章”"
+
+[[rule]]
+tag = "h2"
+class = "chapter_title"
+rename = "h1"
+
+[[rule]]
+tag = "h2"
+class = "head_ib"
+rename = "h1"
+note = "附录歌名"
+
+[[rule]]
+tag = "h2"
+class = "heada_ib"
+rename = "p"
+set_type = "subtitle"
+note = "附录歌名下的说明"
+
+# ---- 杰特笔记里的删除线与下划线 ----
+[[rule]]
+tag = "span"
+class = "strikeout_italic"
+rename = "s"
+note = "划掉的词（chapter006-0013）"
+
+[[rule]]
+tag = "span"
+class = "u_italic"
+rename = "u"
+note = "加下划线的词"
+
+# ---- 911 通话记录 ----
+[[rule]]
+tag = "table"
+class = "dialogue_table"
+set_class = "x-nqdy-transcript"
+note = "911 通话记录：说话人 + 台词"
+
+# ---- 场景分隔：段前留白 ----
+[[rule]]
+tag = "p"
+class = "noindent_topspace"
+break_before = true
+note = "原书用段前留白分隔场景，改为 hr"
+
+# ---- 版权页（保留英文原文） ----
+[[rule]]
+tag = "p"
+file = "xhtml/copyright.xhtml"
+contains = "br"
+split_br = true
+note = "版权页多行"
+
+[[rule]]
+tag = "figure"
+class = "copyright_logo"
+drop = true
+note = "出版社标志"
+
+[[doc]]
+file = "xhtml/part001.xhtml"
+type = "part"
+title = "星期五　10月31日"
+
+[[doc]]
+file = "xhtml/part002.xhtml"
+type = "part"
+title = "星期日　11月2日"
+
+[[doc]]
+file = "xhtml/part003.xhtml"
+type = "part"
+title = "星期一　11月3日"
+
+[[doc]]
+file = "xhtml/part004.xhtml"
+type = "part"
+title = "星期二　11月4日"
+
+[[doc]]
+file = "xhtml/part005.xhtml"
+type = "part"
+title = "星期三　11月5日"
+
+[[doc]]
+file = "xhtml/part006.xhtml"
+type = "part"
+title = "星期四　11月6日"
+
+[[doc]]
+file = "xhtml/part007.xhtml"
+type = "part"
+title = "星期五　11月7日"
+
+[[doc]]
+file = "xhtml/part008.xhtml"
+type = "part"
+title = "星期六　11月15日"
+
+[[doc]]
+file = "xhtml/part001_01.xhtml"
+type = "part"
+keep_empty = true
+
+[[doc]]
+file = "xhtml/dedication.xhtml"
+type = "dedication"
+title = "献词"
+
+[[doc]]
+file = "xhtml/copyright.xhtml"
+type = "copyright-page"
+title = "版权页（原文）"
+lang = "en"
+
+[[doc]]
+file = "xhtml/about_the_author.xhtml"
+type = "contributors"
+
+[[doc]]
+file = "xhtml/appendix.xhtml"
+type = "appendix"
+
+[review]
+drop_ok = ["section.chapter", "section.part", "h2.chapter_number", "h1.chapter_number", "h1.chapter_title", "h1.head_ib",
+           "p.heada_ib", "p.no_indent", "p.noindent_topspace", "p.no_indent_ib", "p.no_indent_ib_1", "p.verse",
+           "p.dialogue_noindent", "p.dialogue_noindent1", "p.di_indent", "td.dialogue_speaker", "table.dialogue_table",
+           "span.small_caps_sans_b", "span.sans_b", "span.sans", "span.sans_i", "figure.image_full",
+           "p.center_content", "p.no_indent center_content", "body.copyright_page_left", "a.no_wrap", "figure.copyright_logo",
+           "section.dedication", "p.dedication", "s.strikeout_italic", "u.u_italic"]
+note = "首段、留白、歌词行、通话记录单元格的 class 只控制外观；通话记录保留为表格"
+
+[book]
+theme_ext = ["novel"]
+extensions = { "x-nqdy-transcript" = "911 通话记录表（说话人一栏 + 台词一栏）" }
+category = "Crime, Thrillers & Mystery / Thrillers"
+subjects = ["长篇小说", "悬疑小说", "惊悚小说"]
+description = "霍莉·杰克逊的悬疑小说。万圣节夜里，杰特·梅森被人用锤子砸伤头部，医生说颅内碎骨会在七天内引发致命动脉瘤。她拒绝手术，和儿时朋友比利用剩下的七天追查凶手。个人学习中译稿。"
+cover = "cover.jpg"
+
+# ---- 第32章末：杰特的手写信与遗嘱 ----
+# 原书 p388–p405 是 18 页手写信图片（英文手迹），信文只在第一页图片的英文 alt 中。中译本把信文译出排成正文，
+# 手迹图片删去（图中只有英文手写字，没有别的内容）。原 alt 中 “from Jet to his mom” 的 his 是 her 的笔误。
+[[rule]]
+tag = "figure"
+class = "image_full"
+file = "xhtml/chapter032.xhtml"
+drop = true
+note = "手写信图片：信文已由主会话译出，见下方 [[insert]]"
+
+[[insert]]
+file = "xhtml/chapter032.xhtml"
+after = "not0000234"
+basis = "原书 p388–p405 手写信图片及其 alt 全文；主会话对照图片核对后译出"
+html = '''
+<hr/>
+<blockquote>
+<p>亲爱的妈妈：</p>
+<p>对不起，我没赶上晚饭。我想我这会儿其实正在错过它。</p>
+<p>我想跟你道别，还想说些别的。那就说吧。</p>
+<p>对不起，我不是埃米莉。可我本来就不该是她。我花了好久才明白这一点，希望你也能明白。我这辈子一直在等，因为我想活的那个未来从来就不属于我。我这么做，是因为我想让你为我骄傲。哪怕就一次，听你说一句：“干得好，杰特。”我需要这句话，为它活着，我觉得这对我们俩都不健康。对不起。</p>
+<p>我大概到死也听不到你说一次为我骄傲了，不过没关系。我想，经过这个星期，因为这个星期，我本来会成为的那个人，你一定会为她骄傲。就算你不为她骄傲，我也为她骄傲。我们走了很远，她和我。</p>
+<p>你不必听我的，但我希望你能听。我觉得你这辈子花了很多时间怪别人。生活不公平、太难的时候，总是别人的错。这样也许能让你好受些，就像我总跟自己说我还有的是时间、还有的是“以后”，也让我好受些。有时候，正是这些拐杖在伤害我们。妈妈，如果你能为我做一件事，我希望你把这些都放下。你会觉得轻松很多。我就是。</p>
+<p>爱你。我也为你骄傲。</p>
+<p class="sbp-signature">杰特 xx</p>
+</blockquote>
+<blockquote>
+<p>亲爱的爸爸：</p>
+<p>我不知道从哪儿说起，那就从这里说起吧。你是我认识的最善良的人。我知道你大概不这么想——因为我们那对坏掉的肾——可我能做你的女儿，真的很幸运。你太善良了。有时候，也许善良过了头。你总想公平，从不想让人不高兴。可我觉得，有时候这反而让你做出不公平的选择，对你自己，或者对你身边的人。站队没关系。跟着你的心、跟着你的直觉走也没关系，不必只看什么是“公平”。你有时候可以从墙头上下来。多说几次“不”。你会好好的，我保证。我会看着你的。还有，记得吃那些Lotrel药片——我可不想你很快就来陪我，要很久很久以后。我是认真的。</p>
+<p>爱你，爸爸。</p>
+<p class="sbp-signature">杰特 xx</p>
+</blockquote>
+<blockquote>
+<p>亲爱的雷吉：</p>
+<p>我知道你是条狗，也知道你不识字。可我不能走之前不回答那个我老问你的问题。谁是好孩子？是你，雷吉。你就是那个好孩子。替我照顾好爸爸妈妈。</p>
+<p class="sbp-signature">爱你的，杰特 xx</p>
+</blockquote>
+<blockquote>
+<p>亲爱的索菲娅：</p>
+<p>你是个臭婊子。</p>
+<p class="sbp-signature">爱你的，杰特 xx</p>
+</blockquote>
+<blockquote>
+<p>亲爱的卢克：</p>
+<p>我觉得我们俩很像，你和我。或者说曾经很像。我们这辈子都在努力顶上埃米莉的位置，被她的影子压得喘不过气，拼命向爸妈证明我们也够好。对你来说，这变成了一件事：公司。对我来说，是很多件事，可我一件都没坚持到底，一件都没做完，总是自己拆自己的台。可是跟一个鬼魂比，我们怎么可能赢？又有什么意义？</p>
+<p>我问过你，拿到公司是不是终于能让你快乐，是不是拿到它以后，生活才能真正开始。你说那是唯一能让你快乐的事，最重要的事。我觉得你错了。就像我一直以来也错了。它不会让你快乐，可我怕你现在才听到这句话已经太晚了。生活不是为了证明什么，不是等着一切开始。它早就开始了，卢克，而你正在错过它。</p>
+<p>可在这一点上，我们也不一样。我觉得那样活着，我只伤害过我自己，可你伤害了别人，卢克。我知道你伤害了。我希望你停下来，希望你变好，可我不确定你知道该怎么做。对不起，我没法在那儿帮你看清。还有更重要的事。请不要再伤害任何人了。</p>
+<p class="sbp-signature">爱你的，杰特 xx</p>
+</blockquote>
+<blockquote>
+<p>亲爱的比利：</p>
+<p>我把你的信留到了最后，因为它最难写。其实，从某些方面说，它也最好写，因为你是那个让一切都变得容易的人，比利，你在哪儿，哪儿就是家。</p>
+<p>该跟你说的，我已经说了很多。可还有更多。我活了二十七年，都没有这个星期跟你在一起时活得这么多。真希望它能一直持续下去，永远不结束。</p>
+<p>我知道那首歌的事。我知道是你为我写的。我知道，比利。我也知道你觉得我永远不可能爱你，觉得我们不在同一页上。可是是这样的：我不知道我是不是爱你，是不是那种爱，还没到那一步，可我觉得我开始爱上你了。如果我知道坠落是什么感觉，我想我正在坠落。我知道你让我觉得安全，我知道你让我觉得自己有十英尺高。我知道你是我最好的朋友，一直都是。我觉得，要是我们有更多时间，我们会走到那一步的。我们一定会走到那一步。可我也觉得，要是我没有快死了，要是我们没有一起过这个星期，也许我永远都看不清。也许我会搬去波士顿，把你忘得一干二净。所以我也不知道这意味着什么。也许我们只是命里没有这一步。</p>
+<p>要活下去的人是你。那就好好活。可我要你答应我一件事。别害怕去爱别人，比利。还有——最重要的——别害怕被人爱回来。因为会有人爱你的，比利，我保证。而且她会比我更早明白过来。你得确保她对你好，因为你是世上最好的人。告诉她，我会盯着她的。</p>
+<p>所以，我想我要死在这里了，死在这间牢房里，而我们还没查出是谁杀了我。还没破我的谋杀案。也就是说我们失败了。也就是说这一整个星期都是白费时间。</p>
+<p>可是，如果我爱过其中的每一分钟，它真的算白费吗？</p>
+<p class="sbp-signature">爱你（我是认真的，我真的觉得我爱你）</p>
+<p class="sbp-signature">杰特 xx</p>
+</blockquote>
+<blockquote>
+<p>玛格丽特·“杰特”·梅森的遗嘱</p>
+<p>2025年11月7日</p>
+<p>我，玛格丽特·“杰特”·梅森，住在佛蒙特州伍德斯托克学院山路10号，宣布本文件为我的遗嘱，并撤销我以前所立的一切遗嘱附录。</p>
+<p>我把我账户里的全部钱款和其他一切个人财产留给亨利·林，让他能付眼睛手术的钱。</p>
+<p>我把我的福特F-150皮卡留给比利·芬尼，住址：佛蒙特州伍德斯托克中央街4号1B公寓。我知道他会好好待它的。</p>
+<p>去找新的星星吧，比利。</p>
+</blockquote>
+'''

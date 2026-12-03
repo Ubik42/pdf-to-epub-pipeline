@@ -116,6 +116,7 @@ keep_empty = true
 | `flatten` | 只保留纯文本 |
 | `sub`、`sub_prefix`、`sub_suffix` | 元素内文字替换；裁掉开头或结尾 |
 | `split_br` | 按 br 拆成多段 |
+| `break_before` | 在元素前插入场景分隔 `hr`（原书只用段前留白表示分隔时；前面已是 `hr` 或章标题时不插） |
 | `split_term` | “术语：释义”拆成 `dl`（值是分隔符集合） |
 | `merge_into_previous` | 并入上一段（原书换页切断的段落），中间的页码锚点移到上一段末尾 |
 | `figure_caption_next` | 与下一个指定元素合成 `figure`/`figcaption` |

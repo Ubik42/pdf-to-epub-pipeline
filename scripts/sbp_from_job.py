@@ -53,7 +53,7 @@ def main():
     lang = JOB.get('language', 'zh-CN')
     units = []
     for d in docs:
-        for u in C.prepare(d['name'], d['tree'], conf.get('rule', []), lang, pre_hook):
+        for u in C.prepare(d['name'], d['tree'], conf.get('rule', []), lang, pre_hook, conf=conf):
             # translated text is in the job language; only preserved originals keep English
             u['lang'] = 'en' if 'sbp-original' in (u['top'].get('class') or '') else lang
             units.append(u)

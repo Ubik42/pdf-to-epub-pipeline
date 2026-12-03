@@ -449,6 +449,13 @@ def _apply_rules(elements, rules, name, orig, redo):
                 for g in group:
                     box.append(g)
                 STATS['rules'][f'{i}:wrap'] += 1
+            if r.get('break_before'):
+                # a scene break the original shows only as extra space above a paragraph (p.noindent_topspace)
+                prev = el.getprevious()
+                if prev is not None and local(prev) not in ('hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header'):
+                    hr = etree.Element(q('hr'))
+                    el.addprevious(hr)
+                    STATS['rules'][f'{i}:break_before'] += 1
             if r.get('caption_for_next'):
                 # a label before its figure ("例1-1"): becomes the figcaption of the next figure,
                 # or wraps the next image-only block into a figure
@@ -1425,6 +1432,22 @@ def apply_inserts(body, inserts, name):
         ref_id = ins.get('before') or ins.get('after')
         ref = next((e for e in body.iter() if isinstance(e.tag, str) and e.get('id') == ref_id), None)
         if ref is None:
+            continue
+        if ins.get('html'):
+            # translated content the original carries only as an image (a handwritten letter): a fragment
+            # of block elements inserted after (or before) the reference element, in order
+            frag = etree.fromstring(f'<div xmlns="{XH}" xmlns:epub="http://www.idpf.org/2007/ops">'
+                                    f'{ins["html"]}</div>')
+            kids = [c for c in frag if isinstance(c.tag, str)]
+            anchor = ref
+            for c in kids:
+                c.tail = None
+                if ins.get('before'):
+                    ref.addprevious(c)
+                else:
+                    anchor.addnext(c)
+                    anchor = c
+            STATS['inserted'][f'{k}'] += 1
             continue
         new = etree.Element(q(ins.get('tag', 'p')))
         new.text = ins.get('text', '')

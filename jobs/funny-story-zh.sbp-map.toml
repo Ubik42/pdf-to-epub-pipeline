@@ -75,6 +75,11 @@ drop = true
 note = "出版社标志"
 
 [[doc]]
+file = "xhtml/dedication.xhtml"
+type = "dedication"
+title = "献词"
+
+[[doc]]
 file = "xhtml/copyright.xhtml"
 type = "copyright-page"
 title = "版权页（原文）"
