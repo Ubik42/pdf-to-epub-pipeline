@@ -91,3 +91,7 @@ require_reader_smoke_test = true
 - Selfmade：unchanged、unchanged
 - Koodo：书号 1790706774649 已修订为本次 EPUB
 - 旧成品备份：`work/rig-it-right-3-zh/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 书库合并
+
+一本书只留一条书目和一个 Koodo 阅读入口，入口为本书成品（obsidian-book-library）。书名改为「Rig It Right!（第3版·个人学习中译稿）」；英文原版 PDF 的 Koodo 书号 1791095319470 已移入回收站，原件留在 sources/。

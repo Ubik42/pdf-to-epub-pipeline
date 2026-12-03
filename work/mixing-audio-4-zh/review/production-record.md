@@ -69,3 +69,7 @@ full_word_by_word_source_proofread = false
 - 旧成品备份：`work/mixing-audio-4-zh/archive/pre-sbp-2026-12-02`
 
 - 补记：上条交付的 Koodo 修订因自动化启动偶发错误失败，随即重跑 `koodo_revise_book.mjs --apply` 成功（书号 1790702004707）。
+
+## 2026-12-02 书库合并
+
+一本书只留一条书目和一个 Koodo 阅读入口，入口为本书成品（obsidian-book-library）。书名改为「混音指南（第4版）」；原始 PDF 的 Koodo 书号 1791095312597 已移入回收站，原件留在 sources/。

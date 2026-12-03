@@ -24,7 +24,9 @@
 .venv\Scripts\python.exe scripts\sync_selfmade.py --apply
 ```
 
-EPUB 额外顺序：候选通过全部要求（含 WORKFLOW 的书目元信息与封面核验）→ 备份并更新 BookInbox → 维护 Selfmade → 按 `koodo_key` 修订 Koodo → 维护原始书目与阅读对应（同源成品不另建书目、不重复导入）→ 核对 EPUB/Koodo/Obsidian 的书名、作者、版本与封面 → 保存报告。Koodo 修订保持稳定书目键和注释，先备份数据库、EPUB 及解析缓存；阅读位置可能失效，不承诺无损恢复。
+一本书在书库只有一条书目、一个 Koodo 阅读入口，入口指向本工程的成品。制作用的原始 PDF 只归档在 `work/<id>/sources/`，不单独导入 Koodo；已经导入的，首次交付时按 obsidian-book-library 合并（原件书号登记到 `catalog_policy.json` 的 `derived_formats` 后移入 Koodo 回收站；原件书号上已有总结时，把 `koodo_key` 设为原件书号，由修订换成成品）。
+
+EPUB 额外顺序：候选通过全部要求（含 WORKFLOW 的书目元信息与封面核验）→ 备份并更新 BookInbox → 维护 Selfmade → 按 `koodo_key` 修订 Koodo → 维护书目与阅读入口的对应（同源成品不另建书目、不重复导入）→ 核对 EPUB/Koodo/Obsidian 的书名、作者、版本与封面 → 保存报告。Koodo 修订保持稳定书目键和注释，先备份数据库、EPUB 及解析缓存；阅读位置可能失效，不承诺无损恢复。
 
 ## 发布（只在用户明确指定时）
 

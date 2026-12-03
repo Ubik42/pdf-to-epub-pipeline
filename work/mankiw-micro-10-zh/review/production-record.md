@@ -45,3 +45,7 @@
 - Selfmade：unchanged、unchanged
 - Koodo：书号 1791134949804 已修订为本次 EPUB
 - 旧成品备份：`work/mankiw-micro-10-zh/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 书库合并
+
+一本书只留一条书目和一个 Koodo 阅读入口，入口为本书成品（obsidian-book-library）。书名改为「经济学原理（第10版）：微观经济学分册」；同一译本的下载 EPUB（Koodo 书号 1791132300427）已移入回收站。

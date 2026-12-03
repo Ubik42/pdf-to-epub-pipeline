@@ -32,3 +32,7 @@ reader_verified = true
 - Selfmade：unchanged、unchanged
 - Koodo：书号 1791135292087 已修订为本次 EPUB
 - 旧成品备份：`work/mankiw-macro-10-zh/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 书库合并
+
+一本书只留一条书目和一个 Koodo 阅读入口，入口为本书成品（obsidian-book-library）。书名改为「经济学原理（第10版）：宏观经济学分册」；原始 PDF 的 Koodo 书号 1791135270307 已移入回收站，原件留在 sources/。

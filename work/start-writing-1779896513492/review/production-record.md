@@ -47,3 +47,7 @@ reader_verified = true
 - Selfmade：unchanged、unchanged
 - Koodo：未登记 koodo_key（确认原书书号后写入 [paths] koodo_key）
 - 旧成品备份：`work/start-writing-1779896513492/archive/pre-sbp-2026-12-02`
+
+## 2026-12-02 书库合并
+
+一本书只留一条书目和一个 Koodo 阅读入口，入口为本书成品（obsidian-book-library）。原 PDF 书号 1779896513492 修订为本书 EPUB（koodo_key 改为该书号，AI 总结不变），书名改为「开始写吧！科幻、奇幻、惊悚小说创作」。
