@@ -4,7 +4,7 @@
 # 场景分隔 hr.secbreak；四个部名页（part01–04）只有一张罗马石门整页图（门楣刻拉丁格言，门内写 PART I 等），没有文字；
 # part04_sub01/02 是“同步”部分的两段平行正文，开头相同，各以一枚三曲枝图案（p.imagech）起头，原书没有标题；
 # 卷首等级表 fm01 是 table；书末人物、术语、地名三表是 dl（dt.gterm / dd.gdata）；
-# 维图斯古文铭刻在 blockquote（ch40 居中 p.center5，part04_sub01 p.blockno）；刻在皮肤上的字母是 p.center1。
+# 韦图斯古文铭刻在 blockquote（ch40 居中 p.center5，part04_sub01 p.blockno）；刻在皮肤上的字母是 p.center1。
 
 # ---- 章号与章首 ----
 [[rule]]
@@ -123,13 +123,13 @@ note = "“同步”两段正文开头的三曲枝图案"
 tag = "blockquote"
 class = "blockquotec"
 set_class = "x-wotm-inscription"
-note = "维图斯古文铭刻（居中）"
+note = "韦图斯古文铭刻（居中）"
 
 [[rule]]
 tag = "blockquote"
 class = "blockquote"
 set_class = "x-wotm-inscription"
-note = "维图斯古文铭刻"
+note = "韦图斯古文铭刻"
 
 [[rule]]
 tag = "p"
