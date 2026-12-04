@@ -45,7 +45,7 @@ received_from = 'D:\Downloads\<文件>.pdf'       # 用户给的原始位置，�
 
 [processing]
 route = "layout"                               # epub | epub-translation | layout | score | sbp-reconvert
-translator = "Claude 直接读译：主会话译样章，其余由同模型子代理并行"   # 英文书；如实写
+translator = "Claude 直接读译：主会话译样章，其余由同模型子代理分批"   # 英文书；如实写
 remote_upload = false
 deliver = true                                 # false：测试样书，不交付、不建书库链接
 regress = true                                 # false：不进 SBP 回归（sbp_regress.py），须在制作记录写明原因

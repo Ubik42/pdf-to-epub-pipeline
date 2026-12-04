@@ -43,9 +43,9 @@
 
 旧书的文字层 PDF 路线（`scripts/legacy/agent_translation.py`、`agent-translations.jsonl`，`producer` 曾写 `codex_current_assistant`）只用于复查历史记录，新书不用。
 
-## 同模型子代理并行译写
+## 同模型子代理分批译写
 
-长书可以按章分给同一模型（Claude）的子代理并行直接译写，前提与主会话译写相同：逐段读原文、直接写中文、回读核对，不调用外部翻译服务、API 或本地小模型。2026-11-22《电影与游戏制作管线基础》经用户同意首次采用。
+长书可以按章分批交给同一模型（Claude）的子代理直接译写，前提与主会话译写相同：逐段读原文、直接写中文、回读核对，不调用外部翻译服务、API 或本地模型。**一次只运行一个子代理，书与书之间串行**；上一批导入核对后再派下一批。
 
 1. 主会话先建 `editing/glossary.md`（术语与格式约定），并亲自译一章作样章。
 2. 主会话写 `editing/TRANSLATOR_BRIEF.md`：输入批次、输出分片格式、内联标签规则、特殊文档（术语表、索引）规则、校验命令、回报格式。每个子代理只读这份说明、术语表、样章和自己的批次。PDF 书从模板 `templates/layout-translator-brief.md` 开始写。
@@ -57,6 +57,4 @@
 
 ## 旧路线追溯
 
-`translate_native.py` 使用Qwen3-4B生成Rig初稿；`refine_native.py edit` 使用Qwen3.5-9B做2,977单元全书模型对照校订。模型检查出现大量误报，当时的助手另核标题和确认疑点并修订了一部分。此过程不是当前助手完整重译；旧命令保留用于历史追溯，不是新书默认流程。不要重新运行它们覆盖直接译稿。
-
-`translate_native.py`及`refine_native.py`的旧模型命令默认拒绝执行；用户明确授权例外时才能加 `--legacy-model-route`，不能为了速度自行加开关。提取/构建不受该旧模型开关影响。
+Rig 一书早期用 `translate_native.py`、`refine_native.py`（本地 Qwen 模型）出过初稿，已被直接读译版本取代；这两个脚本只保留追溯，不再运行。
