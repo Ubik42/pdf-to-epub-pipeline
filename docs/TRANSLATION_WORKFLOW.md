@@ -57,4 +57,4 @@
 
 ## 旧路线追溯
 
-Rig 一书早期用 `translate_native.py`、`refine_native.py`（本地 Qwen 模型）出过初稿，已被直接读译版本取代；这两个脚本只保留追溯，不再运行。
+Rig 一书早期用 `translate_native.py`、`refine_native.py`（本地 Qwen 模型）出过初稿，已被直接读译版本取代；这两个脚本只保留追溯；模型文件和 llama.cpp 已于 2026-12-04 删除，脚本不能再运行。
