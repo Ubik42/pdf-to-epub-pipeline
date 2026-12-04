@@ -1,6 +1,6 @@
 # 严格语义书籍规范（SBP）v0.6
 
-> 状态：工作草案，本工程内容层的现行规则。设计理由见 [SEMANTIC_BOOK_PROFILE_OUTLINE](drafts/SEMANTIC_BOOK_PROFILE_OUTLINE.md)；转换、检查与构建工具见 [SBP_PIPELINE](SBP_PIPELINE.md)。检查工具 `scripts/sbp_lint.py` 的 `--list-rules` 输出与第 10 节一致。
+> 状态：工作草案，本工程内容层的现行规则。转换、检查与构建工具见 [SBP_PIPELINE](SBP_PIPELINE.md)。检查工具 `scripts/sbp_lint.py` 的 `--list-rules` 输出与第 10 节一致。
 >
 > 本规范只规定内容的语义结构。视觉表现由主题负责（本工程见 [PRESENTATION](PRESENTATION.md)），打包由构建器负责（第 10 节）。
 >
