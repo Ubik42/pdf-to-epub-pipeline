@@ -3,8 +3,8 @@
 Usage: python scripts/sbp_sync_public.py [--public D:/Text/_tools/semantic-book-profile]
 
 Copies tools (paths rewritten), theme CSS, spec/SBP_SPEC.md and spec/PIPELINE.md (links
-rewritten, workbench-only lines removed). The public repo's html_shell.py, reader.js, README, RATIONALE and
-examples are maintained there. Afterwards rebuild examples in the public repo and review `git diff` there.
+rewritten, workbench-only lines removed). The public repo's html_shell.py, reader.js, README and RATIONALE are
+maintained there. Afterwards review `git diff` there.
 Fails if a copied file still mentions workbench paths or private book folders.
 """
 import argparse
