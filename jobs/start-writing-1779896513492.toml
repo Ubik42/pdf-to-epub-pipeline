@@ -20,7 +20,7 @@ translation_provenance = "published_chinese_translation"
 direct_codex_full_translation = false
 route = "sbp-reconvert"
 [paths]
-html = 'work/start-writing-1779896513492/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
+html = 'work/start-writing-1779896513492/exports/html-front/index.html'
 selfmade_html_name = '开始写吧！科幻、奇幻、惊悚小说创作（HTML）'
 work = 'work/start-writing-1779896513492'
 publish_epub = 'D:/text/BookInbox/开始写吧！科幻、奇幻、惊悚小说创作（自制EPUB）.epub'

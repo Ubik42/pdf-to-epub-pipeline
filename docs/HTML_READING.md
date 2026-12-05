@@ -15,7 +15,7 @@ HTML 使用已核对的内容，不重新推断原文。新书的内容先整理
 
 ## 默认模板 html-book
 
-模板文件：`templates/html-book/reader.css`、`reader.js`（外壳由 `scripts/html_shell.py` 生成）。构建入口：`scripts/sbp_build.py work/<id>/source --format html [--front work/<id>/editing/front.html]`；不给 `--front` 时，首页由 book.toml 和书名页生成。2026-11-28 以前的书由 `scripts/legacy/build_html.py --job jobs/<id>.toml` 构建，修订这些书时先用 `sbp_from_job.py` 转成 SBP 源。
+模板文件：`templates/html-book/reader.css`、`reader.js`（外壳由 `scripts/html_shell.py` 生成）。构建入口：`scripts/sbp_build.py work/<id>/source --format html [--front work/<id>/editing/front.html]`；不给 `--front` 时，首页由 book.toml 和书名页生成。2026-11-28 以前的书已全部转成 SBP 源。
 
 输出结构：
 
@@ -42,7 +42,7 @@ exports/html-front/
 
 现行做法：这些书已用 `sbp_from_job.py` 或 `sbp_from_epub.py` 转成 SBP 源（路线 `sbp-reconvert`），HTML 由 `sbp_deliver.py` 构建。下文只说明旧成品的来历。
 
-当时已经交付过 EPUB 的书，用 `scripts/legacy/epub_to_html.py --epub <BookInbox 成品> --out work/<id>/exports/html-front --title <书名>` 生成 HTML，不重新阅读或译写：
+当时已经交付过 EPUB 的书，用旧脚本 `epub_to_html.py`（2026-12-05 已删除）从 BookInbox 成品生成 HTML，不重新阅读或译写：
 
 - EPUB 原样解包到输出目录，每个 spine 文档旁生成同名 `.html`，图片、样式和书内链接的相对路径不变；封面页和 EPUB 目录页并入首页。
 - 书内 CSS 改写为 `.book` 作用域，保留原书的标题、专栏、公式（MathML）和表格样式；阅读器外壳、目录、字号、主题和图片放大来自 `templates/html-book/`。
@@ -56,6 +56,6 @@ exports/html-front/
 
 助手先选真实复杂样章（含图、专栏、列表、脚注），检查 1400px 宽屏和约 1000px 桌面窗口、目录展开与收起、图片放大、主题和字号，实际查看截图并测量正文宽度。用户已授权整书时，样章通过后直接扩展全书。
 
-整书完成后，`sbp_lint.py` 检查内容结构，`sbp_deliver.py` 构建并检查 EPUB，`node scripts/sbp_render_review.mjs work/<id>` 渲染 HTML 阅读版的全部文档并报告断图与溢出（结果在 `review/render/manifest.json`）。旧链的 `scripts/legacy/html_qa.py` 只用于 2026-11-28 以前的 HTML 成品。视觉检查按 VISUAL_QA。目录能跳转和图片能加载只证明功能；助手另外判断行长、图片清晰度、留白与图文关系。
+整书完成后，`sbp_lint.py` 检查内容结构，`sbp_deliver.py` 构建并检查 EPUB，`node scripts/sbp_render_review.mjs work/<id>` 渲染 HTML 阅读版的全部文档并报告断图与溢出（结果在 `review/render/manifest.json`）。视觉检查按 VISUAL_QA。目录能跳转和图片能加载只证明功能；助手另外判断行长、图片清晰度、留白与图文关系。
 
 本地预览可直接打开文件；需要浏览器工具检查时，用 `python -m http.server` 在 `exports/html-front` 起本地服务。

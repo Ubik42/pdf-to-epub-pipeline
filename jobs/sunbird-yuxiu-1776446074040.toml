@@ -23,7 +23,7 @@ direct_codex_full_translation = false
 ocr_backend = "local_mineru_standard"
 route = "sbp-reconvert"
 [paths]
-html = 'work/sunbird-yuxiu-1776446074040/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
+html = 'work/sunbird-yuxiu-1776446074040/exports/html-front/index.html'
 selfmade_html_name = '太阳鸟--郁秀（HTML）'
 work = 'work/sunbird-yuxiu-1776446074040'
 publish_epub = 'D:/text/BookInbox/太阳鸟--郁秀--2000年版.epub'

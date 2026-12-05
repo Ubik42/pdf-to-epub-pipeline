@@ -29,15 +29,12 @@ continuous_chapter_reflow = true
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/rig-it-right-3-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
+html = 'work/rig-it-right-3-zh/exports/html-front/index.html'
 selfmade_html_name = 'Rig It Right!：Maya 动画绑定概念（第3版）（HTML）'
 work = 'work/rig-it-right-3-zh'
-source_json = 'work\rig-it-right-3-zh\source.json'
 translations = 'work\rig-it-right-3-zh\agent-translations.jsonl'
 historical_translations = 'work\rig-it-right-3-zh\edited-translations.jsonl'
-structured_json = 'work\rig-it-right-3-zh\structured.json'
 manual_corrections = 'work\rig-it-right-3-zh\manual-corrections.jsonl'
-draft_epub = 'work\rig-it-right-3-zh\direct-revision-complete.epub'
 publish_epub = 'D:\text\BookInbox\Rig It Right!：Maya 动画绑定概念（第3版）--Tina OHailey--中译校对稿.epub'
 koodo_key = "1790706774649"
 selfmade_name = 'Rig It Right!：Maya 动画绑定概念（第3版）.epub'

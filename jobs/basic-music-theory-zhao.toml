@@ -25,7 +25,7 @@ remote_upload = false
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/basic-music-theory-zhao/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
+html = 'work/basic-music-theory-zhao/exports/html-front/index.html'
 selfmade_html_name = '基本乐理教程（赵小平）（HTML）'
 work = 'work/basic-music-theory-zhao'
 candidate_epub = 'work\basic-music-theory-zhao\exports\basic-music-theory-zhao-reflow.epub'

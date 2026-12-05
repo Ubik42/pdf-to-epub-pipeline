@@ -54,6 +54,9 @@ const cover=coverRun.stdout;
 
 const backup=path.join(work,'archive','library-before-'+Date.now());
 fs.mkdirSync(backup,{recursive:true});
+// 只保留最近一次修订前的书库备份
+for(const old of fs.readdirSync(path.dirname(backup)))
+  if(old.startsWith('library-before-')&&path.join(path.dirname(backup),old)!==backup)fs.rmSync(path.join(path.dirname(backup),old),{recursive:true,force:true});
 fs.writeFileSync(path.join(backup,'original-book.json'),JSON.stringify(before,null,2));
 const dbBackup=spawnSync(python,['-c','import sqlite3,sys; a=sqlite3.connect(sys.argv[1]); b=sqlite3.connect(sys.argv[2]); a.backup(b); b.close(); a.close();',
   path.join(library,'config/books.db'),path.join(backup,'books.db')],{encoding:'utf8'});

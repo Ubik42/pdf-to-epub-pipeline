@@ -83,7 +83,7 @@ SBP 语义源（`work/<id>/source/`）是两种输出的唯一内容来源：内
 
 本机路径（书库目录、epubcheck、Java、Playwright）集中在 `config/local.toml`，脚本不写死。
 
-`scripts/legacy/` 存放 SBP 之前的旧链（`native_book.py`、`agent_translation.py`、`build_html.py`、`build_epub.py`、`epub_to_html.py` 等）和单书适配器（`adler_*`、`mankiw_*`、`basic_music_*`、`sunbird_*`、`art_rigging*` 等）。它们只用于复查旧书的历史产物，新任务不使用；旧书重做一律经 `sbp_from_epub.py` 转为 SBP。确实需要专用处理时，先在通用入口加选项或映射表规则，不新建单书脚本。
+SBP 之前的旧链脚本（`scripts/legacy/`）和旧书的中间数据已于 2026-12-05 删除；`sbp-reconvert` 旧书的任务目录只留原件、成品、制作记录和最近一次书库备份。旧书重做一律经 `sbp_from_epub.py` 转为 SBP。确实需要专用处理时，先在通用入口加选项或映射表规则，不新建单书脚本。
 
 ## 状态记录
 

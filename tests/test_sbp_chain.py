@@ -1,7 +1,6 @@
 """Small sample tests for the current chain: job config, book metadata, page assembly, conversion, lint.
 
-    python -m unittest discover -s tests            # current chain
-    python -m unittest discover -s tests/legacy     # old chain (scripts/legacy)
+    python -m unittest discover -s tests
 """
 import sys
 import tempfile

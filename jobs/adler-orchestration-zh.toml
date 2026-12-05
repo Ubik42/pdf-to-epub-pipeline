@@ -15,7 +15,7 @@ source_sha256 = "b961b83bb70de805f58c295502bba00aa18c2d2ce7bbdb236b15218b7109a70
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/adler-orchestration-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
+html = 'work/adler-orchestration-zh/exports/html-front/index.html'
 selfmade_html_name = '配器法教程（第三版·上下册）（HTML）'
 publish_epub = 'D:\text\BookInbox\配器法教程（第三版·上下册）--塞缪尔·阿德勒--自制校对稿.epub'
 koodo_key = "1781346553329"

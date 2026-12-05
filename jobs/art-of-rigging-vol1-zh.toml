@@ -27,13 +27,10 @@ continuous_chapter_reflow = true
 route = "sbp-reconvert"
 
 [paths]
-html = 'work/art-of-rigging-vol1-zh/exports/html-front/index.html' # converted from publish_epub by scripts/legacy/epub_to_html.py (2026-11-22)
+html = 'work/art-of-rigging-vol1-zh/exports/html-front/index.html'
 selfmade_html_name = '绑定的艺术：第一卷（The Art of Rigging）（HTML）'
 work = 'work/art-of-rigging-vol1-zh'
-source_json = 'work\art-of-rigging-vol1-zh\source.json'
-structured_json = 'work\art-of-rigging-vol1-zh\structured.json'
 translations = 'work\art-of-rigging-vol1-zh\agent-translations.jsonl'
-draft_epub = 'work\art-of-rigging-vol1-zh\candidate.epub'
 publish_epub = 'D:\text\BookInbox\绑定的艺术：第一卷--Kiaran Ritchie 等--中译校对稿.epub'
 koodo_key = "1790994661362"
 selfmade_name = '绑定的艺术：第一卷（The Art of Rigging）.epub'

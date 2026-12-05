@@ -41,7 +41,7 @@
 
 扫描书先建立可信逐页原文证据（版面块 + 原页图），再进入同样的直接译写流程，不能只读OCR文字而不核对原页；OCR 漏检或读错的原文按原页补写（`data-en`）。原书术语、引用和不确定内容不确定时留下明确校勘事项，不胡编补齐。
 
-旧书的文字层 PDF 路线（`scripts/legacy/agent_translation.py`、`agent-translations.jsonl`，`producer` 曾写 `codex_current_assistant`）只用于复查历史记录，新书不用。
+旧书的文字层 PDF 路线已停用，脚本已删除；任务目录里的 `agent-translations.jsonl`（`producer` 曾写 `codex_current_assistant`）只作译写历史保留。
 
 ## 同模型子代理分批译写
 
