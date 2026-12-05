@@ -1,8 +1,8 @@
-"""Sync the SBP spec, tools, theme and public-domain maps from this workbench to the public repository.
+"""Sync the SBP spec, tools, and theme from this workbench to the public repository.
 
 Usage: python scripts/sbp_sync_public.py [--public D:/Text/_tools/semantic-book-profile]
 
-Copies tools (paths rewritten), theme CSS, public-domain maps, spec/SBP_SPEC.md and spec/PIPELINE.md (links
+Copies tools (paths rewritten), theme CSS, spec/SBP_SPEC.md and spec/PIPELINE.md (links
 rewritten, workbench-only lines removed). The public repo's html_shell.py, reader.js, README, RATIONALE and
 examples are maintained there. Afterwards rebuild examples in the public repo and review `git diff` there.
 Fails if a copied file still mentions workbench paths or private book folders.
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['sbp_lint.py', 'sbp_convert.py', 'sbp_from_epub.py', 'sbp_build.py', 'sbp_coverage.py', 'sbp_cover.py']
 THEME = ['sbp.css', 'epub-base.css']
-PUBLIC_MAPS = ['nahan-lu-xun.sbp-map.toml', 'frankenstein-shelley.sbp-map.toml', 'shared/gutenberg.sbp-map.toml']
+PUBLIC_MAPS = []  # 公开仓库不再带示范书（2026-12-05）
 PRIVATE = re.compile(r'zlib|ebook-workbench|BookInbox|Selfmade|Anna.s Archive|sbp_from_job|[A-Z]:[\\/]Users', re.I)
 
 
