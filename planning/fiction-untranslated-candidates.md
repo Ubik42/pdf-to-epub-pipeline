@@ -24,13 +24,11 @@
 | 1 | Kristin Hannah, *The Women*（2024） | 历史（越战女护士） | 2024 美国销量第一（约 150 万册）；GR 2024 历史类冠军 | 约 480 页 | 简体豆瓣无；繁体未查到 |
 | 2 | Matt Dinniman, *Dungeon Crawler Carl*（系列，2020–） | LitRPG / 科幻奇幻 | GR 76 万评分 4.40；第 8 册 NYT 第 1、GR 2026 科幻冠军；已改编剧集 | 第 1 册约 450 页，系列 8 册 | 简繁确认无 |
 | 3 | Emily Henry, *Funny Story*（2024）、*Great Big Beautiful Life*（2025） | 当代言情 / 浪漫喜剧 | GR 2024、2025 言情类冠军（17.9 万、11.7 万票） | 约 400 页 | 简体确认无；繁体未查到 |
-| 4 | SenLinYu, *Alchemised*（2025） | 黑暗奇幻言情 | GR 2025 新人奖冠军（16.5 万票）、浪漫奇幻第 2；GR 40 万评分 | 1040 页（大部头） | 简繁确认无 |
 | 5 | James Islington, *The Will of the Many*（2023） | 史诗奇幻（学院、权谋） | GR 30.6 万评分 4.55 | 640 页 | 简繁确认无 |
 | 6 | Taylor Jenkins Reid, *Atmosphere*（2025） | 历史 / 爱情 | GR 2025 历史类冠军（25.5 万票） | 352 页 | 简体豆瓣只有英文版；繁体未查到 |
 | 7 | Virginia Evans, *The Correspondent*（2025） | 文学（书信体） | 2026 女性小说奖；2026 精装小说榜第 1 | 约 290 页 | 豆瓣只有英文版 |
 | 8 | Rachel Gillig, *The Knight and the Moth*（2025） | 哥特浪漫奇幻 | PW 精装小说榜第 1；GR 34 万评分 | 400 页 | 简繁确认无 |
 | 9 | Abby Jimenez, *Just for the Summer*（2024） | 浪漫喜剧 | GR 2024 言情第 2（14.1 万票） | 约 400 页 | 未查到（博客來、三民只有英文版） |
-| 10 | Callie Hart, *Quicksilver*（2024） | 浪漫奇幻 | GR 104 万评分 | 624 页 | 繁体确认无；简体只有代理推介（暂名《闪银》），无出版 |
 | 11 | Holly Jackson, *Not Quite Dead Yet*（2025） | 悬疑 | GR 2025 悬疑冠军（7.7 万票） | 约 440 页 | 简繁未查到 |
 | 12 | Freida McFadden, *The Tenant*（2025） | 心理惊悚 | GR 2025 悬疑第 2；作者为英国 2024–2025 最畅销小说作者 | 约 320 页 | 简繁未查到 |
 
@@ -136,4 +134,4 @@ python scripts/new_job.py "D:/Downloads/<文件>.epub" --id <id> --title "<中�
 - Goodreads Choice：[2025 言情](https://www.goodreads.com/choiceawards/best-romance-books-2025)、[2025 浪漫奇幻](https://www.goodreads.com/choiceawards/best-romantasy-books-2025)、[2025 奇幻](https://www.goodreads.com/choiceawards/best-fantasy-books-2025)、[2025 科幻](https://www.goodreads.com/choiceawards/best-science-fiction-books-2025)、[2025 小说](https://www.goodreads.com/choiceawards/best-fiction-books-2025)、[2025 历史](https://www.goodreads.com/choiceawards/best-historical-fiction-books-2025)、[2025 获奖公告](https://www.goodreads.com/blog/show/3030-meet-the-winners-of-the-2025-goodreads-choice-awards)
 - [2025 Hugo：The Tainted Cup](https://global.penguinrandomhouse.com/announcements/the-2025-hugo-awards-the-tainted-cup-wins-best-novel/)
 - [Goodreads 2025 悬疑](https://www.goodreads.com/choiceawards/best-mystery-thriller-books-2025)、[2025 恐怖](https://www.goodreads.com/choiceawards/best-horror-books-2025)、[豆瓣 McFadden 丛书（华龄）](https://book.douban.com/series/72149)
-- 中文版证据：[豆瓣 Dungeon Crawler Carl](https://book.douban.com/subject/37089507/)、[豆瓣 Alchemised](https://book.douban.com/subject/37493123/)、[豆瓣《瑪瑙風暴》](https://book.douban.com/subject/38469720/)、[光磊版权 Powerless 推介](https://www.bardonchinese.com/book/3412)
+- 中文版证据：[豆瓣 Dungeon Crawler Carl](https://book.douban.com/subject/37089507/)、[豆瓣《瑪瑙風暴》](https://book.douban.com/subject/38469720/)、[光磊版权 Powerless 推介](https://www.bardonchinese.com/book/3412)
