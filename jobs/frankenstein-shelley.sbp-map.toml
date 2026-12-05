@@ -9,6 +9,7 @@ title = "Frankenstein; or, The Modern Prometheus"
 language = "en"
 creators = [{ name = "Mary Wollstonecraft Shelley", role = "aut" }]
 date = "1831"
+publisher = "Henry Colburn and Richard Bentley"
 source = "Project Gutenberg #42324 (photo-reprint of the 1831 edition), restructured with the SBP pipeline"
 privacy = "public-domain"
 identifier = "urn:sbp:frankenstein-shelley:2026"

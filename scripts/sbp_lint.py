@@ -266,8 +266,8 @@ class Linter:
         if cover and (not (self.src / cover).is_file() or Path(cover).suffix.lower() not in ('.jpg', '.jpeg', '.png')):
             self.add('SBP-PKG-009', 'book.toml', detail=f'cover = {cover}')
         cat = book.get('category')
-        if cat:
-            tsv = Path(__file__).resolve().parents[1] / 'docs' / 'zlib-categories.tsv'
+        tsv = Path(__file__).resolve().parents[1] / 'docs' / 'zlib-categories.tsv'
+        if cat and tsv.is_file():
             names = set()
             for line in tsv.read_text(encoding='utf-8').splitlines()[1:]:
                 _, top, sub = line.split('	')

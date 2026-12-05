@@ -9,6 +9,7 @@ title = "吶喊"
 language = "zh-Hant"
 creators = [{ name = "魯迅", role = "aut" }]
 date = "1923"
+publisher = "新潮社"
 source = "Project Gutenberg #27166（Han Huei Haung 制作），经 SBP 流水线重排；正文对照维基文库修正转码乱字与缺字，逐条记录在 SBP 映射表 nahan-lu-xun.sbp-map.toml 的 [[replace]] 中"
 identifier = "urn:sbp:nahan-lu-xun:2026"
 privacy = "public-domain"
