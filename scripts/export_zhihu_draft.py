@@ -1,8 +1,8 @@
 """Export chapters of a finished HTML reading edition as Zhihu draft material.
 
 Run only when the user explicitly names the chapters to send to Zhihu. Output follows the
-social-platform-publisher convention: one Markdown file per chapter in D:/Obsidian/Work/分享,
-with its images in a same-name folder. Uploading and saving the draft is done afterwards
+social-platform-publisher convention: one folder per chapter in D:/Obsidian/Work/分享,
+holding <chapter>.md and its images. Uploading and saving the draft is done afterwards
 through the social-platform-publisher skill (draft only unless the user asks to publish).
 
   python scripts/export_zhihu_draft.py --job jobs/<id>.toml --pages ch6.html [ch7.html ...]
@@ -102,11 +102,11 @@ def main():
         img_dir = a.out / stem
         img_dir.mkdir(parents=True, exist_ok=True)
         main_el = root.find('.//main')
-        body = convert(main_el, img_dir, stem, src_dir)
+        body = convert(main_el, img_dir, '.', src_dir)
         note = (f'> 摘自《{job["title"]}》，原书 {job["original_title"]}（{job["publisher"]}）。'
                 '个人学习译稿，版权归原出版社。\n\n')
-        (a.out / f'{stem}.md').write_text(note + body, encoding='utf-8')
-        print(a.out / f'{stem}.md')
+        (img_dir / f'{stem}.md').write_text(note + body, encoding='utf-8')
+        print(img_dir / f'{stem}.md')
 
 
 if __name__ == '__main__':
