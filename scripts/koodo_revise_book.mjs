@@ -7,9 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {withKoodoSession,withImportCloudUploadPaused} from '../../koodo_sync_automation/src/koodo.js';
-import {findBookByKey} from '../../koodo_sync_automation/src/library.js';
-import {config} from '../../koodo_sync_automation/src/config.js';
+import {withKoodoSession,withImportCloudUploadPaused} from '../../koodo-library/src/koodo.js';
+import {findBookByKey} from '../../koodo-library/src/library.js';
+import {config} from '../../koodo-library/src/config.js';
 
 const ROOT='D:/text/_tools/ebook-workbench';
 const library='D:/text/KoodoLib';
