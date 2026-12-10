@@ -108,4 +108,4 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 
 ## 公开范围与许可（License）
 
-本仓库公开转换程序、排版规则和处理记录；源文件、整书正文、书中图片和成品不纳入 Git。项目代码公开不代表原书获得开放许可。SBP 规范与通用工具的公开版本在 [semantic-book-profile](https://github.com/Ubik42/semantic-book-profile)（MIT）。本仓库目前没有声明开源许可证。
+本仓库公开转换程序、排版规则和处理记录；源文件、整书正文、书中图片和成品不纳入 Git。项目代码公开不代表原书获得开放许可。SBP 规范与通用工具的公开版本在 [semantic-book-profile](https://github.com/Ubik42/semantic-book-profile)（MIT）。本仓库代码以 [MIT 许可](LICENSE) 发布。
